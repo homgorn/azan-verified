@@ -1,0 +1,105 @@
+---
+// The 404.
+//
+// It exists because Cloudflare Pages serves it for any path with no file, and its
+// default is a bare "404 not found" with no link anywhere. A reader who mistypes a
+// place slug or follows a stale link lands on it, and the one thing that page owes them
+// is a way onward: the language they were reading in, the five countries, and the
+// accuracy page, which is where a reader who arrived by accident is most likely to
+// want to go.
+//
+// Notably it does not search. A search box here would need an index, and a site with
+// 1,642 places and 131 regions cannot afford a second copy of the catalogue inside its
+// own deployment budget. The country hubs are the index.
+//
+// Every sentence is in the reader's language, which is the one place on this site where
+// an untranslated paragraph costs the most: a reader who arrives by mistyping has
+// already failed at something, and being told in a language they cannot read that they
+// have failed again is the worst possible first impression the site can make.
+import Base from '../../layouts/Base.astro'
+import { places, placesOfCountrySlug, accuracyOf } from '../../lib/data.mjs'
+import { absolute, countryPath, accuracyPath, blogPath, localePath, LOCALE_CODES } from '../../lib/site.mjs'
+import { label, title, countryName } from '../../lib/i18n.mjs'
+import { t } from '../../lib/strings.mjs'
+
+export async function getStaticPaths () {
+  return LOCALE_CODES.map((locale) => ({ params: { locale }, props: { locale } }))
+}
+
+const { locale } = Astro.props
+const countries = [...new Map(places.map((p) => [p.countrySlug, p.country])).values()]
+  .map((code) => {
+    const slug = places.find((p) => p.country === code)?.countrySlug
+    const a = accuracyOf(code)
+    return {
+      code,
+      name: countryName(locale, code),
+      slug,
+      count: placesOfCountrySlug(slug).length,
+      accuracy: a
+    }
+  })
+---
+
+<Base
+  locale={locale}
+  title={title(locale, 'notFound')}
+  description={t(locale, 'notFoundMeta', { count: countries.length })}
+  canonical={absolute(localePath(locale))}
+  noindex={true}
+  breadcrumbs={[{ label: '404' }]}
+>
+  <Fragment slot="localeSwitch">
+    <nav class="switch" aria-label={label(locale, 'language')}>
+      {LOCALE_CODES.map((l) => (
+        <a href={`/${l}/`} hreflang={l} lang={l} aria-current={l === locale ? 'page' : undefined}>{l}</a>
+      ))}
+    </nav>
+  </Fragment>
+
+  <h1>404 — {label(locale, 'notFound')}</h1>
+
+  <p class="answer">{t(locale, 'notFoundBody')}</p>
+
+  <p>{t(locale, 'notFoundPlaces')}</p>
+
+  <ul class="grid">
+    {countries.map((c) => (
+      <li class="card">
+        {/*
+          The name in the reader's language, with the code kept visible.
+
+          Not as a subtitle and not instead: the code is in the address, a reader who
+          arrived from a link has the code in the URL they clicked, and someone who is
+          looking for «Тоҷикистон» among five cards needs the word. Showing the code
+          alone was the earlier state and it made every card on this page identical to
+          a database row.
+        */}
+        <h3>
+          <a href={countryPath(locale, c.slug)}>{c.name}</a>{' '}
+          <span class="code" lang="en">{c.code}</span>
+        </h3>
+        <p>
+          {t(locale, 'placesInCountry', { count: c.count })}
+          {c.accuracy?.meanMinutes != null && (
+            <> · {t(locale, 'worstFieldShort', { min: c.accuracy.meanMinutes })}</>
+          )}
+          {c.accuracy?.publishesWindows && <> · {t(locale, 'publishesIntervalsShort')}</>}
+        </p>
+      </li>
+    ))}
+  </ul>
+
+  <p>
+    <a href={localePath(locale)}>{label(locale, 'home')}</a> ·
+    <a href={accuracyPath(locale)}>{label(locale, 'accuracy')}</a> ·
+    <a href={blogPath(locale)}>{label(locale, 'notes')}</a>
+  </p>
+</Base>
+
+<style>
+  .grid { list-style: none; padding: 0; max-width: none; }
+  .switch { display: flex; gap: .5rem; margin-top: .5rem; font-size: .9rem; }
+  .switch a { text-decoration: none; padding: .1rem .35rem; border: 1px solid var(--line); border-radius: .25rem; }
+  .code { color: var(--muted); font-size: .8rem; font-weight: 400; letter-spacing: .04em; }
+</style>

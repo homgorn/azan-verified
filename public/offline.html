@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Offline — Namaz Verified</title>
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#0d1524" />
+<style>
+  /* Inlined. An offline page cannot fetch a stylesheet it does not have cached, and a
+     page that renders unstyled on a train reads as a broken site rather than as an
+     offline notice. */
+  :root { --bg: #0d1524; --fg: #e6edf6; --muted: #8fa6c4; --accent: #e8c07a; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #fbfcfd; --fg: #16202e; --muted: #5b6470; --accent: #8a6420; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1.25rem 3rem; background: var(--bg); color: var(--fg);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 38rem; margin-inline: auto;
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; letter-spacing: -.01em; }
+  p { margin: 0 0 1rem; }
+  .muted { color: var(--muted); }
+  ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .5rem; }
+  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  nav a { display: inline-block; margin-inline-end: 1rem; }
+  .rule { height: 1px; background: currentColor; opacity: .18; margin: 1.5rem 0; border: 0; }
+</style>
+</head>
+<body>
+  <h1>You are offline</h1>
+
+  <p>
+    This page needs the network, and there is no network. Pages you have already opened
+    are still readable — the list below is what is available.
+  </p>
+
+  <p class="muted">
+    No prayer times are printed here on purpose. A cached calendar may be last month's,
+    and a table of numbers that looks authoritative and is out of date is worse than no
+    table at all. Once you are back on a network, every calendar is the current one.
+  </p>
+
+  <hr class="rule" />
+
+  <p id="lang-label">Choose a language</p>
+  <nav>
+    <a href="/en/" data-locale="en">en</a>
+    <a href="/ru/" data-locale="ru">ru</a>
+    <a href="/tg/" data-locale="tg">tg</a>
+    <a href="/uz/" data-locale="uz">uz</a>
+    <a href="/ar/" data-locale="ar">ar</a>
+  </nav>
+
+  <hr class="rule" />
+
+  <p>Still available offline:</p>
+  <ul id="available"></ul>
+
+  <script src="/offline.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+---
+// The root address.
+//
+// It is a language and country selector, and it is deliberately the smallest page
+// on the site. A root that lists 1,642 cities is a link farm, and the root is the
+// one address other sites are most likely to link to, so its weight carries further
+// than its length would suggest.
+//
+// It is also `x-default`'s near neighbour and nothing more: x-default points at
+// `/en/`, never at this page, because pointing it at a selector that reaches every
+// city both dilutes the signal and hands the root the authority it should not have.
+import Base from '../layouts/Base.astro'
+import { places, accuracy, placesOfCountry, nameOf } from '../lib/data.mjs'
+import { absolute, countryPath, LOCALE_CODES, DEFAULT_LOCALE } from '../lib/site.mjs'
+
+const canonical = absolute('/')
+const countries = [...new Map(places.map((p) => [p.countrySlug, { slug: p.countrySlug, code: p.country }])).values()]
+  .map((c) => {
+    const a = accuracy.find((x) => x.country === c.code)
+    return { ...c, count: placesOfCountry(c.code).length, accuracy: a }
+  })
+
+// Not indexable. A selector has nothing to offer a search result, and the five
+// locale homes are the addresses that should carry the site's own weight.
+---
+
+<Base
+  locale={DEFAULT_LOCALE}
+  title="Prayer times, checked against published timetables"
+  description={`Prayer times for ${places.length} places across ${countries.length} countries, in ${LOCALE_CODES.length} languages. Every time is computed by a published solar model and compared against the timetable the authority publishes.`}
+  canonical={canonical}
+  noindex={true}
+  jsonLd={[{
+    '@type': 'WebPage',
+    '@id': canonical,
+    name: 'Select a language and country',
+    url: canonical,
+    inLanguage: LOCALE_CODES
+  }]}
+>
+  <h1>Prayer times</h1>
+
+  <p class="answer">
+    {places.length} places across {countries.length} countries. Every time is computed
+    by a published solar model and compared against the timetable the authority
+    publishes; each city page states how far its own figures have been checked.
+  </p>
+
+  <h2>Choose a language</h2>
+  <ul class="grid">
+    {LOCALE_CODES.map((l) => (
+      <li class="card">
+        <h3><a href={`/${l}/`} hreflang={l} lang={l}>{l}</a></h3>
+        <p>{l === 'ar' ? 'العربية — Latin place names where no Arabic name is published' : l}</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Choose a country</h2>
+  <ul class="grid">
+    {countries.map((c) => (
+      <li class="card">
+        <h3><a href={countryPath(DEFAULT_LOCALE, c.slug)}>{c.code}</a></h3>
+        <p>
+          {c.count} places
+          {c.accuracy?.meanMinutes != null && <> · worst field of a day {c.accuracy.meanMinutes} min</>}
+          {c.accuracy?.publishesWindows && <> · publishes intervals</>}
+        </p>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .grid { list-style: none; padding: 0; max-width: none; }
+</style>

@@ -1,0 +1,202 @@
+---
+// One immutable month for one place.
+//
+// This address exists for a specific reason. An answer engine asked about a date
+// will usually find a cached page for it, and a cached page for "October 2026" is
+// correct in November only until the calendar is reissued. A per-month URL whose
+// content never changes removes that failure mode, and per-month rather than
+// per-date because a per-date archive across every city and day is 2,190,000 URLs,
+// which is scaled content abuse by the letter of Google's own definition.
+//
+// The page carries the same evidence block as the city page. A date-specific page
+// that quietly implied the accuracy of the undated one would be the easiest way
+// for this site to overstate what it knows.
+
+import Base from '../../../../../layouts/Base.astro'
+import { monthTable, monthArc, isSolvedMethod } from '../../../../../lib/schedule.mjs'
+import { prayerLabels, weekdayLabels, monthLabel, monthName, label, title } from '../../../../../lib/i18n.mjs'
+import { t } from '../../../../../lib/strings.mjs'
+import { places, accuracyOf, methodRegistry, nameOf } from '../../../../../lib/data.mjs'
+import { absolute, cityPath, monthPath, countryPath, methodPath, alternates, LOCALE_CODES, dataCsvPath, dataXmlPath } from '../../../../../lib/site.mjs'
+
+export async function getStaticPaths () {
+  const arcs = monthArc(new Date())
+  const paths = []
+  for (const place of places) {
+    for (const locale of LOCALE_CODES) {
+      for (const a of arcs) {
+        paths.push({
+          params: { locale, country: place.countrySlug, city: place.slug, year: String(a.year), month: String(a.month) },
+          props: { place, locale, year: a.year, month: a.month }
+        })
+      }
+    }
+  }
+  return paths
+}
+
+const { place, locale, year, month } = Astro.props
+const PRAYERS = prayerLabels(locale)
+const table = monthTable(place, year, month, weekdayLabels(locale))
+const named = nameOf(place, locale)
+const accuracy = accuracyOf(place.country)
+const method = methodRegistry.find((m) => m.id === place.methodId)
+const solved = isSolvedMethod(place.methodId)
+const canonical = absolute(monthPath(locale, place.countrySlug, place.slug, year, month))
+// The cluster is the month, not the city.
+//
+// Declaring `alternates(`${country}/${city}`)` here — which is what the city page
+// passes and what this page originally copied — makes every month page a declared
+// variant of the city's own page. Two per city, so 16,420 addresses collapse into
+// 8,210 as far as hreflang is concerned, and the cluster says the October calendar
+// and the November calendar are the same document. They are not: the whole reason
+// this address exists is that its content is fixed and different from its
+// neighbours'.
+const alts = alternates(`${place.countrySlug}/${place.slug}/${year}/${String(month).padStart(2, '0')}`)
+const monthTitle = monthLabel(locale, year, month)
+const first = table[0]
+const jsonLd = [{
+  '@type': 'Dataset',
+  '@id': `${canonical}#schedule`,
+  name: t(locale, 'monthJsonName', { name: named.name, month: monthTitle }),
+  description: t(locale, 'monthJsonDescription', { name: named.name, month: monthTitle }),
+  temporalCoverage: `${year}-${String(month).padStart(2, '0')}`,
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolute(dataCsvPath(place.countrySlug, year)) },
+    { '@type': 'DataDownload', encodingFormat: 'application/xml', contentUrl: absolute(dataXmlPath(place.countrySlug, year)) }
+  ]
+}]
+/*
+ * The answer sentence, assembled from strings rather than written here.
+ *
+ * It was one English template literal with translated prayer names spliced into it. Every
+ * word of grammatical weight now lives in `strings.mjs`, so the claim-surface coverage
+ * check covers this sentence the same way it covers the evidence block, and a missing
+ * translation shows up as a missing string instead of as a plausible-looking page.
+ *
+ * The day phrase is a whole phrase per language rather than a suffix, because the five do
+ * not agree on its shape: English needs 1st/2nd/3rd/4th, Russian 1-го, Tajik рӯзи 1,
+ * Uzbek 1-kun, Arabic يوم 1.
+ */
+const dayNumber = Number(first.date.slice(8))
+// English ordinals are irregular, and 11th/12th/13th/21st/22nd/23rd are why: the rule
+// applies to the last digit unless the last two digits are 11-13. Only English uses this.
+const englishOrdinal =
+  dayNumber % 100 >= 11 && dayNumber % 100 <= 13
+    ? 'th'
+    : dayNumber % 10 === 1
+      ? 'st'
+      : dayNumber % 10 === 2
+        ? 'nd'
+        : dayNumber % 10 === 3
+          ? 'rd'
+          : 'th'
+
+const dayPhrase = t(locale, 'monthDayPhrase', { day: dayNumber, ordinal: englishOrdinal })
+const prayerTimes = [
+  `${PRAYERS[0]} ${first.fajr}`,
+  `${PRAYERS[1]} ${first.sunrise}`,
+  `${PRAYERS[2]} ${first.dhuhr}`,
+  `${PRAYERS[3]} ${first.asr}`,
+  `${PRAYERS[4]} ${first.maghrib}`,
+  `${PRAYERS[5]} ${first.isha}`
+].join(', ')
+const answer = t(locale, 'monthAnswer', {
+  month: monthName(locale, year, month),
+  year,
+  name: named.name,
+  prayers: prayerTimes,
+  dayPhrase
+})
+---
+
+<Base
+  locale={locale}
+  title={title(locale, 'month', { name: named.name, value: monthTitle })}
+  description={answer}
+  canonical={canonical}
+  alternates={alts}
+  jsonLd={jsonLd}
+  breadcrumbs={[
+    { label: label(locale, 'home'), href: `/${locale}/` },
+    { label: place.country, href: countryPath(locale, place.countrySlug) },
+    { label: named.name, href: cityPath(locale, place.countrySlug, place.slug) }
+  ]}
+>
+  <Fragment slot="localeSwitch">
+    <nav class="switch" aria-label="Language">
+      {alts.filter((a) => a.hreflang !== 'x-default').map((a) => (
+        <a href={a.href} hreflang={a.hreflang}>{a.hreflang}</a>
+      ))}
+    </nav>
+  </Fragment>
+
+  <h1>{title(locale, 'month', { name: named.name, value: monthTitle })}</h1>
+
+  <p class="answer">{answer}</p>
+
+  {
+    /* Seven columns of 
+owrap times do not fit a 390px phone, and a table will not shrink
+       below its minimum content width — so the page scrolled sideways instead of the
+       table. The region scrolls; the table keeps its columns. tabindex makes that region
+       reachable by keyboard. */
+  }
+  <div class="table-scroll" role="region" tabindex="0" aria-label={t(locale, 'timesTableLabel')}>
+    <table>
+    <caption>{t(locale, 'monthCaption', { month: monthTitle, localTime: label(locale, 'localTime'), tz: place.timezone })}</caption>
+    <thead>
+      <tr><th scope="col">{label(locale, 'date')}</th>{PRAYERS.map((p) => <th scope="col">{p}</th>)}</tr>
+    </thead>
+    <tbody>
+      {table.map((row) => (
+        <tr>
+          <th scope="row">{row.date.slice(8)} {row.dow}</th>
+          <td class="time">{row.fajr}</td>
+          <td class="time">{row.sunrise}</td>
+          <td class="time">{row.dhuhr}</td>
+          <td class="time">{row.asr}</td>
+          <td class="time">{row.maghrib}</td>
+          <td class="time">{row.isha}{row.ishaNextDay && <sup title="falls after local midnight">+1</sup>}</td>
+        </tr>
+      ))}
+    </tbody>
+    </table>
+  </div>
+
+  <h2>{t(locale, 'monthCheckedHeading')}</h2>
+  <dl class="evidence" data-evidence="measured">
+    <dt>{t(locale, 'evidenceMethod')}</dt>
+    <dd>
+      {method?.name ?? place.methodId} · {place.madhhab}
+      {solved && <> — <strong>{t(locale, 'monthSolvedShort')}</strong></>}
+      {' · '}<a href={methodPath(locale, place.methodId)}>{t(locale, 'monthMethodLink')}</a>
+    </dd>
+    <dt>{t(locale, 'evidenceCheckedAgainst')}</dt>
+    <dd>
+      {accuracy?.meanMinutes != null
+        ? t(locale, 'monthCheckedBody', {
+            records: accuracy.verifiedRecords.toLocaleString('en-GB'),
+            spots: accuracy.verifiedSpots,
+            mean: accuracy.meanMinutes,
+            worst: accuracy.worstMinutes
+          })
+        : t(locale, 'evidenceNoCountryRecords')}
+      {accuracy?.meanMinutes != null && (
+        <> <a href={absolute(`/${locale}/accuracy/`)}>{t(locale, 'monthPerCountryLink')}</a>.</>
+      )}
+    </dd>
+  </dl>
+
+  <p>
+    <a href={cityPath(locale, place.countrySlug, place.slug)}>
+      {t(locale, 'monthAllCurrent', { name: named.name })}
+    </a>{' '}·{' '}
+    <a href={dataCsvPath(place.countrySlug, year)}>CSV, {year}</a> ·{' '}
+    <a href={dataXmlPath(place.countrySlug, year)}>XML, {year}</a>
+  </p>
+</Base>
+
+<style>
+  .switch { display: flex; gap: .5rem; margin-top: .5rem; font-size: .9rem; }
+</style>

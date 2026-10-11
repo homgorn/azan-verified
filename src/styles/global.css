@@ -1,0 +1,164 @@
+/* Reset and tokens. Kept in one small file so a page can render without a
+   stylesheet pipeline, and so a build failure is visible as unstyled HTML rather
+   than as a blank page. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/*
+ * Colour tokens, and a dark theme that actually exists.
+ *
+ * This block used to declare `color-scheme: light dark` and then define no colours at
+ * all. `color-scheme` is not a request, it is a statement to the user agent: it says
+ * "this page supports both", so in a dark-mode browser the UA paints its own dark
+ * canvas behind the content — and then, because no `color` was ever set, every element
+ * keeps the UA default of black. The result is black text on a black page, on every page
+ * of the site, for every reader whose system is in dark mode.
+ *
+ * Nothing in the build noticed. The HTML is valid, the stylesheet parses, every URL
+ * resolves, the verifier reports zero failures. It was found by opening the preview in a
+ * browser and looking at it, which is the only check that can see it.
+ *
+ * So two things follow, and both are here rather than in a comment:
+ *
+ *   * the tokens exist, and the dark values are declared rather than left to the UA;
+ *   * `verify-site.mjs` checks the contrast of the body text against the body
+ *     background, in both schemes, so the two cannot drift apart again.
+ */
+:root {
+  --gap: 1rem;
+  --max: 46rem;
+
+  /* Light. The UA defaults happen to be close to these, which is why the light theme
+     looked correct for as long as it went untested. */
+  --bg: #ffffff;
+  --fg: #16202e;
+  --muted: #5b6470;
+  --line: #d8dde3;
+  --accent: #0d1524;
+  --accent-ink: #8a6420;
+  --mark: #fdf6e6;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1524;
+    --fg: #e6edf6;
+    /* Lifted from #5b6470. On #0d1524 that value is a contrast ratio of about 2.6:1,
+       which is below the 4.5:1 floor for body text — so the muted token is a different
+       colour in the dark theme, not the same one. Reusing one token for two themes is
+       how a palette ends up unreadable in exactly one of them. */
+    --muted: #9db0c9;
+    --line: #2a3a55;
+    --accent: #e8c07a;
+    --accent-ink: #e8c07a;
+    --mark: #17233a;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: 1.3rem; margin: 2rem 0 .5rem; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 .4rem; }
+
+p, ul, ol, table { max-width: var(--max); }
+
+a { color: var(--fg); text-decoration-color: var(--accent); }
+
+/* The answer sentence sits above the fold and is the only thing a reader or an
+   answer engine should have to parse to get the value. */
+.answer { font-size: 1.1rem; margin: 0 0 1.5rem; }
+.answer strong { font-variant-numeric: tabular-nums; }
+
+table { border-collapse: collapse; width: 100%; margin: 1rem 0 2rem; }
+caption { text-align: left; color: var(--muted); font-size: .9rem; padding-bottom: .4rem; }
+th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+td.time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.evidence { border: 1px solid var(--line); border-radius: .4rem; padding: .75rem 1rem; margin: 1.5rem 0; font-size: .92rem; }
+.evidence dt { font-weight: 600; margin-top: .4rem; }
+.evidence dd { margin: 0 0 .2rem; color: var(--muted); }
+
+.latin-fallback { color: var(--muted); font-size: .85rem; }
+
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); padding: 0; list-style: none; max-width: none; }
+.card { border: 1px solid var(--line); border-radius: .4rem; padding: .75rem; }
+.card h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.card p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+.aside { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+.aside ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.aside li { font-size: .9rem; }
+.aside .km { color: var(--muted); }
+
+[dir="rtl"] table th, [dir="rtl"] table td { text-align: right; }
+
+/*
+ * A horizontally scrollable table.
+ *
+ * A prayer table is seven columns and the time cells are `nowrap`, so its minimum
+ * content width is around 500px. On a 390px phone that is wider than the viewport, and a
+ * table does not shrink below its minimum content width — so the whole page scrolls
+ * sideways, header and footer included. Everything shifts, the reading position is lost
+ * on every row, and a reader who has scrolled to compare two days finds the columns no
+ * longer line up.
+ *
+ * The table is not narrowed; the region around it is made scrollable, so the table keeps
+ * its columns and only the region moves.
+ *
+ * `tabindex="0"` is required, not decoration. A scrollable region that cannot be focused
+ * is unreachable by keyboard — a keyboard user scrolls the page sideways instead and gets
+ * the same broken result. `role="region"` with a label is what lets a screen-reader user
+ * find it and hear what it contains.
+ */
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  outline-offset: 2px;
+}
+
+.table-scroll > table { min-width: 30rem; }
+
+/*
+ * Narrow viewports.
+ *
+ * The page measured 899px wide inside a 390px viewport, so every element — the header,
+ * the body, the table wrapper — was laid out at more than twice the screen, and a reader
+ * scrolled the whole page sideways to read a row of times.
+ *
+ * The schedule table was the obvious suspect and it was not the cause: making it
+ * scrollable changed nothing, because the width came from the footer, whose columns each
+ * hold a method name long enough that no track can shrink to a phone.
+ *
+ * So this fixes the class rather than one instance:
+ *
+ *   * `min-width: 0` on the grid children — which is what actually lets a `1fr` track
+ *     shrink below its content. A grid item defaults to `min-content`, so one long word
+ *     in any column widens the entire page.
+ *   * `overflow-wrap: anywhere` on the footer, for the same reason once the track is
+ *     allowed to be narrow: the words break instead of pushing.
+ *   * one column below 48rem, because four columns of method names on a phone is four
+ *     unreadable columns rather than four columns.
+ *
+ * Nothing in the build reports a page that is 899px wide. No HTTP status, no sitemap
+ * comparison, no contrast ratio. This was measured by opening the site in a browser at
+ * a phone width and reading a number off an element.
+ */
+.footer-nav > div { min-width: 0; }
+.site-footer { overflow-wrap: anywhere; }
+
+@media (max-width: 48rem) {
+  .footer-nav { grid-template-columns: 1fr; }
+}
+
+/* Replaced and embedded media must never widen the page either. */
+img, svg, video, iframe, pre { max-width: 100%; }

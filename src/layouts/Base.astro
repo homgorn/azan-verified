@@ -1,0 +1,561 @@
+---
+// The document shell: everything that must be identical on every page, and nothing
+// that varies.
+//
+// The head is assembled here rather than in each page so that a missing canonical
+// or a missing hreflang is a single omission rather than a per-page mistake, and so
+// that the tests can assert against one file.
+
+import '../styles/global.css'
+import { SITE_ORIGIN, SITE_NAME, DEFAULT_LOCALE, LOCALE_CODES, localePath, countryPath, accuracyPath, blogPath, methodPath } from '../lib/site.mjs'
+import { places, placesOfCountrySlug, regionsOfCountry, placeByCountryCode, methodRegistry } from '../lib/data.mjs'
+import { label } from '../lib/i18n.mjs'
+import { t } from '../lib/strings.mjs'
+
+/**
+ * The country menu, built once here rather than passed down.
+ *
+ * It is the same on every page, and a header that only knows its own links is a header
+ * that has to be told about the world on every page that uses it. This also means the
+ * dropdown is on the 404, where no page-specific props exist to build it from.
+ */
+const countryCodes = [...new Map(places.map((p) => [p.countrySlug, p.country])).values()]
+const countries = countryCodes.map((code) => {
+  const p = placeByCountryCode(code)
+  return {
+    code,
+    slug: p.countrySlug,
+    count: placesOfCountrySlug(p.countrySlug).length,
+    regions: regionsOfCountry(code).length
+  }
+})
+
+const {
+  locale = DEFAULT_LOCALE,
+  title,
+  description,
+  canonical,
+  alternates = [],
+  jsonLd = [],
+  breadcrumbs = [],
+  noindex = false,
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  keywords = []
+} = Astro.props
+
+const dir = locale === 'ar' ? 'rtl' : 'ltr'
+const siteName = SITE_NAME
+const fullTitle = title === SITE_NAME ? title : `${title} — ${siteName}`
+
+/**
+ * Open Graph locale.
+ *
+ * `language_TERRITORY`, not the bare language code. A platform uses this to decide
+ * whether to offer a translation and which spelling of a date to show, and a value it
+ * cannot resolve is a value it ignores. The territory here is a default for the
+ * platform's own presentation; it is not a claim about where the reader is, which is
+ * what the `lang` attribute on <html> is for.
+ */
+const OG_TERRITORY = { ru: 'RU', en: 'GB', tg: 'TJ', uz: 'UZ', ar: 'SA' }
+const ogLocale = `${locale}_${OG_TERRITORY[locale] ?? 'GB'}`
+const ogLocaleAlternates = LOCALE_CODES.filter((l) => l !== locale)
+  .map((l) => `${l}_${OG_TERRITORY[l] ?? 'GB'}`)
+
+/**
+ * The card.
+ *
+ * One image for the whole site, built at build time by tools/site/build-og.mjs from the
+ * accuracy records. Not one per page: 17,116 cards would be 17,116 files against a
+ * 20,000-file deployment ceiling, and 15,474 of them would be near-identical. What a
+ * card can usefully carry is the site's claim and its figures — those are the same
+ * everywhere — and the page's own title and description travel beside it in the tag.
+ */
+const cardUrl = new URL('/og/card.png', SITE_ORIGIN).href
+const cardAlt = `${SITE_NAME}: prayer times checked against published authority timetables`
+
+// One organization node and one website node, reused by every page, so a crawler
+// reading a single city page can already resolve what and who published it.
+// Structured data is not a citation factor on its own, but it is the cheapest way
+// to make an unambiguous claim machine-readable.
+const publisher = {
+  '@type': 'Organization',
+  '@id': `${SITE_ORIGIN}/#organization`,
+  name: siteName,
+  url: SITE_ORIGIN,
+  // The claim, in the reader's language. It was the English tagline on all five
+  // locales, which is the same defect as an English evidence block: a Russian reader
+  // seeing an English claim cannot tell whether the claim was made for them.
+  description: t(locale, 'claimWhatItIs'),
+  // `logo` is required for an Organization to be eligible for anything Google renders
+  // from it, and it is also what a platform shows as the avatar when a link is shared.
+  // A wordmark is not acceptable here: the spec asks for a square image, and an SVG is
+  // refused by several of the consumers, so this points at the 512 PNG.
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${SITE_ORIGIN}/#logo`,
+    url: new URL('/icons/icon-512.png', SITE_ORIGIN).href,
+    contentUrl: new URL('/icons/icon-512.png', SITE_ORIGIN).href,
+    width: 512,
+    height: 512,
+    caption: siteName
+  },
+  image: { '@id': `${SITE_ORIGIN}/#logo` }
+  // No `sameAs`. The obvious temptation is to list social profiles here, and there are
+  // none: this site has never posted anywhere, and a `sameAs` pointing at an account
+  // that does not exist is a claim of identity that cannot be checked.
+}
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE_ORIGIN}/#website`,
+  name: siteName,
+  url: SITE_ORIGIN,
+    description: t(locale, 'tagline'),
+  inLanguage: LOCALE_CODES,
+  publisher: { '@id': `${SITE_ORIGIN}/#organization` }
+  // No `potentialAction` / SearchAction. A site that declares a search endpoint is
+  // offering one to every platform that renders a search box; there is no search here,
+  // so the 1,642 places are reached by the country and region hubs instead.
+}
+
+const graph = [publisher, website, ...jsonLd].map((node) => ({
+  ...node,
+  '@context': 'https://schema.org'
+}))
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    {/* Canonical and hreflang are omitted on a noindex page.
+
+        Canonical says which other URL this one duplicates, and for a 404 the only
+        candidate is the locale home — which would then compete with itself for its own
+        query, once as the real page and once per mistyped URL that reached it. A
+        cluster of five locales pointing at each other says a page exists in five
+        languages; the 404 exists in five languages, which is true, and says nothing a
+        search result should show. An address that does not exist should not claim that
+        an equivalent address does. */}
+    {!noindex && <link rel="canonical" href={canonical} />}
+
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <!--
+      og:locale wants language_TERRITORY, and the alternates want every other locale in
+      the same page in one list. The first version emitted a bare `en` and no
+      alternates, which is a value no platform can place on a map.
+    -->
+    <meta property="og:locale" content={ogLocale} />
+    {ogLocaleAlternates.map((l) => <meta property="og:locale:alternate" content={l} />)}
+    <meta property="og:image" content={cardUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={cardAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={cardUrl} />
+    <meta name="twitter:image:alt" content={cardAlt} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${siteName} — notes (${locale})`} href={localePath(locale) + 'blog/rss.xml'} />
+
+    <!--
+      Icons. Four PNGs because the platforms do not agree on one format: iOS will not
+      read an SVG for apple-touch-icon, Android wants 192 and 512 separately, and a tab
+      asks for favicon.ico. An SVG icon is included as well, since every current
+      browser prefers it and it costs one file.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0d1524" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    {/*
+      `noindex` also removes the page from the sitemap, and for a 404 that is the
+      correct behaviour rather than a side effect.
+
+      Canonical is omitted here for the same reason. A canonical on a 404 tells a search
+      engine which *other* URL this one duplicates, and the only other candidate is the
+      locale home — which would then compete with itself for its own query, once for the
+      real page and once for every mistyped URL that reached it. An address that does not
+      exist should say nothing about which address does.
+    */}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <script type="application/ld+json" set:html={JSON.stringify({ '@graph': graph })} />
+
+    {breadcrumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          {breadcrumbs.map((b, i) => (
+            <li>
+              {b.href ? <a href={b.href}>{b.label}</a> : <span aria-current="page">{b.label}</span>}
+              {i < breadcrumbs.length - 1 && <span class="sep" aria-hidden="true">/</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    {/*
+      BreadcrumbList, alongside the visible trail.
+
+      The trail is what Google reads, and it was already correct. This is not redundant
+      with it — it states the hierarchy without anyone having to infer the nesting from
+      a list of links separated by slashes — but it is worth being exact about what it
+      earns: a supported rich result, not a ranking factor.
+
+      Emitted only when there is a trail. A one-item BreadcrumbList is valid and carries
+      nothing, so 1,642 city pages at the top of their own hierarchy would otherwise
+      each ship a block of JSON-LD describing a single position.
+    */}
+    {breadcrumbs.length > 1 && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumbs.map((b, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: b.label,
+            ...(b.href ? { item: new URL(b.href, SITE_ORIGIN).href } : {})
+          }))
+        })}
+      />
+    )}
+
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="head-row">
+        <a class="brand" href={localePath(locale)}>
+          <img src="/icons/favicon-32.png" alt="" width="32" height="32" />
+          <span>{siteName}</span>
+        </a>
+
+        {/*
+          The primary navigation.
+
+          A country menu rather than five country links. With five countries the flat
+          list would fit, but the moment a sixth is added it will not, and the thing
+          that does not fit is the part a reader needs most — which place's times are
+          they after. It is a real dropdown and not a hover trick: the state is
+          `open`/`focus-within`, so it opens on keyboard focus and on tap, and it closes
+          on Escape. A menu that only opens on hover is unreachable by keyboard and
+          unusable on a phone.
+
+          `<details>` would have been less code. It is not used because a details
+          element inside a header cannot be styled as a horizontal bar without fighting
+          the marker, and because closing it on outside click and on Escape needs
+          script either way — at which point the element's own behaviour is not worth
+          keeping.
+        */}
+        <nav class="global" aria-label="Primary">
+          <div class="menu" data-menu>
+            <button type="button" class="menu-trigger" aria-expanded="false" aria-controls="country-menu">
+              <span>{label(locale, 'countries2')}</span>
+              <svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" focusable="false">
+                <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="menu-panel" id="country-menu" hidden>
+              <ul>
+                {countries.map((c) => (
+                  <li>
+                    <a href={countryPath(locale, c.slug)} lang={c.code === 'RU' ? 'ru' : undefined}>
+                      <span class="code">{c.code}</span>
+                      <span class="count">{c.count}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <slot name="countryNav" />
+          <a href={accuracyPath(locale)}>{label(locale, 'accuracy')}</a>
+          <a href={blogPath(locale)}>{label(locale, 'notes')}</a>
+          <slot name="localeSwitch" />
+        </nav>
+      </div>
+      <p class="tagline">{t(locale, 'tagline')}</p>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <slot name="footer" />
+
+      {/*
+        Four columns: where to go, which places, how it works, and the raw data.
+
+        A footer on a site with 1,642 places is not decoration — it is the second link
+        surface on every page, and the research behind the site is that the reference
+        it replaces leaves 2,053 of its 2,153 city pages with no internal link at all.
+        The country column is the one that does the work; the method and data columns
+        are what make the verification claim navigable rather than asserted.
+      */}
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="col">
+          <h2>{label(locale, 'allCountries')}</h2>
+          <ul>
+            {countries.map((c) => (
+              <li><a href={countryPath(locale, c.slug)}>{c.code}</a> <span class="n">{c.count}</span></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="col">
+          <h2>{label(locale, 'method')}</h2>
+          <ul>
+            {methodRegistry
+              .filter((m) => m.countries.length > 0)
+              .map((m) => (
+                <li><a href={methodPath(locale, m.id)}>{m.nameLocalized?.[locale] ?? m.name}</a></li>
+              ))}
+          </ul>
+        </div>
+
+        <div class="col">
+          <h2>{label(locale, 'dataExport')}</h2>
+          <ul>
+            {countries.map((c) => (
+              <li>
+                <a href={`/data/${c.slug}/${new Date().getUTCFullYear()}.csv`}>CSV, {c.code}</a>{' '}
+                <a href={`/data/${c.slug}/${new Date().getUTCFullYear()}.xml`}>XML</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="col">
+          <h2>{label(locale, 'about')}</h2>
+          <ul>
+            <li><a href={accuracyPath(locale)}>{label(locale, 'accuracyPerCountry')}</a></li>
+            <li><a href={blogPath(locale)}>{label(locale, 'notes')}</a></li>
+            <li><a href={`${localePath(locale)}blog/rss.xml`}>RSS</a></li>
+            <li><a href="/sitemap-index.xml">Sitemap</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <p class="colophon">
+        {SITE_NAME} — {t(locale, 'colophon')}
+      </p>
+    </footer>
+
+    {/*
+      The dropdown, in about twenty lines of script and no framework.
+
+      Three behaviours it has to get right, each of which is a separate way the naive
+      version fails:
+
+        opens on focus, not only hover — a hover-only menu is unreachable by keyboard,
+          because :hover never applies to anything that cannot be pointed at
+        closes on Escape — required by WAI-ARIA's menu-button pattern, and the only
+          way out of a panel that overlays content
+        closes on outside click — otherwise a click elsewhere leaves the panel open
+          over the thing that was clicked
+
+      `<details>` would cover the first two natively and needs no script for them. It is
+      not used because the panel has to be a styled flyout that overlays the header, and
+      the marker's own box is in the way of that; once script is present for the third
+      behaviour, keeping the element's own state as well buys nothing.
+
+      `hidden` is set and removed rather than a class, so a panel that is closed is not
+      in the accessibility tree and cannot be tabbed into.
+    */}
+    <script>
+      // Which language this visitor is reading, so the offline page can start from it
+      // rather than defaulting to English. A cookie rather than a header, because a
+      // cookie is readable by the static offline page and a header is not.
+      //
+      // Read from `<html lang>` rather than from a frontmatter variable. A `<script>`
+      // in an Astro template is bundled and gets no access to the component's scope, so
+      // `${locale}` here was a ReferenceError on every page — the cookie was never set,
+      // and the only symptom was one line in a console nobody opens. `<html lang>` is
+      // already the locale, is what the offline page's own script reads, and coupling
+      // the two is what keeps them from drifting.
+      const lang = document.documentElement.lang
+      if (lang && lang !== 'en') {
+        // Only non-default languages are written. A cookie that always exists and
+        // always says the same thing is a cookie that will outlive the page that set it.
+        document.cookie = `azan_locale=${lang}; path=/; max-age=31536000; samesite=lax`
+      }
+    </script>
+
+    {/*
+      Service worker registration.
+
+      Registering is not enough for it to be useful and it is not free either: a worker
+      that precaches 17,121 pages would fill a phone's storage and re-download the lot on
+      every deploy, so `public/sw.js` precaches the shell only and reads everything else
+      network-first. The data exports are excluded from caching entirely — a stale CSV is
+      a stale claim about accuracy, and a claim that cannot be withdrawn is not a claim.
+
+      Skipped entirely when the page is loaded from localhost, where a cached shell would
+      shadow the build the developer is looking at.
+    */}
+    <script>
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {
+            // Nothing to do. A site that works without a service worker is a site that
+            // works; failing to register must not surface as an error to a reader.
+          })
+        })
+      }
+    </script>
+
+    <script>
+      for (const menu of document.querySelectorAll('[data-menu]')) {
+        const trigger = menu.querySelector('.menu-trigger')
+        const panel = menu.querySelector('.menu-panel')
+        if (!trigger || !panel) continue
+
+        const setOpen = (open) => {
+          panel.hidden = !open
+          trigger.setAttribute('aria-expanded', String(open))
+        }
+
+        trigger.addEventListener('click', () => setOpen(panel.hidden))
+        // focus-within in the stylesheet covers keyboard and tab; this covers the
+        // pointer, and without it the panel would only open on focus.
+        menu.addEventListener('pointerenter', () => setOpen(true))
+        menu.addEventListener('pointerleave', () => setOpen(false))
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !panel.hidden) {
+            setOpen(false)
+            trigger.focus()
+          }
+        })
+        document.addEventListener('click', (e) => {
+          if (!panel.hidden && !menu.contains(e.target)) setOpen(false)
+        })
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(:root) { color-scheme: light dark; --gap: 1rem; --muted: #5b6470; --line: #d8dde3; --accent: #0d1524; }
+  :global(body) { font-family: system-ui, sans-serif; line-height: 1.5; margin: 0; }
+  :global(a) { color: inherit; }
+
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; z-index: 10; }
+
+  .site-header { border-bottom: 1px solid var(--line); padding: 1rem var(--gap) .5rem; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+  .brand { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  .brand img { border-radius: 6px; display: block; }
+
+  .tagline { color: var(--muted); margin: .4rem 0 0; max-width: 46rem; font-size: .9rem; }
+
+  .global { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; position: relative; }
+  .global > a, .menu-trigger { font-size: .95rem; }
+
+  /* The dropdown.
+     Open on focus as well as hover, because :hover alone is unreachable by keyboard —
+     a focused element is never hovered, so a hover-only menu is a menu a keyboard user
+     cannot open at all. `focus-within` on the wrapper is what makes tabbing into it
+     open the panel. */
+  .menu { position: relative; }
+  .menu-trigger {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: none; border: 1px solid transparent; border-radius: .3rem;
+    padding: .2rem .4rem; font: inherit; font-size: .95rem; cursor: pointer;
+    color: inherit;
+  }
+  .menu-trigger:hover, .menu-trigger:focus-visible { border-color: var(--line); }
+  .chev { transition: transform .12s ease; }
+  .menu-trigger[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+  .menu-panel {
+    position: absolute; top: calc(100% + .45rem); inset-inline-start: 0; z-index: 20;
+    min-width: 15rem; background: Canvas; color: CanvasText;
+    border: 1px solid var(--line); border-radius: .4rem;
+    box-shadow: 0 6px 22px rgb(0 0 0 / .16);
+    padding: .3rem;
+  }
+  /* focus-within keeps the panel open while the keyboard is inside it, which is what
+     lets Tab move between the countries. `hidden` is toggled by script and by the
+     attribute itself, so a closed panel is out of the tab order. */
+  .menu:focus-within .menu-panel { display: block; }
+  .menu-panel[hidden] { display: none; }
+  .menu-panel ul { list-style: none; margin: 0; padding: 0; }
+  .menu-panel a {
+    display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
+    padding: .4rem .55rem; border-radius: .25rem; text-decoration: none; font-size: .93rem;
+  }
+  .menu-panel a:hover, .menu-panel a:focus-visible { background: color-mix(in srgb, CanvasText 8%, Canvas); }
+  .menu-panel .code { font-weight: 600; }
+  .menu-panel .count { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+  .crumbs ol { display: flex; gap: .4rem; list-style: none; padding: 0; margin: 0 0 .5rem; font-size: .85rem; }
+  .crumbs .sep { color: var(--muted); margin-left: .4rem; }
+  main { padding: var(--gap); }
+
+  .site-footer { border-top: 1px solid var(--line); padding: 2rem var(--gap) 1.5rem; color: var(--muted); font-size: .9rem; margin-top: 3rem; }
+  .footer-nav { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin-bottom: 1.5rem; }
+
+  /*
+   * One column on a narrow screen — declared HERE, not in the global sheet.
+   *
+   * It was in `global.css` first, and it did nothing. Astro appends
+   * `[data-astro-cid-…]` to every selector in a component's style block, which takes
+   * `.footer-nav` from one class to two and outranks a single-class global rule
+   * regardless of order. The query compiled, shipped inside the bundle, and was losing to
+   * the rule it was written to override.
+   *
+   * A rule that is present, correct and inert is the worst kind, because every check
+   * that looks for it succeeds.
+   *
+   * The page measured 899px wide inside a 390px viewport, and the cause was here: four
+   * `1fr` columns, each holding a method name too long to fit, each grid item defaulting
+   * to a `min-content` minimum. `min-width: 0` is what lets a `1fr` track shrink.
+   *
+   * Two wrong guesses came before this one — the prayer table, then the footer prose —
+   * and both were measured and refuted rather than assumed. A guess about which element
+   * overflows costs a build cycle to check and one line in this comment to remember.
+   */
+  @media (max-width: 48rem) {
+    .footer-nav { grid-template-columns: 1fr; }
+    .footer-nav > div { min-width: 0; }
+  }
+  .footer-nav .col h2 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 .5rem; color: var(--muted); font-weight: 600; }
+  .footer-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+  .footer-nav .n { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+  .footer-nav a { text-decoration: none; }
+  .footer-nav a:hover, .footer-nav a:focus-visible { text-decoration: underline; }
+  .colophon { max-width: 46rem; margin: 0; }
+</style>

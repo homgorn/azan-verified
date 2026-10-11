@@ -1,0 +1,1836 @@
+[
+  {
+    "country": "RU",
+    "code": "48",
+    "name": "Moscow",
+    "ascii": "Moscow",
+    "geonameId": 524894,
+    "places": 96,
+    "population": 18196822,
+    "topPlace": {
+      "slug": "moscow",
+      "name": "Moscow"
+    },
+    "slug": "moscow"
+  },
+  {
+    "country": "RU",
+    "code": "66",
+    "name": "St.-Petersburg",
+    "ascii": "St.-Petersburg",
+    "geonameId": 536203,
+    "places": 40,
+    "population": 8326139,
+    "topPlace": {
+      "slug": "saint-petersburg",
+      "name": "Saint Petersburg"
+    },
+    "slug": "st-petersburg"
+  },
+  {
+    "country": "UZ",
+    "code": "13",
+    "name": "Tashkent",
+    "ascii": "Tashkent",
+    "geonameId": 1484839,
+    "places": 5,
+    "population": 2727828,
+    "topPlace": {
+      "slug": "tashkent",
+      "name": "Tashkent"
+    },
+    "slug": "tashkent"
+  },
+  {
+    "country": "RU",
+    "code": "47",
+    "name": "Moscow Oblast",
+    "ascii": "Moscow Oblast",
+    "geonameId": 524925,
+    "places": 125,
+    "population": 2613267,
+    "topPlace": {
+      "slug": "podolsk",
+      "name": "Podolsk"
+    },
+    "slug": "moscow-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "71",
+    "name": "Sverdlovsk Oblast",
+    "ascii": "Sverdlovsk Oblast",
+    "geonameId": 1490542,
+    "places": 35,
+    "population": 2497156,
+    "topPlace": {
+      "slug": "yekaterinburg",
+      "name": "Yekaterinburg"
+    },
+    "slug": "sverdlovsk-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "65",
+    "name": "Samara Oblast",
+    "ascii": "Samara Oblast",
+    "geonameId": 499068,
+    "places": 25,
+    "population": 2310565,
+    "topPlace": {
+      "slug": "samara",
+      "name": "Samara"
+    },
+    "slug": "samara-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "38",
+    "name": "Krasnodar Krai",
+    "ascii": "Krasnodar Krai",
+    "geonameId": 542415,
+    "places": 106,
+    "population": 2069052,
+    "topPlace": {
+      "slug": "krasnodar",
+      "name": "Krasnodar"
+    },
+    "slug": "krasnodar-krai"
+  },
+  {
+    "country": "KZ",
+    "code": "02",
+    "name": "Almaty",
+    "ascii": "Almaty",
+    "geonameId": 1526395,
+    "places": 2,
+    "population": 1984885,
+    "topPlace": {
+      "slug": "almaty",
+      "name": "Almaty"
+    },
+    "slug": "almaty"
+  },
+  {
+    "country": "RU",
+    "code": "61",
+    "name": "Rostov",
+    "ascii": "Rostov",
+    "geonameId": 501165,
+    "places": 31,
+    "population": 1854096,
+    "topPlace": {
+      "slug": "rostov-on-don",
+      "name": "Rostov-on-Don"
+    },
+    "slug": "rostov"
+  },
+  {
+    "country": "RU",
+    "code": "53",
+    "name": "Novosibirsk Oblast",
+    "ascii": "Novosibirsk Oblast",
+    "geonameId": 1496745,
+    "places": 12,
+    "population": 1753045,
+    "topPlace": {
+      "slug": "novosibirsk",
+      "name": "Novosibirsk"
+    },
+    "slug": "novosibirsk-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "73",
+    "name": "Tatarstan Republic",
+    "ascii": "Tatarstan Republic",
+    "geonameId": 484048,
+    "places": 15,
+    "population": 1585434,
+    "topPlace": {
+      "slug": "kazan",
+      "name": "Kazan"
+    },
+    "slug": "tatarstan-republic"
+  },
+  {
+    "country": "RU",
+    "code": "13",
+    "name": "Chelyabinsk",
+    "ascii": "Chelyabinsk",
+    "geonameId": 1508290,
+    "places": 27,
+    "population": 1555218,
+    "topPlace": {
+      "slug": "chelyabinsk",
+      "name": "Chelyabinsk"
+    },
+    "slug": "chelyabinsk"
+  },
+  {
+    "country": "KZ",
+    "code": "05",
+    "name": "Astana",
+    "ascii": "Astana",
+    "geonameId": 1538317,
+    "places": 1,
+    "population": 1544142,
+    "topPlace": {
+      "slug": "astana",
+      "name": "Astana"
+    },
+    "slug": "astana"
+  },
+  {
+    "country": "RU",
+    "code": "51",
+    "name": "Nizhny Novgorod Oblast",
+    "ascii": "Nizhny Novgorod Oblast",
+    "geonameId": 559838,
+    "places": 19,
+    "population": 1480190,
+    "topPlace": {
+      "slug": "nizhniy-novgorod",
+      "name": "Nizhniy Novgorod"
+    },
+    "slug": "nizhny-novgorod-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "91",
+    "name": "Krasnoyarsk Krai",
+    "ascii": "Krasnoyarsk Krai",
+    "geonameId": 1502020,
+    "places": 21,
+    "population": 1475756,
+    "topPlace": {
+      "slug": "krasnoyarsk",
+      "name": "Krasnoyarsk"
+    },
+    "slug": "krasnoyarsk-krai"
+  },
+  {
+    "country": "RU",
+    "code": "08",
+    "name": "Bashkortostan Republic",
+    "ascii": "Bashkortostan Republic",
+    "geonameId": 578853,
+    "places": 18,
+    "population": 1454984,
+    "topPlace": {
+      "slug": "ufa",
+      "name": "Ufa"
+    },
+    "slug": "bashkortostan-republic"
+  },
+  {
+    "country": "RU",
+    "code": "84",
+    "name": "Volgograd Oblast",
+    "ascii": "Volgograd Oblast",
+    "geonameId": 472755,
+    "places": 9,
+    "population": 1398038,
+    "topPlace": {
+      "slug": "volgograd",
+      "name": "Volgograd"
+    },
+    "slug": "volgograd-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "86",
+    "name": "Voronezh Oblast",
+    "ascii": "Voronezh Oblast",
+    "geonameId": 472039,
+    "places": 19,
+    "population": 1257048,
+    "topPlace": {
+      "slug": "voronezh",
+      "name": "Voronezh"
+    },
+    "slug": "voronezh-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "54",
+    "name": "Omsk Oblast",
+    "ascii": "Omsk Oblast",
+    "geonameId": 1496152,
+    "places": 9,
+    "population": 1231462,
+    "topPlace": {
+      "slug": "omsk",
+      "name": "Omsk"
+    },
+    "slug": "omsk-oblast"
+  },
+  {
+    "country": "KZ",
+    "code": "1537272",
+    "name": "Shymkent",
+    "ascii": "Shymkent",
+    "geonameId": 1537272,
+    "places": 1,
+    "population": 1200000,
+    "topPlace": {
+      "slug": "shymkent",
+      "name": "Shymkent"
+    },
+    "slug": "shymkent"
+  },
+  {
+    "country": "RU",
+    "code": "42",
+    "name": "Leningradskaya Oblast'",
+    "ascii": "Leningradskaya Oblast'",
+    "geonameId": 536199,
+    "places": 53,
+    "population": 1197788,
+    "topPlace": {
+      "slug": "akademicheskoe",
+      "name": "Akademicheskoe"
+    },
+    "slug": "leningradskaya-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "90",
+    "name": "Perm Krai",
+    "ascii": "Perm Krai",
+    "geonameId": 511180,
+    "places": 16,
+    "population": 1140186,
+    "topPlace": {
+      "slug": "perm",
+      "name": "Perm"
+    },
+    "slug": "perm-krai"
+  },
+  {
+    "country": "RU",
+    "code": "67",
+    "name": "Saratov Oblast",
+    "ascii": "Saratov Oblast",
+    "geonameId": 498671,
+    "places": 8,
+    "population": 1113384,
+    "topPlace": {
+      "slug": "saratov",
+      "name": "Saratov"
+    },
+    "slug": "saratov-oblast"
+  },
+  {
+    "country": "UZ",
+    "code": "14",
+    "name": "Tashkent Region",
+    "ascii": "Tashkent Region",
+    "geonameId": 1484838,
+    "places": 20,
+    "population": 1052834,
+    "topPlace": {
+      "slug": "angren",
+      "name": "Angren"
+    },
+    "slug": "tashkent-region"
+  },
+  {
+    "country": "RU",
+    "code": "17",
+    "name": "Dagestan",
+    "ascii": "Dagestan",
+    "geonameId": 567293,
+    "places": 42,
+    "population": 1052581,
+    "topPlace": {
+      "slug": "makhachkala",
+      "name": "Makhachkala"
+    },
+    "slug": "dagestan"
+  },
+  {
+    "country": "RU",
+    "code": "70",
+    "name": "Stavropol Kray",
+    "ascii": "Stavropol Kray",
+    "geonameId": 487839,
+    "places": 49,
+    "population": 1038285,
+    "topPlace": {
+      "slug": "stavropol",
+      "name": "Stavropol"
+    },
+    "slug": "stavropol-kray"
+  },
+  {
+    "country": "RU",
+    "code": "57",
+    "name": "Penza Oblast",
+    "ascii": "Penza Oblast",
+    "geonameId": 511555,
+    "places": 31,
+    "population": 1035331,
+    "topPlace": {
+      "slug": "penza",
+      "name": "Penza"
+    },
+    "slug": "penza-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "29",
+    "name": "Kuzbass",
+    "ascii": "Kuzbass",
+    "geonameId": 1503900,
+    "places": 21,
+    "population": 998492,
+    "topPlace": {
+      "slug": "kemerovo",
+      "name": "Kemerovo"
+    },
+    "slug": "kuzbass"
+  },
+  {
+    "country": "UZ",
+    "code": "01",
+    "name": "Andijan Region",
+    "ascii": "Andijan Region",
+    "geonameId": 1484846,
+    "places": 10,
+    "population": 973051,
+    "topPlace": {
+      "slug": "andijon",
+      "name": "Andijon"
+    },
+    "slug": "andijan-region"
+  },
+  {
+    "country": "RU",
+    "code": "20",
+    "name": "Irkutsk Oblast",
+    "ascii": "Irkutsk Oblast",
+    "geonameId": 2023468,
+    "places": 19,
+    "population": 960345,
+    "topPlace": {
+      "slug": "irkutsk",
+      "name": "Irkutsk"
+    },
+    "slug": "irkutsk-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "78",
+    "name": "Tyumen Oblast",
+    "ascii": "Tyumen Oblast",
+    "geonameId": 1488747,
+    "places": 8,
+    "population": 942121,
+    "topPlace": {
+      "slug": "tyumen",
+      "name": "Tyumen"
+    },
+    "slug": "tyumen-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "04",
+    "name": "Altai Krai",
+    "ascii": "Altai Krai",
+    "geonameId": 1511732,
+    "places": 19,
+    "population": 940118,
+    "topPlace": {
+      "slug": "barnaul",
+      "name": "Barnaul"
+    },
+    "slug": "altai-krai"
+  },
+  {
+    "country": "KG",
+    "code": "01",
+    "name": "Bishkek",
+    "ascii": "Bishkek",
+    "geonameId": 1528334,
+    "places": 1,
+    "population": 900000,
+    "topPlace": {
+      "slug": "bishkek",
+      "name": "Bishkek"
+    },
+    "slug": "bishkek"
+  },
+  {
+    "country": "RU",
+    "code": "85",
+    "name": "Vologda Oblast",
+    "ascii": "Vologda Oblast",
+    "geonameId": 472454,
+    "places": 24,
+    "population": 892570,
+    "topPlace": {
+      "slug": "cherepovets",
+      "name": "Cherepovets"
+    },
+    "slug": "vologda-oblast"
+  },
+  {
+    "country": "UZ",
+    "code": "06",
+    "name": "Namangan",
+    "ascii": "Namangan",
+    "geonameId": 1484842,
+    "places": 8,
+    "population": 890344,
+    "topPlace": {
+      "slug": "namangan",
+      "name": "Namangan"
+    },
+    "slug": "namangan"
+  },
+  {
+    "country": "UZ",
+    "code": "03",
+    "name": "Fergana",
+    "ascii": "Fergana",
+    "geonameId": 1484845,
+    "places": 9,
+    "population": 887794,
+    "topPlace": {
+      "slug": "fergana",
+      "name": "Fergana"
+    },
+    "slug": "fergana"
+  },
+  {
+    "country": "RU",
+    "code": "59",
+    "name": "Primorye",
+    "ascii": "Primorye",
+    "geonameId": 2017623,
+    "places": 25,
+    "population": 865825,
+    "topPlace": {
+      "slug": "vladivostok",
+      "name": "Vladivostok"
+    },
+    "slug": "primorye"
+  },
+  {
+    "country": "RU",
+    "code": "16",
+    "name": "Chuvash Republic",
+    "ascii": "Chuvash Republic",
+    "geonameId": 567395,
+    "places": 16,
+    "population": 851338,
+    "topPlace": {
+      "slug": "cheboksary",
+      "name": "Cheboksary"
+    },
+    "slug": "chuvash-republic"
+  },
+  {
+    "country": "RU",
+    "code": "81",
+    "name": "Ulyanovsk",
+    "ascii": "Ulyanovsk",
+    "geonameId": 479119,
+    "places": 5,
+    "population": 777475,
+    "topPlace": {
+      "slug": "ulyanovsk",
+      "name": "Ulyanovsk"
+    },
+    "slug": "ulyanovsk"
+  },
+  {
+    "country": "RU",
+    "code": "30",
+    "name": "Khabarovsk",
+    "ascii": "Khabarovsk",
+    "geonameId": 2022888,
+    "places": 15,
+    "population": 763341,
+    "topPlace": {
+      "slug": "khabarovsk",
+      "name": "Khabarovsk"
+    },
+    "slug": "khabarovsk"
+  },
+  {
+    "country": "RU",
+    "code": "80",
+    "name": "Udmurtiya Republic",
+    "ascii": "Udmurtiya Republic",
+    "geonameId": 479613,
+    "places": 2,
+    "population": 747043,
+    "topPlace": {
+      "slug": "izhevsk",
+      "name": "Izhevsk"
+    },
+    "slug": "udmurtiya-republic"
+  },
+  {
+    "country": "RU",
+    "code": "32",
+    "name": "Khanty-Mansia",
+    "ascii": "Khanty-Mansia",
+    "geonameId": 1503773,
+    "places": 24,
+    "population": 705995,
+    "topPlace": {
+      "slug": "nefteyugansk",
+      "name": "Nefteyugansk"
+    },
+    "slug": "khanty-mansia"
+  },
+  {
+    "country": "TJ",
+    "code": "04",
+    "name": "Dushanbe",
+    "ascii": "Dushanbe",
+    "geonameId": 7280679,
+    "places": 2,
+    "population": 703096,
+    "topPlace": {
+      "slug": "dushanbe",
+      "name": "Dushanbe"
+    },
+    "slug": "dushanbe"
+  },
+  {
+    "country": "UZ",
+    "code": "10",
+    "name": "Samarqand Region",
+    "ascii": "Samarqand Region",
+    "geonameId": 1114927,
+    "places": 5,
+    "population": 672069,
+    "topPlace": {
+      "slug": "samarkand",
+      "name": "Samarkand"
+    },
+    "slug": "samarqand-region"
+  },
+  {
+    "country": "RU",
+    "code": "55",
+    "name": "Orenburg Oblast",
+    "ascii": "Orenburg Oblast",
+    "geonameId": 515001,
+    "places": 5,
+    "population": 670616,
+    "topPlace": {
+      "slug": "orenburg",
+      "name": "Orenburg"
+    },
+    "slug": "orenburg-oblast"
+  },
+  {
+    "country": "UZ",
+    "code": "09",
+    "name": "Karakalpakstan",
+    "ascii": "Karakalpakstan",
+    "geonameId": 453752,
+    "places": 8,
+    "population": 647410,
+    "topPlace": {
+      "slug": "nukus",
+      "name": "Nukus"
+    },
+    "slug": "karakalpakstan"
+  },
+  {
+    "country": "RU",
+    "code": "12",
+    "name": "Chechnya",
+    "ascii": "Chechnya",
+    "geonameId": 569665,
+    "places": 42,
+    "population": 635737,
+    "topPlace": {
+      "slug": "grozny",
+      "name": "Grozny"
+    },
+    "slug": "chechnya"
+  },
+  {
+    "country": "RU",
+    "code": "76",
+    "name": "Tula Oblast",
+    "ascii": "Tula Oblast",
+    "geonameId": 480508,
+    "places": 17,
+    "population": 631569,
+    "topPlace": {
+      "slug": "tula",
+      "name": "Tula"
+    },
+    "slug": "tula-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "88",
+    "name": "Yaroslavl Oblast",
+    "ascii": "Yaroslavl Oblast",
+    "geonameId": 468898,
+    "places": 4,
+    "population": 627275,
+    "topPlace": {
+      "slug": "yaroslavl",
+      "name": "Yaroslavl"
+    },
+    "slug": "yaroslavl-oblast"
+  },
+  {
+    "country": "UZ",
+    "code": "08",
+    "name": "Qashqadaryo",
+    "ascii": "Qashqadaryo",
+    "geonameId": 1114928,
+    "places": 9,
+    "population": 616896,
+    "topPlace": {
+      "slug": "qarshi",
+      "name": "Qarshi"
+    },
+    "slug": "qashqadaryo"
+  },
+  {
+    "country": "RU",
+    "code": "33",
+    "name": "Kirov Oblast",
+    "ascii": "Kirov Oblast",
+    "geonameId": 548389,
+    "places": 14,
+    "population": 612424,
+    "topPlace": {
+      "slug": "kirov",
+      "name": "Kirov"
+    },
+    "slug": "kirov-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "75",
+    "name": "Tomsk Oblast",
+    "ascii": "Tomsk Oblast",
+    "geonameId": 1489421,
+    "places": 6,
+    "population": 609914,
+    "topPlace": {
+      "slug": "tomsk",
+      "name": "Tomsk"
+    },
+    "slug": "tomsk-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "07",
+    "name": "Astrakhan Oblast",
+    "ascii": "Astrakhan Oblast",
+    "geonameId": 580491,
+    "places": 8,
+    "population": 607434,
+    "topPlace": {
+      "slug": "astrakhan",
+      "name": "Astrakhan"
+    },
+    "slug": "astrakhan-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "62",
+    "name": "Ryazan Oblast",
+    "ascii": "Ryazan Oblast",
+    "geonameId": 500059,
+    "places": 6,
+    "population": 585787,
+    "topPlace": {
+      "slug": "ryazan",
+      "name": "Ryazan’"
+    },
+    "slug": "ryazan-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "49",
+    "name": "Murmansk",
+    "ascii": "Murmansk",
+    "geonameId": 524304,
+    "places": 18,
+    "population": 576313,
+    "topPlace": {
+      "slug": "murmansk",
+      "name": "Murmansk"
+    },
+    "slug": "murmansk"
+  },
+  {
+    "country": "KZ",
+    "code": "12",
+    "name": "Karaganda",
+    "ascii": "Karaganda",
+    "geonameId": 1523401,
+    "places": 8,
+    "population": 568749,
+    "topPlace": {
+      "slug": "karagandy",
+      "name": "Karagandy"
+    },
+    "slug": "karaganda"
+  },
+  {
+    "country": "KZ",
+    "code": "04",
+    "name": "Aktobe",
+    "ascii": "Aktobe",
+    "geonameId": 610688,
+    "places": 4,
+    "population": 535825,
+    "topPlace": {
+      "slug": "aktobe",
+      "name": "Aktobe"
+    },
+    "slug": "aktobe"
+  },
+  {
+    "country": "RU",
+    "code": "23",
+    "name": "Kaliningrad Oblast",
+    "ascii": "Kaliningrad Oblast",
+    "geonameId": 554230,
+    "places": 3,
+    "population": 531715,
+    "topPlace": {
+      "slug": "kaliningrad",
+      "name": "Kaliningrad"
+    },
+    "slug": "kaliningrad-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "83",
+    "name": "Vladimir Oblast",
+    "ascii": "Vladimir Oblast",
+    "geonameId": 826294,
+    "places": 18,
+    "population": 525138,
+    "topPlace": {
+      "slug": "vladimir",
+      "name": "Vladimir"
+    },
+    "slug": "vladimir-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "43",
+    "name": "Lipetsk Oblast",
+    "ascii": "Lipetsk Oblast",
+    "geonameId": 535120,
+    "places": 2,
+    "population": 515733,
+    "topPlace": {
+      "slug": "lipetsk",
+      "name": "Lipetsk"
+    },
+    "slug": "lipetsk-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "10",
+    "name": "Bryansk Oblast",
+    "ascii": "Bryansk Oblast",
+    "geonameId": 571473,
+    "places": 10,
+    "population": 494429,
+    "topPlace": {
+      "slug": "bryansk",
+      "name": "Bryansk"
+    },
+    "slug": "bryansk-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "09",
+    "name": "Belgorod Oblast",
+    "ascii": "Belgorod Oblast",
+    "geonameId": 578071,
+    "places": 14,
+    "population": 490932,
+    "topPlace": {
+      "slug": "belgorod",
+      "name": "Belgorod"
+    },
+    "slug": "belgorod-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "06",
+    "name": "Arkhangelskaya",
+    "ascii": "Arkhangelskaya",
+    "geonameId": 581043,
+    "places": 9,
+    "population": 489048,
+    "topPlace": {
+      "slug": "arkhangel-sk",
+      "name": "Arkhangel’sk"
+    },
+    "slug": "arkhangelskaya"
+  },
+  {
+    "country": "RU",
+    "code": "41",
+    "name": "Kursk Oblast",
+    "ascii": "Kursk Oblast",
+    "geonameId": 538555,
+    "places": 4,
+    "population": 486177,
+    "topPlace": {
+      "slug": "kursk",
+      "name": "Kursk"
+    },
+    "slug": "kursk-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "77",
+    "name": "Tver Oblast",
+    "ascii": "Tver Oblast",
+    "geonameId": 480041,
+    "places": 9,
+    "population": 482868,
+    "topPlace": {
+      "slug": "tver",
+      "name": "Tver"
+    },
+    "slug": "tver-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "93",
+    "name": "Zabaykalskiy (Transbaikal) Kray",
+    "ascii": "Zabaykalskiy (Transbaikal) Kray",
+    "geonameId": 7779061,
+    "places": 16,
+    "population": 479369,
+    "topPlace": {
+      "slug": "chita",
+      "name": "Chita"
+    },
+    "slug": "zabaykalskiy-transbaikal-kray"
+  },
+  {
+    "country": "RU",
+    "code": "34",
+    "name": "Komi",
+    "ascii": "Komi",
+    "geonameId": 545854,
+    "places": 14,
+    "population": 472049,
+    "topPlace": {
+      "slug": "syktyvkar",
+      "name": "Syktyvkar"
+    },
+    "slug": "komi"
+  },
+  {
+    "country": "RU",
+    "code": "11",
+    "name": "Buryatiya Republic",
+    "ascii": "Buryatiya Republic",
+    "geonameId": 2050915,
+    "places": 13,
+    "population": 464615,
+    "topPlace": {
+      "slug": "ulan-ude",
+      "name": "Ulan-Ude"
+    },
+    "slug": "buryatiya-republic"
+  },
+  {
+    "country": "RU",
+    "code": "87",
+    "name": "Yamalo-Nenets",
+    "ascii": "Yamalo-Nenets",
+    "geonameId": 1486462,
+    "places": 14,
+    "population": 454629,
+    "topPlace": {
+      "slug": "noyabrsk",
+      "name": "Noyabrsk"
+    },
+    "slug": "yamalo-nenets"
+  },
+  {
+    "country": "RU",
+    "code": "25",
+    "name": "Kaluga Oblast",
+    "ascii": "Kaluga Oblast",
+    "geonameId": 553899,
+    "places": 9,
+    "population": 446520,
+    "topPlace": {
+      "slug": "kaluga",
+      "name": "Kaluga"
+    },
+    "slug": "kaluga-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "63",
+    "name": "Sakha",
+    "ascii": "Sakha",
+    "geonameId": 2013162,
+    "places": 14,
+    "population": 443152,
+    "topPlace": {
+      "slug": "yakutsk",
+      "name": "Yakutsk"
+    },
+    "slug": "sakha"
+  },
+  {
+    "country": "RU",
+    "code": "22",
+    "name": "Kabardino-Balkariya Republic",
+    "ascii": "Kabardino-Balkariya Republic",
+    "geonameId": 554667,
+    "places": 23,
+    "population": 441322,
+    "topPlace": {
+      "slug": "nalchik",
+      "name": "Nalchik"
+    },
+    "slug": "kabardino-balkariya-republic"
+  },
+  {
+    "country": "RU",
+    "code": "21",
+    "name": "Ivanovo Oblast",
+    "ascii": "Ivanovo Oblast",
+    "geonameId": 555235,
+    "places": 5,
+    "population": 437229,
+    "topPlace": {
+      "slug": "ivanovo",
+      "name": "Ivanovo"
+    },
+    "slug": "ivanovo-oblast"
+  },
+  {
+    "country": "KZ",
+    "code": "06",
+    "name": "Atyrau Oblisi",
+    "ascii": "Atyrau Oblisi",
+    "geonameId": 609862,
+    "places": 8,
+    "population": 428320,
+    "topPlace": {
+      "slug": "atyrau",
+      "name": "Atyrau"
+    },
+    "slug": "atyrau-oblisi"
+  },
+  {
+    "country": "KZ",
+    "code": "14",
+    "name": "Kyzylorda",
+    "ascii": "Kyzylorda",
+    "geonameId": 1521406,
+    "places": 4,
+    "population": 416434,
+    "topPlace": {
+      "slug": "kyzylorda",
+      "name": "Kyzylorda"
+    },
+    "slug": "kyzylorda"
+  },
+  {
+    "country": "TJ",
+    "code": "03",
+    "name": "Sughd",
+    "ascii": "Sughd",
+    "geonameId": 1221092,
+    "places": 12,
+    "population": 403884,
+    "topPlace": {
+      "slug": "khujand",
+      "name": "Khujand"
+    },
+    "slug": "sughd"
+  },
+  {
+    "country": "RU",
+    "code": "68",
+    "name": "North Ossetia–Alania",
+    "ascii": "North Ossetia-Alania",
+    "geonameId": 519969,
+    "places": 11,
+    "population": 392129,
+    "topPlace": {
+      "slug": "vladikavkaz",
+      "name": "Vladikavkaz"
+    },
+    "slug": "north-ossetia-alania"
+  },
+  {
+    "country": "KZ",
+    "code": "17",
+    "name": "Zhambyl",
+    "ascii": "Zhambyl",
+    "geonameId": 1524444,
+    "places": 4,
+    "population": 388217,
+    "topPlace": {
+      "slug": "taraz",
+      "name": "Taraz"
+    },
+    "slug": "zhambyl"
+  },
+  {
+    "country": "KZ",
+    "code": "15",
+    "name": "East Kazakhstan",
+    "ascii": "East Kazakhstan",
+    "geonameId": 1517381,
+    "places": 8,
+    "population": 385929,
+    "topPlace": {
+      "slug": "ust-kamenogorsk",
+      "name": "Ust-Kamenogorsk"
+    },
+    "slug": "east-kazakhstan"
+  },
+  {
+    "country": "RU",
+    "code": "69",
+    "name": "Smolensk Oblast",
+    "ascii": "Smolensk Oblast",
+    "geonameId": 491684,
+    "places": 4,
+    "population": 382300,
+    "topPlace": {
+      "slug": "smolensk",
+      "name": "Smolensk"
+    },
+    "slug": "smolensk-oblast"
+  },
+  {
+    "country": "KZ",
+    "code": "07",
+    "name": "West Kazakhstan",
+    "ascii": "West Kazakhstan",
+    "geonameId": 607847,
+    "places": 3,
+    "population": 371779,
+    "topPlace": {
+      "slug": "oral",
+      "name": "Oral"
+    },
+    "slug": "west-kazakhstan"
+  },
+  {
+    "country": "KG",
+    "code": "08",
+    "name": "Osh Region",
+    "ascii": "Osh Region",
+    "geonameId": 1346798,
+    "places": 2,
+    "population": 371574,
+    "topPlace": {
+      "slug": "osh",
+      "name": "Osh"
+    },
+    "slug": "osh-region"
+  },
+  {
+    "country": "RU",
+    "code": "46",
+    "name": "Mordoviya Republic",
+    "ascii": "Mordoviya Republic",
+    "geonameId": 525369,
+    "places": 8,
+    "population": 368974,
+    "topPlace": {
+      "slug": "saransk",
+      "name": "Saransk"
+    },
+    "slug": "mordoviya-republic"
+  },
+  {
+    "country": "RU",
+    "code": "28",
+    "name": "Karelia",
+    "ascii": "Karelia",
+    "geonameId": 552548,
+    "places": 7,
+    "population": 361954,
+    "topPlace": {
+      "slug": "petrozavodsk",
+      "name": "Petrozavodsk"
+    },
+    "slug": "karelia"
+  },
+  {
+    "country": "KZ",
+    "code": "11",
+    "name": "Pavlodar Region",
+    "ascii": "Pavlodar Region",
+    "geonameId": 1520239,
+    "places": 4,
+    "population": 350758,
+    "topPlace": {
+      "slug": "pavlodar",
+      "name": "Pavlodar"
+    },
+    "slug": "pavlodar-region"
+  },
+  {
+    "country": "UZ",
+    "code": "02",
+    "name": "Bukhara",
+    "ascii": "Bukhara",
+    "geonameId": 1114929,
+    "places": 5,
+    "population": 346774,
+    "topPlace": {
+      "slug": "bukhara",
+      "name": "Bukhara"
+    },
+    "slug": "bukhara"
+  },
+  {
+    "country": "KZ",
+    "code": "10",
+    "name": "Turkistan",
+    "ascii": "Turkistan",
+    "geonameId": 1524787,
+    "places": 11,
+    "population": 342365,
+    "topPlace": {
+      "slug": "turkistan",
+      "name": "Turkistan"
+    },
+    "slug": "turkistan"
+  },
+  {
+    "country": "RU",
+    "code": "40",
+    "name": "Kurgan Oblast",
+    "ascii": "Kurgan Oblast",
+    "geonameId": 1501312,
+    "places": 5,
+    "population": 338146,
+    "topPlace": {
+      "slug": "kurgan",
+      "name": "Kurgan"
+    },
+    "slug": "kurgan-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "56",
+    "name": "Oryol oblast",
+    "ascii": "Oryol oblast",
+    "geonameId": 514801,
+    "places": 3,
+    "population": 327595,
+    "topPlace": {
+      "slug": "orel",
+      "name": "Orël"
+    },
+    "slug": "oryol-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "37",
+    "name": "Kostroma Oblast",
+    "ascii": "Kostroma Oblast",
+    "geonameId": 543871,
+    "places": 5,
+    "population": 322159,
+    "topPlace": {
+      "slug": "kostroma",
+      "name": "Kostroma"
+    },
+    "slug": "kostroma-oblast"
+  },
+  {
+    "country": "KZ",
+    "code": "12510143",
+    "name": "Abai Region",
+    "ascii": "Abai Region",
+    "geonameId": 12510143,
+    "places": 3,
+    "population": 320430,
+    "topPlace": {
+      "slug": "semey",
+      "name": "Semey"
+    },
+    "slug": "abai-region"
+  },
+  {
+    "country": "UZ",
+    "code": "12",
+    "name": "Surxondaryo Region",
+    "ascii": "Surxondaryo Region",
+    "geonameId": 1114926,
+    "places": 4,
+    "population": 313034,
+    "topPlace": {
+      "slug": "tirmiz",
+      "name": "Tirmiz"
+    },
+    "slug": "surxondaryo-region"
+  },
+  {
+    "country": "RU",
+    "code": "72",
+    "name": "Tambov Oblast",
+    "ascii": "Tambov Oblast",
+    "geonameId": 484638,
+    "places": 4,
+    "population": 310786,
+    "topPlace": {
+      "slug": "tambov",
+      "name": "Tambov"
+    },
+    "slug": "tambov-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "45",
+    "name": "Mariy-El Republic",
+    "ascii": "Mariy-El Republic",
+    "geonameId": 529352,
+    "places": 3,
+    "population": 281832,
+    "topPlace": {
+      "slug": "yoshkar-ola",
+      "name": "Yoshkar-Ola"
+    },
+    "slug": "mariy-el-republic"
+  },
+  {
+    "country": "RU",
+    "code": "05",
+    "name": "Amur Oblast",
+    "ascii": "Amur Oblast",
+    "geonameId": 2027748,
+    "places": 6,
+    "population": 266863,
+    "topPlace": {
+      "slug": "blagoveshchensk",
+      "name": "Blagoveshchensk"
+    },
+    "slug": "amur-oblast"
+  },
+  {
+    "country": "KZ",
+    "code": "09",
+    "name": "Mangystau",
+    "ascii": "Mangystau",
+    "geonameId": 608879,
+    "places": 3,
+    "population": 262772,
+    "topPlace": {
+      "slug": "aktau-09",
+      "name": "Aktau"
+    },
+    "slug": "mangystau"
+  },
+  {
+    "country": "TJ",
+    "code": "02",
+    "name": "Khatlon Province",
+    "ascii": "Khatlon Province",
+    "geonameId": 1347488,
+    "places": 12,
+    "population": 242780,
+    "topPlace": {
+      "slug": "bokhtar",
+      "name": "Bokhtar"
+    },
+    "slug": "khatlon-province"
+  },
+  {
+    "country": "RU",
+    "code": "52",
+    "name": "Novgorod Oblast",
+    "ascii": "Novgorod Oblast",
+    "geonameId": 519324,
+    "places": 3,
+    "population": 237936,
+    "topPlace": {
+      "slug": "velikiy-novgorod",
+      "name": "Velikiy Novgorod"
+    },
+    "slug": "novgorod-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "01",
+    "name": "Adygeya Republic",
+    "ascii": "Adygeya Republic",
+    "geonameId": 584222,
+    "places": 7,
+    "population": 233726,
+    "topPlace": {
+      "slug": "maykop",
+      "name": "Maykop"
+    },
+    "slug": "adygeya-republic"
+  },
+  {
+    "country": "RU",
+    "code": "19",
+    "name": "Ingushetiya Republic",
+    "ascii": "Ingushetiya Republic",
+    "geonameId": 556349,
+    "places": 16,
+    "population": 229768,
+    "topPlace": {
+      "slug": "staryy-malgobek",
+      "name": "Staryy Malgobek"
+    },
+    "slug": "ingushetiya-republic"
+  },
+  {
+    "country": "KZ",
+    "code": "13",
+    "name": "Kostanay",
+    "ascii": "Kostanay",
+    "geonameId": 1521671,
+    "places": 3,
+    "population": 227440,
+    "topPlace": {
+      "slug": "kostanay",
+      "name": "Kostanay"
+    },
+    "slug": "kostanay"
+  },
+  {
+    "country": "KZ",
+    "code": "16",
+    "name": "North Kazakhstan",
+    "ascii": "North Kazakhstan",
+    "geonameId": 1519367,
+    "places": 4,
+    "population": 225553,
+    "topPlace": {
+      "slug": "petropavl",
+      "name": "Petropavl"
+    },
+    "slug": "north-kazakhstan"
+  },
+  {
+    "country": "RU",
+    "code": "60",
+    "name": "Pskov Oblast",
+    "ascii": "Pskov Oblast",
+    "geonameId": 504338,
+    "places": 2,
+    "population": 223747,
+    "topPlace": {
+      "slug": "pskov",
+      "name": "Pskov"
+    },
+    "slug": "pskov-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "64",
+    "name": "Sakhalin Oblast",
+    "ascii": "Sakhalin Oblast",
+    "geonameId": 2121529,
+    "places": 4,
+    "population": 222429,
+    "topPlace": {
+      "slug": "yuzhno-sakhalinsk",
+      "name": "Yuzhno-Sakhalinsk"
+    },
+    "slug": "sakhalin-oblast"
+  },
+  {
+    "country": "UZ",
+    "code": "15",
+    "name": "Jizzakh Region",
+    "ascii": "Jizzakh Region",
+    "geonameId": 1484844,
+    "places": 2,
+    "population": 215700,
+    "topPlace": {
+      "slug": "jizzax",
+      "name": "Jizzax"
+    },
+    "slug": "jizzakh-region"
+  },
+  {
+    "country": "KG",
+    "code": "03",
+    "name": "Jalal-Abad Region",
+    "ascii": "Jalal-Abad Region",
+    "geonameId": 1529778,
+    "places": 6,
+    "population": 209607,
+    "topPlace": {
+      "slug": "manas",
+      "name": "Manas"
+    },
+    "slug": "jalal-abad-region"
+  },
+  {
+    "country": "KZ",
+    "code": "03",
+    "name": "Aqmola",
+    "ascii": "Aqmola",
+    "geonameId": 1518003,
+    "places": 8,
+    "population": 208199,
+    "topPlace": {
+      "slug": "kokshetau",
+      "name": "Kokshetau"
+    },
+    "slug": "aqmola"
+  },
+  {
+    "country": "RU",
+    "code": "31",
+    "name": "Khakasiya Republic",
+    "ascii": "Khakasiya Republic",
+    "geonameId": 1503834,
+    "places": 3,
+    "population": 198466,
+    "topPlace": {
+      "slug": "abakan",
+      "name": "Abakan"
+    },
+    "slug": "khakasiya-republic"
+  },
+  {
+    "country": "UZ",
+    "code": "07",
+    "name": "Navoiy Region",
+    "ascii": "Navoiy Region",
+    "geonameId": 1484841,
+    "places": 4,
+    "population": 197458,
+    "topPlace": {
+      "slug": "navoiy",
+      "name": "Navoiy"
+    },
+    "slug": "navoiy-region"
+  },
+  {
+    "country": "RU",
+    "code": "92",
+    "name": "Kamchatka",
+    "ascii": "Kamchatka",
+    "geonameId": 2125072,
+    "places": 3,
+    "population": 196216,
+    "topPlace": {
+      "slug": "petropavlovsk-kamchatsky",
+      "name": "Petropavlovsk-Kamchatsky"
+    },
+    "slug": "kamchatka"
+  },
+  {
+    "country": "RU",
+    "code": "27",
+    "name": "Karachayevo-Cherkesiya Republic",
+    "ascii": "Karachayevo-Cherkesiya Republic",
+    "geonameId": 552927,
+    "places": 8,
+    "population": 166824,
+    "topPlace": {
+      "slug": "cherkessk",
+      "name": "Cherkessk"
+    },
+    "slug": "karachayevo-cherkesiya-republic"
+  },
+  {
+    "country": "UZ",
+    "code": "16",
+    "name": "Sirdaryo Region",
+    "ascii": "Sirdaryo Region",
+    "geonameId": 1484840,
+    "places": 3,
+    "population": 163398,
+    "topPlace": {
+      "slug": "guliston",
+      "name": "Guliston"
+    },
+    "slug": "sirdaryo-region"
+  },
+  {
+    "country": "UZ",
+    "code": "05",
+    "name": "Xorazm Region",
+    "ascii": "Xorazm Region",
+    "geonameId": 1484843,
+    "places": 2,
+    "population": 161800,
+    "topPlace": {
+      "slug": "urganch",
+      "name": "Urganch"
+    },
+    "slug": "xorazm-region"
+  },
+  {
+    "country": "KZ",
+    "code": "01",
+    "name": "Almaty Region",
+    "ascii": "Almaty Region",
+    "geonameId": 1537162,
+    "places": 6,
+    "population": 151806,
+    "topPlace": {
+      "slug": "konayev",
+      "name": "Konayev"
+    },
+    "slug": "almaty-region"
+  },
+  {
+    "country": "KZ",
+    "code": "12510144",
+    "name": "Zhetysu Region",
+    "ascii": "Zhetysu Region",
+    "geonameId": 12510144,
+    "places": 3,
+    "population": 148317,
+    "topPlace": {
+      "slug": "taldykorgan",
+      "name": "Taldykorgan"
+    },
+    "slug": "zhetysu-region"
+  },
+  {
+    "country": "KG",
+    "code": "07",
+    "name": "Issyk-Kul",
+    "ascii": "Issyk-Kul",
+    "geonameId": 1528260,
+    "places": 3,
+    "population": 132463,
+    "topPlace": {
+      "slug": "karakol",
+      "name": "Karakol"
+    },
+    "slug": "issyk-kul"
+  },
+  {
+    "country": "RU",
+    "code": "79",
+    "name": "Republic of Tyva",
+    "ascii": "Republic of Tyva",
+    "geonameId": 1488873,
+    "places": 2,
+    "population": 128398,
+    "topPlace": {
+      "slug": "kyzyl",
+      "name": "Kyzyl"
+    },
+    "slug": "republic-of-tyva"
+  },
+  {
+    "country": "KG",
+    "code": "09",
+    "name": "Batken",
+    "ascii": "Batken",
+    "geonameId": 1463580,
+    "places": 7,
+    "population": 126665,
+    "topPlace": {
+      "slug": "kyzyl-kyya",
+      "name": "Kyzyl-Kyya"
+    },
+    "slug": "batken"
+  },
+  {
+    "country": "RU",
+    "code": "24",
+    "name": "Kalmykiya Republic",
+    "ascii": "Kalmykiya Republic",
+    "geonameId": 553972,
+    "places": 2,
+    "population": 117677,
+    "topPlace": {
+      "slug": "elista",
+      "name": "Elista"
+    },
+    "slug": "kalmykiya-republic"
+  },
+  {
+    "country": "KZ",
+    "code": "12510145",
+    "name": "Ulytau Region",
+    "ascii": "Ulytau Region",
+    "geonameId": 12510145,
+    "places": 1,
+    "population": 104357,
+    "topPlace": {
+      "slug": "zhezqazghan",
+      "name": "Zhezqazghan"
+    },
+    "slug": "ulytau-region"
+  },
+  {
+    "country": "RU",
+    "code": "44",
+    "name": "Magadan Oblast",
+    "ascii": "Magadan Oblast",
+    "geonameId": 2123627,
+    "places": 1,
+    "population": 92782,
+    "topPlace": {
+      "slug": "magadan",
+      "name": "Magadan"
+    },
+    "slug": "magadan-oblast"
+  },
+  {
+    "country": "RU",
+    "code": "89",
+    "name": "Jewish Autonomous Oblast",
+    "ascii": "Jewish Autonomous Oblast",
+    "geonameId": 2026639,
+    "places": 2,
+    "population": 79819,
+    "topPlace": {
+      "slug": "birobidzhan",
+      "name": "Birobidzhan"
+    },
+    "slug": "jewish-autonomous-oblast"
+  },
+  {
+    "country": "KZ",
+    "code": "08",
+    "name": "Baikonur",
+    "ascii": "Baikonur",
+    "geonameId": 1538316,
+    "places": 2,
+    "population": 79548,
+    "topPlace": {
+      "slug": "baikonur",
+      "name": "Baikonur"
+    },
+    "slug": "baikonur"
+  },
+  {
+    "country": "RU",
+    "code": "03",
+    "name": "Altai",
+    "ascii": "Altai",
+    "geonameId": 1506272,
+    "places": 2,
+    "population": 68946,
+    "topPlace": {
+      "slug": "gorno-altaysk",
+      "name": "Gorno-Altaysk"
+    },
+    "slug": "altai"
+  },
+  {
+    "country": "RU",
+    "code": "50",
+    "name": "Nenets",
+    "ascii": "Nenets",
+    "geonameId": 522652,
+    "places": 3,
+    "population": 47498,
+    "topPlace": {
+      "slug": "narian-mar",
+      "name": "Narian-Mar"
+    },
+    "slug": "nenets"
+  },
+  {
+    "country": "KG",
+    "code": "02",
+    "name": "Chuy Region",
+    "ascii": "Chuy Region",
+    "geonameId": 1538652,
+    "places": 4,
+    "population": 47362,
+    "topPlace": {
+      "slug": "kojomkul",
+      "name": "Kojomkul"
+    },
+    "slug": "chuy-region"
+  },
+  {
+    "country": "KG",
+    "code": "04",
+    "name": "Naryn Region",
+    "ascii": "Naryn Region",
+    "geonameId": 1527590,
+    "places": 2,
+    "population": 46737,
+    "topPlace": {
+      "slug": "naryn",
+      "name": "Naryn"
+    },
+    "slug": "naryn-region"
+  },
+  {
+    "country": "KG",
+    "code": "06",
+    "name": "Talas Region",
+    "ascii": "Talas Region",
+    "geonameId": 1527297,
+    "places": 1,
+    "population": 40308,
+    "topPlace": {
+      "slug": "talas",
+      "name": "Talas"
+    },
+    "slug": "talas-region"
+  },
+  {
+    "country": "TJ",
+    "code": "01",
+    "name": "Gorno-Badakhshan",
+    "ascii": "Gorno-Badakhshan",
+    "geonameId": 1221692,
+    "places": 1,
+    "population": 30500,
+    "topPlace": {
+      "slug": "khorugh",
+      "name": "Khorugh"
+    },
+    "slug": "gorno-badakhshan"
+  },
+  {
+    "country": "TJ",
+    "code": "RR",
+    "name": "Republican Subordination",
+    "ascii": "Republican Subordination",
+    "geonameId": 6452615,
+    "places": 4,
+    "population": 30264,
+    "topPlace": {
+      "slug": "khodzha-maston",
+      "name": "Khodzha-Maston"
+    },
+    "slug": "republican-subordination"
+  },
+  {
+    "country": "RU",
+    "code": "15",
+    "name": "Chukotka",
+    "ascii": "Chukotka",
+    "geonameId": 2126099,
+    "places": 2,
+    "population": 21361,
+    "topPlace": {
+      "slug": "anadyr",
+      "name": "Anadyr"
+    },
+    "slug": "chukotka"
+  }
+]

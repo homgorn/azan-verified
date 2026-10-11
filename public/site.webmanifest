@@ -1,0 +1,51 @@
+{
+  "name": "Namaz Verified",
+  "short_name": "Namaz",
+  "description": "Prayer times checked against the timetable each authority publishes, with the figures behind them.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "orientation": "any",
+  "background_color": "#0d1524",
+  "theme_color": "#0d1524",
+  "lang": "ru",
+  "dir": "auto",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Accuracy, per country",
+      "url": "/ru/accuracy/"
+    },
+    {
+      "name": "Kazakhstan",
+      "url": "/ru/kazakhstan/"
+    },
+    {
+      "name": "Russia",
+      "url": "/ru/russia/"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!--
+  The mark. A single source: tools/site/build-icons.mjs rasterises this file, and Astro
+  imports it for the SVG favicon.
+
+  It was a module and a build script at first, with the geometry written twice. That is
+  exactly the arrangement where the two drift and nobody notices, because both render
+  and neither is wrong on its own — so the shape lives here and is read by both.
+
+  A sun at the horizon under its daily arc, over five bands and a horizon line. Five,
+  not six: at this pitch a sixth runs off the bottom edge of a rounded square, and a
+  clipped mark is worse than one fewer band — the horizon line is already the sixth
+  divider and nobody reads its absence as a missing prayer.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Namaz Verified">
+  <rect width="512" height="512" rx="112.6" fill="#0d1524"/>
+  <path d="M 71.7 348.2 Q 256 82 440.3 348.2" fill="none" stroke="#5b7fb8" stroke-width="13.3" stroke-linecap="round" opacity="0.8"/>
+  <line x1="81.9" y1="348.2" x2="430.1" y2="348.2" stroke="#2c4361" stroke-width="8.2" stroke-linecap="round"/>
+  <circle cx="256" cy="298.1" r="50.2" fill="#e8c07a"/>
+  <rect x="117.8" y="386.6" width="276.5" height="16.4" rx="8.2" fill="#e8c07a" opacity="0.95"/>
+  <rect x="117.8" y="409.3" width="276.5" height="16.4" rx="8.2" fill="#e8c07a" opacity="0.5"/>
+  <rect x="117.8" y="431.9" width="276.5" height="16.4" rx="8.2" fill="#e8c07a" opacity="0.95"/>
+  <rect x="117.8" y="454.6" width="276.5" height="16.4" rx="8.2" fill="#e8c07a" opacity="0.5"/>
+  <rect x="117.8" y="477.2" width="276.5" height="16.4" rx="8.2" fill="#e8c07a" opacity="0.95"/>
+</svg>

@@ -1,0 +1,163 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../../layouts/Base.astro'
+import { absolute, blogPath, blogPostPath, alternates, localePath, LOCALE_CODES } from '../../../lib/site.mjs'
+import { notesForLocale } from '../../../lib/notes.mjs'
+import { t, AUTONYM } from '../../../lib/strings.mjs'
+import { label } from '../../../lib/i18n.mjs'
+
+/**
+ * One address per note per language, and the entry resolved for that language.
+ *
+ * The previous version did `params: { locale, slug: entry.id }` and mapped every entry
+ * to every locale — 20 paths for 4 notes, each carrying a slug like
+ * `en--worst-field-not-average`, which produced `/ru/blog/en--worst-field-not-average/`.
+ * The address worked and the page was in the wrong language, which is the failure the
+ * translation was meant to fix.
+ *
+ * The entry is resolved per locale now, and the slug is the note's, so the five
+ * addresses form one hreflang cluster that `verify-site.mjs` can check for reciprocity.
+ */
+export async function getStaticPaths () {
+  const entries = await getCollection('notes', ({ data }) => !data.draft)
+
+  return LOCALE_CODES.flatMap((locale) =>
+    notesForLocale(entries, locale).map((n) => ({
+      params: { locale, slug: n.slug },
+      props: {
+        locale,
+        slug: n.slug,
+        entry: n.entry,
+        isTranslation: n.isTranslation,
+        // The other notes, already resolved for this locale, so the page body does not
+        // call `getCollection` once per link. A six-item list that re-reads the
+        // collection six times is a build that scales with the number of notes times
+        // the number of locales, and it does so silently.
+        others: notesForLocale(entries, locale)
+          .filter((o) => o.slug !== n.slug)
+          .slice(0, 6)
+          .map((o) => ({ slug: o.slug, title: o.entry.data.title }))
+      }
+    }))
+  )
+}
+
+const { locale, slug, entry, isTranslation, others } = Astro.props
+const { Content } = await render(entry)
+const { title, description, published, updated, measuredOn, country, supersedes, sourceLocale } = entry.data
+const canonical = absolute(blogPostPath(locale, slug))
+const countryName = { KZ: 'Kazakhstan', KG: 'Kyrgyzstan', UZ: 'Uzbekistan', TJ: 'Tajikistan', RU: 'Russia' }[country]
+const publishedIso = published.toISOString()
+
+// A post that measures something carries the date of the measurement next to the
+// date of publication. A reader looking at a number six months later needs to know
+// which of the two dates it has aged past.
+const jsonLd = [{
+  '@type': 'Article',
+  '@id': `${canonical}#article`,
+  headline: title,
+  description,
+  datePublished: publishedIso,
+  dateModified: (updated ?? published).toISOString(),
+  inLanguage: entry.data.locale,
+  url: canonical,
+  author: { '@id': `${absolute('/')}#organization` },
+  publisher: { '@id': `${absolute('/')}#organization` },
+  mainEntityOfPage: canonical,
+  about: countryName ? { '@type': 'Place', name: countryName } : undefined,
+  citation: measuredOn ? measuredOn.toISOString().slice(0, 10) : undefined
+}]
+---
+
+<Base
+  locale={locale}
+  title={title}
+  description={description}
+  canonical={canonical}
+  alternates={alternates(`blog/${slug}`)}
+  jsonLd={jsonLd}
+  ogType="article"
+  publishedTime={publishedIso}
+  modifiedTime={(updated ?? published).toISOString()}
+  breadcrumbs={[{ label: label(locale, 'home'), href: localePath(locale) }, { label: label(locale, 'notes'), href: blogPath(locale) }, { label: title }]}
+>
+  <Fragment slot="localeSwitch">
+    <nav class="switch" aria-label="Language">
+      {LOCALE_CODES.map((l) => <a href={blogPostPath(l, slug)} hreflang={l} aria-current={l === locale ? 'page' : undefined}>{l}</a>)}
+    </nav>
+  </Fragment>
+
+  {supersedes && <p class="notice">{t(locale, 'supersedesNotice')}</p>}
+
+  <article>
+    <h1>{title}</h1>
+    <p class="meta">
+      {t(locale, 'publishedLabel')} {published.toISOString().slice(0, 10)}
+      {updated && <> · {t(locale, 'updatedLabel')} {updated.toISOString().slice(0, 10)}</>}
+      {countryName && <> · {countryName}</>}
+      {measuredOn && (
+        <>
+          {' '}· {t(locale, 'measuredOnLabel')} <strong>{measuredOn.toISOString().slice(0, 10)}</strong>
+        </>
+      )}
+    </p>
+    <p class="lede">{description}</p>
+
+    {/*
+      Whether this is a translation, stated before the body.
+
+      Two cases, two strings. A Russian page carrying a translation from English says
+      so in the form that reads naturally in Russian. A page in any other combination
+      uses the source language's own name, because a reader who cannot read the
+      original has no use for its English name.
+
+      This is not decoration. These notes report measurements against authority
+      timetables, and a reader deciding whether to trust a figure is asking where the
+      measurement was made. Serving the Russian text without saying it is a translation
+      would let them conclude it was measured by whoever wrote Russian — which is the
+      exact confusion this project exists to be the opposite of.
+    */}
+    {isTranslation && (
+      <p class="translation" lang={entry.data.locale}>
+        {entry.data.locale === 'en'
+          ? t(locale, 'translationNotice')
+          : t(locale, 'translationNoticeName', { language: AUTONYM[entry.data.locale] })}
+        {sourceLocale && entry.data.locale !== 'en' && (
+          <> {t(locale, 'originalIn', { language: AUTONYM[sourceLocale] })}</>
+        )}
+      </p>
+    )}
+
+    <Content />
+  </article>
+
+  {others.length > 0 && (
+    <aside class="aside">
+      <h2>{t(locale, 'otherNotes')}</h2>
+      <ul>
+        {others.map((o) => (
+          <li><a href={blogPostPath(locale, o.slug)}>{o.title}</a></li>
+        ))}
+      </ul>
+    </aside>
+  )}
+</Base>
+
+<style>
+  .meta { color: var(--muted); font-size: .9rem; margin: 0 0 .5rem; }
+  .lede { font-size: 1.05rem; }
+  .notice { border: 1px solid var(--line); border-radius: .3rem; padding: .5rem .75rem; font-size: .9rem; }
+  /* A translation notice is not an error and not a promotion. It is provenance, so it
+     reads as metadata — inset, small, and above the prose it is describing. */
+  .translation {
+    border-inline-start: 3px solid var(--line);
+    margin: 0 0 1.5rem;
+    padding: .1rem 0 .1rem .8rem;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  [dir="rtl"] .translation { padding: .1rem .8rem .1rem 0; }
+  article :global(h2) { margin-top: 2.2rem; }
+  article :global(table) { font-size: .92rem; }
+  .switch { display: flex; gap: .5rem; margin-top: .5rem; font-size: .9rem; }
+</style>

@@ -1,0 +1,357 @@
+---
+// The method page: everything about the calculation that a city page only summarises.
+//
+// Every city page links here, and this is the only page on the site where the
+// parameters exist in prose. That matters for two reasons. A city page has to stay
+// short enough that the answer is in its first sentence, so it cannot carry the
+// derivation. And a claim about how the times were produced is only worth making if
+// the parameters behind it are published somewhere a reader can check them against
+// the authority's own.
+//
+// Where the parameters were solved rather than published, that is the first thing on
+// the page and not a footnote, because it changes what the number is: a fitted value
+// describes an authority's behaviour, whereas a published one is a convention someone
+// has stated.
+//
+// Rewritten in full on 2026-10-09. The previous version had been through six successive
+// scripted edits and had accumulated: an import path one level too deep, `label`
+// imported twice, the `method.notes` value dropped from the evidence block entirely,
+// three orphaned `</dd>`, a duplicated `{a.publishesWindows` that was a syntax error,
+// and a duplicated `</p>`. Each of those was introduced by a replacement that assumed it
+// knew the shape of what surrounded it, and each was caught by `check:templates` rather
+// than by review. That is the argument for the check existing, and also the argument for
+// stopping and rewriting rather than continuing to patch.
+import { t } from '../../../lib/strings.mjs'
+import Base from '../../../layouts/Base.astro'
+import { methodRegistry, placesOfCountry, accuracyOf, nameOf, placeByCountryCode } from '../../../lib/data.mjs'
+import { monthTable } from '../../../lib/schedule.mjs'
+import { prayerLabels, weekdayLabels, monthLabel, label, title } from '../../../lib/i18n.mjs'
+import { absolute, methodPath, countryPath, cityPath, accuracyPath, alternates, localePath, LOCALE_CODES } from '../../../lib/site.mjs'
+
+export async function getStaticPaths () {
+  const paths = []
+  for (const method of methodRegistry) {
+    for (const locale of LOCALE_CODES) {
+      paths.push({
+        params: { locale, method: method.id },
+        props: { locale, method, now: new Date().toISOString() }
+      })
+    }
+  }
+  return paths
+}
+
+const { locale, method, now: nowIso } = Astro.props
+const now = new Date(nowIso)
+const PRAYERS = prayerLabels(locale)
+const canonical = absolute(methodPath(locale, method.id))
+const alts = alternates(`method/${method.id}`)
+const accuracy = method.countries.map((c) => accuracyOf(c)).filter(Boolean)
+// A method's `countries` holds ISO codes, but the URL holds a slug, and the two differ
+// for every country. `EG` is not `eg`. So a link upward exists only where a country of
+// that code is actually published here; for the rest the code is printed as text,
+// because a method page has to be able to name a method's country without linking to a
+// page that does not exist.
+const countryLinks = new Map()
+for (const code of method.countries) {
+  const p = placeByCountryCode(code)
+  countryLinks.set(code, p ? countryPath(locale, p.countrySlug) : null)
+}
+// A few places per country, for the closing list. Capped at three per country so a method
+// used in thirty places does not turn the foot of the page into an index.
+const examples = method.countries.flatMap((c) => placesOfCountry(c).slice(0, 3))
+
+/**
+ * Where the worked week is computed, and with what.
+ *
+ * A method's own country when it has one, so the numbers on the page are the numbers
+ * that country's pages carry. Failing that — a method no published country uses, such
+ * as the Muslim World League here — a stated reference location, computed *with this
+ * method*, because a page about a method must show that method's output.
+ *
+ * The original code took the first place of a fallback country and computed it with the
+ * place's own method, so the MWL page displayed Almaty's times calculated by the
+ * Kazakh method. It read as a demonstration of MWL and demonstrated the opposite.
+ */
+const demoCountry = method.countries.find((c) => placesOfCountry(c).length > 0) ?? null
+const home = demoCountry ? placesOfCountry(demoCountry)[0] : null
+// A synthetic record rather than a real one: a reference point is not a settlement and
+// must not borrow a settlement's population, name or verification status.
+const demo = home ?? { lat: 43.24, lng: 76.89, timezone: 'Asia/Almaty' }
+const demoName = home ? nameOf(home, locale).name : `${Math.abs(demo.lat).toFixed(2)}° N, ${Math.abs(demo.lng).toFixed(2)}° E`
+const demoIsReference = home === null
+const sampleMonth = monthLabel(locale, now.getUTCFullYear(), now.getUTCMonth() + 1)
+const sampleTable = monthTable(demo, now.getUTCFullYear(), now.getUTCMonth() + 1, weekdayLabels(locale), method.id).slice(0, 7)
+
+/**
+ * The parameters table.
+ *
+ * Label and condition are both localised: the labels are the site's own prayer names and
+ * the conditions are sentences this site wrote. The *numbers* are the authority's — a
+ * published angle is what it printed — and they are never translated, only formatted.
+ *
+ * A condition with no value is written as such rather than left blank, because a blank
+ * cell in a table of parameters reads as "no value" when it means "not specified by this
+ * method".
+ */
+const rows = [
+  [PRAYERS[0], method.fajrAngle != null
+    ? t(locale, 'methodRowAngle', { angle: method.fajrAngle })
+    : t(locale, 'methodRowNotSet')],
+  [PRAYERS[1], method.sunriseAngle != null
+    ? `${method.sunriseAngle}°`
+    : t(locale, 'methodRowSunriseRefraction')],
+  [PRAYERS[2], t(locale, 'methodRowDhuhr')],
+  [PRAYERS[3], method.shadowFactor === 2
+    ? t(locale, 'methodRowAsrHanafi')
+    : t(locale, 'methodRowAsrShafi')],
+  [PRAYERS[4], method.maghribAngle != null
+    ? `${method.maghribAngle}°`
+    : method.maghribDelayMinutes != null
+      ? t(locale, 'methodRowMaghribDelay', { min: method.maghribDelayMinutes })
+      : t(locale, 'methodRowMaghribSunset')],
+  [PRAYERS[5], method.ishaAngle != null
+    ? t(locale, 'methodRowAngle', { angle: method.ishaAngle })
+    : method.ishaIntervalMinutes != null
+      ? t(locale, 'methodRowIshaDelay', { min: method.ishaIntervalMinutes })
+      : t(locale, 'methodRowNotSet')]
+]
+
+const jsonLd = [{
+  '@type': 'Article',
+  '@id': `${canonical}#method`,
+  headline: method.name,
+  description: t(locale, 'methodJsonDescription', { countries: method.countries.join(', ') }),
+  inLanguage: locale,
+  datePublished: '2026-10-01',
+  author: { '@id': `${absolute('/')}#organization` },
+  publisher: { '@id': `${absolute('/')}#organization` },
+  mainEntityOfPage: canonical
+}]
+---
+
+<Base
+  locale={locale}
+  title={title(locale, 'method', { name: method.name })}
+  description={t(locale, 'methodMetaDescription', {
+    countries: method.countries.join(', '),
+    status: method.unconfirmed ? t(locale, 'methodStatusSolved') : t(locale, 'methodStatusPublished')
+  })}
+  canonical={canonical}
+  alternates={alts}
+  jsonLd={jsonLd}
+  breadcrumbs={[
+    { label: label(locale, 'home'), href: localePath(locale) },
+    ...method.countries.map((c) => {
+      const href = countryLinks.get(c)
+      return href ? { label: c, href } : { label: c }
+    }),
+    { label: method.name }
+  ]}
+>
+  <Fragment slot="localeSwitch">
+    <nav class="switch" aria-label="Language">
+      {alts.filter((a) => a.hreflang !== 'x-default').map((a) => (
+        <a href={a.href} hreflang={a.hreflang}>{a.hreflang}</a>
+      ))}
+    </nav>
+  </Fragment>
+
+  <h1>{method.name}</h1>
+
+  {method.unconfirmed && (
+    <p class="warning">
+      {t(locale, 'methodWarning')}
+    </p>
+  )}
+
+  <p class="answer">
+    {t(locale, 'methodAnswer', { countries: method.countries.join(', '), madhhab: method.madhhab })}
+    {method.maxLatitude != null && t(locale, 'methodAnswerValidTo', { max: method.maxLatitude })}
+    {' ' + (method.unconfirmed
+      ? t(locale, 'methodAnswerSolved')
+      : t(locale, 'methodAnswerPublished'))}
+  </p>
+
+  <h2>{t(locale, 'methodHeadingParameters')}</h2>
+  <div class="table-scroll" role="region" tabindex="0" aria-label={t(locale, 'timesTableLabel')}>
+    <table>
+      <caption>{t(locale, 'methodTableCaption')}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t(locale, 'methodColPrayer')}</th>
+          <th scope="col">{t(locale, 'methodColCondition')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([label, value]) => (
+          <tr><th scope="row">{label}</th><td>{value}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {method.latitudeBands && method.latitudeBands.length > 0 && (
+    <>
+      <h2>{t(locale, 'methodHeadingLatitude')}</h2>
+      <p>{t(locale, 'methodLatitudeBody', { upTo: method.latitudeBands[0].upTo })}</p>
+      <div class="table-scroll" role="region" tabindex="0" aria-label={t(locale, 'timesTableLabel')}>
+        <table>
+          <caption>{t(locale, 'methodLatitudeCaption')}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t(locale, 'methodColLatitude')}</th>
+              {Object.keys(method.latitudeBands[0].minutesAddedByField).map((f) => (
+                <th scope="col">{f}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {method.latitudeBands.map((band) => (
+              <tr>
+                <th scope="row">{t(locale, 'methodRowUpTo', { upTo: band.upTo })}</th>
+                {Object.keys(method.latitudeBands[0].minutesAddedByField).map((f) => (
+                  <td class="time">{t(locale, 'methodCellMin', { min: band.minutesAddedByField[f] ?? 0 })}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">{t(locale, 'methodLatitudeNote')}</p>
+    </>
+  )}
+
+  <h2>{t(locale, 'methodWhereNumbers')}</h2>
+  <dl class="evidence" data-evidence={accuracy.length > 0 ? 'measured' : 'none'}>
+    <dt>{t(locale, 'methodEvSource')}</dt>
+    <dd>{method.source ?? t(locale, 'methodEvNotRecorded')}</dd>
+
+    {method.notes && (
+      <>
+        <dt>{t(locale, 'methodEvNotes')}</dt>
+        <dd>{method.notes}</dd>
+      </>
+    )}
+
+    {method.highLatsRule && (
+      <>
+        <dt>{t(locale, 'methodEvHighLatsLabel', { deg: method.highLatsThreshold })}</dt>
+        <dd>
+          {t(locale, 'methodEvHighLatsRule', {
+            rule: method.highLatsRule,
+            fajr: method.highLatsFajrFrac,
+            isha: method.highLatsIshaFrac
+          })}
+        </dd>
+      </>
+    )}
+
+    <dt>{t(locale, 'methodEvVerifiedLabel')}</dt>
+    <dd>
+      {accuracy.length > 0
+        ? t(locale, 'methodEvVerifiedSome', {
+            records: accuracy.reduce((a, b) => a + b.verifiedRecords, 0).toLocaleString('en-GB'),
+            spots: accuracy.reduce((a, b) => a + b.verifiedSpots, 0)
+          })
+        : t(locale, 'methodEvVerifiedNone')}
+    </dd>
+
+    <dt>{t(locale, 'methodEvSupersededLabel')}</dt>
+    <dd>
+      {method.supersededParameters && method.supersededParameters.fajrAngle !== method.fajrAngle
+        ? t(locale, 'methodEvSupersededSome', {
+            fajr: method.supersededParameters.fajrAngle,
+            isha: method.supersededParameters.ishaAngle,
+            offset: method.supersededParameters.minutesAdded,
+            threshold: method.supersededParameters.highLatsThreshold
+          })
+        : t(locale, 'methodEvSupersededNone')}
+    </dd>
+  </dl>
+
+  {accuracy.length > 0 ? (
+    <>
+      <h2>{t(locale, 'methodHowClose')}</h2>
+      {accuracy.map((a) => (
+        <p>
+          <a href={countryPath(locale, a.countrySlug)}>{a.country}</a> —{' '}
+          {a.publishesWindows
+            ? t(locale, 'methodHowCloseWindows', { inside: a.windowInside, checks: a.windowChecks })
+            : t(locale, 'methodHowCloseSingle', {
+                records: a.verifiedRecords.toLocaleString('en-GB'),
+                spots: a.verifiedSpots,
+                from: a.windowFrom,
+                to: a.windowTo,
+                mean: a.meanMinutes,
+                worst: a.worstMinutes
+              })}
+        </p>
+      ))}
+      <p><a href={accuracyPath(locale)}>{t(locale, 'methodAccuracyAllLink')}</a></p>
+    </>
+  ) : (
+    <>
+      <h2>{t(locale, 'methodHowClose')}</h2>
+      <p>{t(locale, 'methodHowCloseNone')}</p>
+      <p>
+        {t(locale, 'methodHowCloseNoneIntro')}
+      </p>
+    </>
+  )}
+
+  {sampleTable.length > 0 && (
+    <>
+      <h2>{t(locale, 'methodWeekHeading', { month: sampleMonth, name: demoName })}</h2>
+      <p class="note">
+        {demoIsReference
+          ? t(locale, 'methodWeekNoteReference')
+          : t(locale, 'methodWeekNoteCity', { name: demoName })}
+      </p>
+      <div class="table-scroll" role="region" tabindex="0" aria-label={t(locale, 'timesTableLabel')}>
+        <table data-role="demonstration">
+          <caption>{t(locale, 'methodWeekCaption', { name: demoName, month: sampleMonth, method: method.name })}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{label(locale, 'date')}</th>
+              {PRAYERS.map((p) => <th scope="col">{p}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {sampleTable.map((r) => (
+              <tr>
+                <th scope="row">{r.date.slice(8)} {r.dow}</th>
+                <td class="time">{r.fajr}</td>
+                <td class="time">{r.sunrise}</td>
+                <td class="time">{r.dhuhr}</td>
+                <td class="time">{r.asr}</td>
+                <td class="time">{r.maghrib}</td>
+                <td class="time">{r.isha}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {home && (
+        <p>
+          <a href={cityPath(locale, home.countrySlug, home.slug)}>
+            {t(locale, 'methodWeekCityLink', { name: demoName })}
+          </a>
+        </p>
+      )}
+    </>
+  )}
+
+  {examples.length > 0 && (
+    <section class="aside">
+      <h2>{t(locale, 'methodPlacesUsing')}</h2>
+      <ul>
+        {examples.map((p) => (
+          <li>
+            <a href={cityPath(locale, p.countrySlug, p.slug)}>{nameOf(p, locale).name}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

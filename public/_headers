@@ -1,0 +1,37 @@
+# Cloudflare Pages headers.
+#
+# Pages serves this file verbatim, and it is the only place a response header can be
+# set without an adapter — which is one of the reasons the site is built static rather
+# than on Workers. The same rules would need a Worker function to apply, and a Worker
+# that runs on every request is a Worker that can be down on every request.
+
+/*
+  # Strict-Transport-Security only takes effect once a domain is actually served over
+  # HTTPS, which pages.dev is. Harmless while the site is on a subdomain; a wrong
+  # max-age on a real domain is not undoable in a hurry.
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  # Nothing here loads a third-party script, so a restrictive policy costs nothing and
+  # removes the class of bug where an injected script can call anything it likes.
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), interest-cohort=()
+
+# HTML is the whole product and it is cheap to compress. Cloudflare compresses on the
+# edge by default; this is the floor rather than the mechanism.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Sitemaps, feeds and the machine-readable exports change once per build at most, so
+# a month at the edge is safe and keeps them off the origin for every crawler after
+# the first.
+/sitemap*.xml
+  Cache-Control: public, max-age=2592000
+  X-Robots-Tag: index, follow
+
+/data/*
+  Cache-Control: public, max-age=86400
+
+/*.txt
+  Cache-Control: public, max-age=3600

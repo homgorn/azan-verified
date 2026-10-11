@@ -1,0 +1,141 @@
+---
+// The region hub.
+//
+// It exists because the country hub cannot carry every city, and because "which
+// cities are in Almaty Region" is a question a reader has that a country page in a
+// flat list does not answer. It links downward to the places inside it and upward to
+// the country, so it adds no address that is only a step on the way somewhere else.
+import { t } from '../../../../lib/strings.mjs'
+import Base from '../../../../layouts/Base.astro'
+import { places, placesOfRegion, accuracyOf, nameOf, countryCodeOf, regionOf } from '../../../../lib/data.mjs'
+import { absolute, cityPath, regionPath, countryPath, methodPath, accuracyPath, alternates, localePath, LOCALE_CODES } from '../../../../lib/site.mjs'
+
+export async function getStaticPaths () {
+  const paths = []
+  for (const place of places) {
+    if (!place.regionSlug) continue
+    for (const locale of LOCALE_CODES) {
+      paths.push({
+        params: { locale, country: place.countrySlug, region: place.regionSlug },
+        props: { locale, country: place.countrySlug, region: place.regionSlug }
+      })
+    }
+  }
+  return paths
+}
+
+const { locale, country, region } = Astro.props
+// Thrown rather than redirected. A redirect here would turn a lookup that failed
+// into a page that exists and looks fine, which is the harder failure of the two to
+// notice and the one that reaches production.
+const here = placesOfRegion(countryCodeOf(country), region)
+if (here.length === 0) throw new Error(`/${locale}/${country}/${region}/ matches no place`)
+const anchor = here[0]
+const accuracy = accuracyOf(anchor.country)
+const method = anchor.methodId
+const canonical = absolute(regionPath(locale, country, region))
+const alts = alternates(`${country}/${region}`)
+const regionMeta = regionOf(anchor)
+const regionName = regionMeta?.name ?? region
+const ordered = [...here].sort((a, b) => b.population - a.population)
+const seats = ordered.filter((p) => p.tier === 'seat')
+const verified = here.filter((p) => p.proof.verifiedNearby)
+---
+
+<Base
+  locale={locale}
+  title={`Prayer times in ${regionName}`}
+  description={`Prayer times for ${here.length} places in ${regionName}, ${anchor.country}. ${seats.length} administrative ${seats.length === 1 ? 'seat' : 'seats'}. Method ${method}, ${anchor.madhhab}.`}
+  canonical={canonical}
+  alternates={alts}
+  jsonLd={[
+    {
+      '@type': 'CollectionPage',
+      '@id': canonical,
+      name: `Prayer times in ${regionName}`,
+      url: canonical,
+      isPartOf: { '@id': `${absolute(countryPath(locale, country))}#country` },
+      mainEntity: { '@id': `${canonical}#list` }
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${canonical}#list`,
+      numberOfItems: ordered.length,
+      itemListElement: ordered.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: absolute(cityPath(locale, p.countrySlug, p.slug)),
+        name: nameOf(p, locale).name
+      }))
+    },
+    {
+      '@type': 'AdministrativeArea',
+      '@id': `${absolute(countryPath(locale, country))}#${region}`,
+      name: regionName,
+      isPartOf: { '@id': `${absolute(countryPath(locale, country))}#country` }
+    }
+  ]}
+  breadcrumbs={[
+    { label: 'Home', href: localePath(locale) },
+    { label: anchor.country, href: countryPath(locale, country) },
+    { label: regionName }
+  ]}
+>
+  <Fragment slot="localeSwitch">
+    <nav class="switch" aria-label="Language">
+      {alts.filter((a) => a.hreflang !== 'x-default').map((a) => <a href={a.href} hreflang={a.hreflang}>{a.hreflang}</a>)}
+    </nav>
+  </Fragment>
+
+  <h1>{t(locale, 'regionTitle', { name: regionName })}</h1>
+
+  <p class="answer">
+    {t(locale, 'regionAnswer', { places: here.length, name: regionName, seats: seats.length, method, madhhab: anchor.madhhab })}
+    {accuracy?.meanMinutes != null && (
+      <> {t(locale, 'regionAccuracyClause', { records: accuracy.verifiedRecords, mean: accuracy.meanMinutes })}</>
+    )}
+  </p>
+
+  <h2>{t(locale, 'regionChecked')}</h2>
+  <p>
+    {t(locale, 'regionCheckedBody', {
+        verified: verified.length,
+        total: here.length,
+        rest: here.length - verified.length
+      })}
+  </p>
+
+  {seats.length > 0 && (
+    <>
+      <h2>{t(locale, 'regionSeats')}</h2>
+      <ul class="grid">
+        {seats.map((p) => (
+          <li class="card">
+            <h3><a href={cityPath(locale, p.countrySlug, p.slug)}>{nameOf(p, locale).name}</a></h3>
+            <p>{p.population ? t(locale, 'placePeople', { count: p.population.toLocaleString('en-GB') }) : t(locale, 'placeSeat')}{p.proof.verifiedNearby && <> · {t(locale, 'placeCheckedNearby')}</>}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2>{t(locale, 'regionOtherPlaces', { count: ordered.length - seats.length })}</h2>
+  <ul class="grid">
+    {ordered.filter((p) => p.tier !== 'seat').map((p) => (
+      <li class="card">
+        <h3><a href={cityPath(locale, p.countrySlug, p.slug)}>{nameOf(p, locale).name}</a></h3>
+        <p>{p.population ? p.population.toLocaleString('en-GB') : t(locale, 'placeSettlement')}{p.proof.verifiedNearby && <> · {t(locale, 'placeCheckedNearby')}</>}</p>
+      </li>
+    ))}
+  </ul>
+
+  <p class="aside-note">
+    <a href={countryPath(locale, country)}>{t(locale, 'regionAllOf', { country: anchor.country })}</a> ·
+    <a href={accuracyPath(locale)}>{t(locale, 'regionAccuracyLink')}</a>
+  </p>
+</Base>
+
+<style>
+  .switch { display: flex; gap: .5rem; margin-top: .5rem; font-size: .9rem; }
+  .aside-note { color: var(--muted); font-size: .9rem; }
+</style>

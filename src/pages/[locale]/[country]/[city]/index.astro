@@ -1,0 +1,297 @@
+---
+// The city page. This is where the site's claim is either earned or lost.
+//
+// Structure is fixed by how the page will actually be read, by a person or by an
+// answer engine that has to answer "what time is Asr in Bishkek today":
+//
+//   1. The question as the H1, because that is what was asked.
+//   2. The answer in the first sentence, before any navigation, sidebar or image.
+//      A crawler that renders no JavaScript still gets it, and ChatGPT-User fetches
+//      text HTML only.
+//   3. The full month as a real HTML table, which is the most reliably parsed
+//      structure there is.
+//   4. Where the numbers came from and how far they have been checked, next to the
+//      answer rather than on a separate page nobody visits.
+//
+// What is deliberately absent: FAQPage markup, which Google retired on 7 May 2026
+// and which now earns nothing; and any page whose only purpose is to hold links.
+
+import Base from '../../../../layouts/Base.astro'
+import { monthTable, monthArc, isSolvedMethod } from '../../../../lib/schedule.mjs'
+import { prayerLabels, weekdayLabels, monthLabel, label, title } from '../../../../lib/i18n.mjs'
+import { t } from '../../../../lib/strings.mjs'
+import { places, placesOfCountry, neighboursOf, accuracyOf, methodRegistry, nameOf, placesOfRegion, regionOf } from '../../../../lib/data.mjs'
+import { absolute, cityPath, monthPath, countryPath, regionPath, methodPath, accuracyPath, alternates, localePath, LOCALE_CODES, dataCsvPath, dataXmlPath } from '../../../../lib/site.mjs'
+
+export async function getStaticPaths () {
+  const now = new Date()
+  const paths = []
+  for (const place of places) {
+    for (const locale of LOCALE_CODES) {
+      paths.push({ params: { locale, country: place.countrySlug, city: place.slug }, props: { place, locale, now: now.toISOString() } })
+    }
+  }
+  return paths
+}
+
+const { place, locale, now: nowIso } = Astro.props
+const now = new Date(nowIso)
+const PRAYERS = prayerLabels(locale)
+const table = monthTable(place, now.getUTCFullYear(), now.getUTCMonth() + 1, weekdayLabels(locale))
+const today = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')}`
+const todayRow = table.find((r) => r.date === today) ?? table[0]
+
+const named = nameOf(place, locale)
+const accuracy = accuracyOf(place.country)
+const method = methodRegistry.find((m) => m.id === place.methodId)
+const solved = isSolvedMethod(place.methodId)
+const neighbours = neighboursOf(place)
+const region = place.regionSlug ? placesOfRegion(place.country, place.regionSlug) : []
+const regionMeta = regionOf(place)
+const canonical = absolute(cityPath(locale, place.countrySlug, place.slug))
+const alts = alternates(`${place.countrySlug}/${place.slug}`)
+const arcs = monthArc(now)
+const fmtMonth = (m, y) => monthLabel(locale, y, m)
+
+// The answer sentence. Every clause is one the page below actually supports, and the
+// prayer names are the reader's own — an answer to a question asked in Russian that
+// names the prayers in English is half an answer.
+const answerParts = []
+for (const [key, prayerName] of [['fajr', PRAYERS[0]], ['dhuhr', PRAYERS[2]], ['asr', PRAYERS[3]], ['maghrib', PRAYERS[4]], ['isha', PRAYERS[5]]]) {
+  answerParts.push(`${prayerName} ${todayRow[key]}`)
+}
+
+const jsonLd = [
+  {
+    '@type': 'Place',
+    '@id': `${canonical}#place`,
+    name: named.name,
+    alternateName: Object.values(place.names).filter((v, i, a) => v && a.indexOf(v) === i),
+    description: `Prayer times for ${named.name}, computed and checked against the published timetable.`,
+    geo: { '@type': 'GeoCoordinates', latitude: place.lat, longitude: place.lng },
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: place.country,
+      addressRegion: regionMeta?.name ?? place.admin1Ascii ?? undefined
+    },
+    url: canonical,
+    isPartOf: { '@id': `${absolute(countryPath(locale, place.countrySlug))}#country` }
+  },
+  {
+    // A schedule as a dataset rather than as prose. No schema.org type exists for
+    // a prayer timetable, and inventing one would be a worse signal than saying
+    // plainly what the object is.
+    '@type': 'Dataset',
+    '@id': `${canonical}#schedule`,
+    name: `Prayer times, ${named.name}`,
+    description: `Daily prayer times for ${named.name}, computed by solar altitude for the published method and checked against the authority's timetable.`,
+    creator: { '@id': `${absolute('/')}#organization` },
+    temporalCoverage: `${arcs[0].year}-${String(arcs[0].month).padStart(2, '0')}`,
+    spatialCoverage: { '@type': 'Place', name: named.name },
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolute(dataCsvPath(place.countrySlug, new Date().getUTCFullYear())) },
+      { '@type': 'DataDownload', encodingFormat: 'application/xml', contentUrl: absolute(dataXmlPath(place.countrySlug, new Date().getUTCFullYear())) }
+    ],
+    variableMeasured: ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']
+  }
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: localePath(locale) },
+  { label: place.country, href: countryPath(locale, place.countrySlug) },
+  ...(regionMeta ? [{ label: regionMeta.name, href: regionPath(locale, place.countrySlug, regionMeta.slug) }] : []),
+  { label: named.name }
+]
+---
+
+<Base
+  locale={locale}
+  title={title(locale, 'city', { name: named.name })}
+  description={`Prayer times for ${named.name}: ${answerParts.join(', ')}. Method ${method?.name ?? place.methodId}, ${place.madhhab}. Checked against the published timetable.`}
+  canonical={canonical}
+  alternates={alts}
+  jsonLd={jsonLd}
+  breadcrumbs={breadcrumbs}
+  keywords={['prayer times', named.name, place.country, method?.name ?? '', place.madhhab ?? ''].filter(Boolean)}
+>
+  <Fragment slot="countryNav">
+    {placesOfCountry(place.country).length > 0 && (
+      <a href={countryPath(locale, place.countrySlug)}>{place.country}</a>
+    )}
+  </Fragment>
+
+  <Fragment slot="localeSwitch">
+    <nav class="switch" aria-label="Language">
+      {alts.filter((a) => a.hreflang !== 'x-default').map((a) => (
+        <a href={a.href} hreflang={a.hreflang} lang={a.hreflang} aria-current={a.hreflang === locale ? 'page' : undefined}>{a.hreflang}</a>
+      ))}
+    </nav>
+  </Fragment>
+
+  <Fragment slot="footer">
+    <p>
+      <a href={methodPath(locale, place.methodId)}>How {method?.name ?? place.methodId} is calculated</a> ·
+      <a href={accuracyPath(locale)}>Accuracy, per country</a> ·
+      <a href={dataCsvPath(place.countrySlug, now.getUTCFullYear())}>CSV, {now.getUTCFullYear()}</a> ·
+      <a href={dataXmlPath(place.countrySlug, now.getUTCFullYear())}>XML, {now.getUTCFullYear()}</a>
+    </p>
+  </Fragment>
+
+  <h1>{title(locale, 'cityToday', { name: named.name, value: today })}</h1>
+
+  <p class="answer">
+    {title(locale, 'answerOn', { name: named.name, value: today })}{' '}
+    {answerParts.join(', ')}.
+  </p>
+
+  {named.isLatinFallback && (
+    <p class="latin-fallback">{t(locale, 'latinFallback')}</p>
+  )}
+
+  {
+    /* Seven columns of 
+owrap times do not fit a 390px phone, and a table will not shrink
+       below its minimum content width — so the page scrolled sideways instead of the
+       table. The region scrolls; the table keeps its columns. tabindex makes that region
+       reachable by keyboard. */
+  }
+  <div class="table-scroll" role="region" tabindex="0" aria-label={t(locale, 'timesTableLabel')}>
+    <table>
+    <caption>{fmtMonth(now.getUTCMonth() + 1, now.getUTCFullYear())}, {label(locale, 'localTime')}, UTC{place.utcOffsets.jan >= 0 ? '+' : ''}{place.utcOffsets.jan}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{label(locale, 'date')}</th>
+        {PRAYERS.map((p) => <th scope="col">{p}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {table.map((row) => (
+        <tr>
+          <th scope="row">{row.date.slice(8)} {row.dow}</th>
+          <td class="time">{row.fajr}</td>
+          <td class="time">{row.sunrise}</td>
+          <td class="time">{row.dhuhr}</td>
+          <td class="time">{row.asr}</td>
+          <td class="time">{row.maghrib}</td>
+          <td class="time">{row.isha}{row.ishaNextDay && <sup title="falls after local midnight">+1</sup>}</td>
+        </tr>
+      ))}
+    </tbody>
+    </table>
+  </div>
+
+  <h2>{t(locale, 'monthHeading')}</h2>
+  <p class="hint">{t(locale, 'monthsExplain')}</p>
+  <ul>
+    {arcs.map((a) => (
+      <li>
+        <a href={monthPath(locale, place.countrySlug, place.slug, a.year, a.month)}>{fmtMonth(a.month, a.year)}</a>
+        {a.isCurrent && <span class="now"> — {t(locale, 'thisMonth')}</span>}
+      </li>
+    ))}
+  </ul>
+
+  <h2>{label(locale, 'whereFrom')}</h2>
+  {/*
+    The evidence block. Every sentence comes from `strings.mjs`, in the reader's language.
+
+    It was written here in English on all five locales, which is the specific failure
+    this project exists to argue against: a Russian page whose verification claim is in
+    English reads as a claim that was verified somewhere else, by someone, in a language
+    the reader cannot check. The claim has to be in the language of the page or it is
+    not made.
+  */}
+  <dl class="evidence" data-evidence="measured">
+    <dt>{t(locale, 'evidenceMethod')}</dt>
+    <dd>
+      {method?.name ?? place.methodId} · {place.madhhab}
+      {solved && (
+        <>
+          {' — '}
+          <strong>{t(locale, 'methodNotPublishedShort')}</strong>{' '}
+          {t(locale, 'methodNotPublishedRest')}
+        </>
+      )}
+      {' · '}
+      <a href={methodPath(locale, place.methodId)}>{label(locale, 'fullMethod')}</a>
+    </dd>
+
+    <dt>{t(locale, 'evidenceCheckedAgainst')}</dt>
+    <dd>
+      {accuracy && !accuracy.publishesWindows
+        ? t(locale, 'evidenceChecksPerCountry', {
+            records: accuracy.verifiedRecords.toLocaleString('en-GB'),
+            spots: accuracy.verifiedSpots,
+            from: accuracy.windowFrom,
+            to: accuracy.windowTo,
+            mean: accuracy.meanMinutes,
+            worst: accuracy.worstMinutes ?? '—'
+          })
+        : null}
+      {accuracy?.publishesWindows
+        ? t(locale, 'evidenceChecksWindows', {
+            inside: accuracy.windowInside,
+            total: accuracy.windowChecks
+          })
+        : null}
+      {!accuracy && t(locale, 'evidenceNoCountryRecords')}
+    </dd>
+
+    <dt>{t(locale, 'evidenceThisPlace')}</dt>
+    <dd>
+      {place.proof.verifiedNearby
+        ? t(locale, 'evidenceVerifiedNearby', {
+            km: place.proof.nearestVerifiedKm,
+            label: place.proof.nearestVerifiedLabel,
+            days: place.proof.methodRecords
+          })
+        : t(locale, 'evidenceNotVerified')}
+    </dd>
+
+    <dt>{t(locale, 'evidenceTimezone')}</dt>
+    <dd>
+      {place.timezone} ·{' '}
+      {t(locale, 'evidenceUtcOffsets', {
+        jan: `${place.utcOffsets.jan >= 0 ? '+' : ''}${place.utcOffsets.jan}`,
+        jul: `${place.utcOffsets.jul >= 0 ? '+' : ''}${place.utcOffsets.jul}`
+      })}
+      {place.utcOffsets.observesDst && ` · ${t(locale, 'evidenceObservesDst')}`}
+    </dd>
+  </dl>
+
+  {neighbours.length > 0 && (
+    <aside class="aside">
+      <h2>{t(locale, 'nearHeading')} {named.name}</h2>
+      <ul>
+        {neighbours.map(({ place: n, km }) => {
+          const nn = nameOf(n, locale)
+          return (
+            <li>
+              <a href={cityPath(locale, n.countrySlug, n.slug)}>{nn.name}</a>
+              <span class="km">{km} km</span>
+            </li>
+          )
+        })}
+      </ul>
+    </aside>
+  )}
+
+  {region.length > 1 && (
+    <aside class="aside">
+      <h2>{t(locale, 'alsoInRegion')} {regionMeta?.name}</h2>
+      <ul>
+        {region.filter((r) => r.geonameId !== place.geonameId).slice(0, 12).map((r) => (
+          <li><a href={cityPath(locale, r.countrySlug, r.slug)}>{nameOf(r, locale).name}</a></li>
+        ))}
+      </ul>
+    </aside>
+  )}
+</Base>
+
+<style>
+  .switch { display: flex; gap: .5rem; margin-top: .5rem; font-size: .9rem; }
+  .switch a { text-decoration: none; padding: .1rem .35rem; border: 1px solid var(--line); border-radius: .25rem; }
+  .switch a[aria-current="page"] { font-weight: 700; }
+  .hint { color: var(--muted); font-size: .9rem; max-width: var(--max); }
+  .now { color: var(--muted); }
+</style>

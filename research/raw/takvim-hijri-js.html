@@ -1,0 +1,146 @@
+//last update 29.12.2014, day from 1524 to 1525
+//last update 14.07.2015, day from 1525 to 1524. Need to descrease if day should be more, if today 27 day of Ramadan, then by changing to 1524 I'll make //it 28 day of Ramadan.
+//last update 02.10.2015, day from 1524 to 1525. it was 19 day of Zulhija, should be 18 day (make it for one day minus)
+//last update 01.05.2016, day from 1525 to 1524. it was 23th day of Rajab, should be 24th day (make it for one day more)
+//last update 18.05.2017, day from 1524 to 1525. it was 22nd day of Shaaban, should be 21st day (make it for one day less)
+//last update 27.06.2017, day from 1525 to 1524. it was 2nd day of Shavvol, should be 3rd day (make it for one day more)
+//last update 16.05.2018, day from 1524 to 1526. it was 1st day of Ramazan, should be 30th day of Shaaban(make it for one day more)
+//last update 14.06.2018, day from 1526 to 1525. Ramazan days changed from 30 days to 29 days.
+//last update 16.08.2018, day from 1525 to 1524. should be 6th day of Zulkhidja, if was 4th.
+//last update 05.06.2019, day from 1524 to 1525. should be 1st day of Shavval, it was 2nd (June 5th).
+//last update 04.11.2019, day from 1525 to 1524. should be 7th day of R_Avval, it was 6th (Nov 4th).
+//last update 22.04.2020, day from 1524 to 1525. Should be Shavval 30th, but was showing Ramadan 1st.
+//last update 03.02.2022, day from 1525 to 1524. should be 2nd day of Shavval but shows 1st day. Changed "jd" and "bb". 
+//last update 03.01.2023, day from 1524 to 1525. should be 10th day of Juma-al Sani but shows 11th day. Changed "jd" and "bb". 
+//last update 07.03.2023, day from 1525 to 1524. should be 15th day of Shaaban but shows 14th day. Changed "jd" and "bb".
+//last update 21.03.2023, day from 1524 to 1525. should be 1st day of Ramadan on 23.03.2023 but shows 2nd day. Changed "jd" and "bb".
+//last update 20.04.2023, day from 1525 to 1524. should be 1st day of Shavval on 21.04.2023 but shows 30th day of Ramadan. Changed "jd" and "bb".
+//last update 08.03.2023, day from 1524 to 1525. should be 1st day of Ramadan on 08.03.2024 but shows 2nd day of Ramadan. Changed "jd" and "bb".
+//last update 14.06.2024, day from 1525 to 1524. should be 8th day of Zulhijja on 14.06.2024 but shows 7th day of Zulhijja. Changed day_changer.
+//last update 25.02.2024, day from 1524 to 1525. should be 1st of Ramadan on 01.03.2025 but shows 2nd. Changed day_changer.
+/*
+
+day_changer -> 1524 -> increases the days
+day_changer -> 1525 -> decreases the days
+
+2018-05-16, it was showing 29th day of Shaaban, when it should be 30th day:
+1. changed "jd" and "bb" from 1524 to 1526
+2. added +1 day for the Islamic date, because it was showing 29th day of Shaaban, when it should be 30th day:
+	myRes[5] = id + 1; //islamic date
+
+2018-06-14:
+Ramadan changed from 30 days to 29 days, so changed the:
+bb: from 1526 => 1525
+jd from 1526 => 1525	
+	
+*/
+
+// JavaScript Document.
+
+// use to adjust hijri dates
+day_changer = 1524
+
+function gmod(n,m){
+return ((n%m)+m)%m;
+}
+
+function kuwaiticalendar(adjust){
+var today = new Date();
+if(adjust) {
+    adjustmili = 1000*60*60*24*adjust; 
+    todaymili = today.getTime()+adjustmili;
+    today = new Date(todaymili);
+}
+day = today.getDate();
+month = today.getMonth();
+year = today.getFullYear();
+m = month+1;
+y = year;
+if(m<3) {
+    y -= 1;
+    m += 12;
+}
+
+a = Math.floor(y/100.);
+b = 2-a+Math.floor(a/4.);
+if(y<1583) b = 0;
+if(y==1582) {
+    if(m>10)  b = -10;
+    if(m==10) {
+        b = 0;
+        if(day>4) b = -10;
+    }
+}
+
+/* 1524 days*/
+jd = Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+day+b-day_changer;
+
+b = 0;
+if(jd>2299160){
+    a = Math.floor((jd-1867216.25)/36524.25);
+    b = 1+a-Math.floor(a/4.);
+}
+bb = jd+b+day_changer;
+cc = Math.floor((bb-122.1)/365.25);
+dd = Math.floor(365.25*cc);
+ee = Math.floor((bb-dd)/30.6001);
+day =(bb-dd)-Math.floor(30.6001*ee);
+month = ee-1;
+if(ee>13) {
+    cc += 1;
+    month = ee-13;
+}
+year = cc-4716;
+
+
+wd = gmod(jd+1,7)+1;
+
+iyear = 10631./30.;
+epochastro = 1948084;
+epochcivil = 1948085;
+
+shift1 = 8.01/60.;
+
+z = jd-epochastro;
+cyc = Math.floor(z/10631.);
+z = z-10631*cyc;
+j = Math.floor((z-shift1)/iyear);
+iy = 30*cyc+j;
+z = z-Math.floor(j*iyear+shift1);
+im = Math.floor((z+28.5001)/29.5);
+if(im==13) im = 12;
+id = z-Math.floor(29.5001*im-29);
+
+var myRes = new Array(8);
+
+myRes[0] = day; //calculated day (CE)
+myRes[1] = month-1; //calculated month (CE)
+myRes[2] = year; //calculated year (CE)
+myRes[3] = jd-1; //julian day number
+myRes[4] = wd-1; //weekday number
+myRes[5] = id; //islamic date, if plus/minus day here then Islamic date on the site will be changed to 1 day more (+1)/less (-1)
+myRes[6] = im-1; //islamic month
+myRes[7] = iy; //islamic year
+
+return myRes;
+}
+function writeIslamicDateTj(adjustment) {
+var iMonthNames = new Array("Муҳаррам","Сафар","Рабеъ-ул Аввал","Рабеъ-ул Сонӣ",
+"Ҷимод-ул Аввал","Ҷимод-ул Сонӣ","Раҷаб","Шаъбон",
+"Рамазон","Шаввол","Зулқаъда","Зулҳиҷа");
+var $suffix = "";
+var iDate = kuwaiticalendar(adjustment);
+
+	if (iDate[5]==2 || iDate[5]==3 || iDate[5]==22 || iDate[5]==23 || iDate[5]==30)
+		{ 
+			var $suffix = "юм"; 
+		} else {
+				   var $suffix = "ум"; 	
+				}
+			
+var outputIslamicDate = iDate[5] + $suffix + " рӯзи моҳи " + iMonthNames[iDate[6]] + ", с. " + iDate[7] + " (ҳиҷрӣ) ";
+return outputIslamicDate;
+}
+
+//document.write(writeIslamicDate());
+document.getElementById("hijri").innerHTML= writeIslamicDateTj();

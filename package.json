@@ -1,0 +1,36 @@
+{
+  "name": "azan-next",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prayer times platform: verified calculation core, month/year archives, hub crawler, PWA with adhan.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "baseline:capture": "node tools/capture-baseline.mjs",
+    "baseline:verify": "node tools/verify-baseline.mjs",
+    "crawl": "node tools/crawl-sitemap.mjs",
+    "data": "node --no-warnings=ExperimentalWarning tools/site/build-places.mjs",
+    "notes:sync": "node --no-warnings=ExperimentalWarning tools/db/sync-notes.mjs",
+    "build": "npm run data && npm run notes:sync && npm run verify:notes && npm run check:templates && npm run check:types && npm run build:site && npm run verify",
+    "build:site": "node --no-warnings=ExperimentalWarning --max-old-space-size=1024 tools/site/timed-build.mjs",
+    "check:types": "node --no-warnings=ExperimentalWarning tools/site/astro-check-gate.mjs",
+    "check:templates": "node --no-warnings=ExperimentalWarning tools/site/check-hub-templates.mjs",
+    "verify": "node --no-warnings=ExperimentalWarning --max-old-space-size=3072 tools/site/verify-site.mjs",
+    "verify:notes": "node --no-warnings=ExperimentalWarning tools/site/verify-notes.mjs",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "deploy": "wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.3.5",
+    "wrangler": "^4.145.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@resvg/resvg-js": "^2.6.2",
+    "typescript": "^6.0.3"
+  }
+}

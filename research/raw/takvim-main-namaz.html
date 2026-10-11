@@ -1,0 +1,2201 @@
+	        
+
+
+  
+	<meta http-equiv="refresh" content="300">
+  <meta name="description" content="время намазов по времени Душанбе, таквими мохи Шарифи Рамазон, вактхои намоз барои Точикистон Душанбе, вақтҳои намоз барои Тоҷикистон Душанбе, хабархои чахон, новости мира, спорта, науки, экономики, рузхои хичри мусулмонӣ ҳиҷри pray time dushanbe">	
+	<link rel="stylesheet" type="text/css" href="css/n_new_styles.css?v=202510041624">
+
+	<script src="js/dist/sweetalert.min.js"></script> 
+	<link rel="stylesheet" type="text/css" href="js/dist/sweetalert.css">	
+
+ 
+
+<script type="text/javascript" charset="UTF-8" src="js/jquery-1.11.1.min.js"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+		
+		// Создаем две переменные с названиями месяцев и дней недели в массиве
+		var monthNames = ["","Январ", "Феврал", "Март", "Апрел", "Май", "Июн", "Июл", "Август", "Сентябр", "Октябр", "Ноябр", "Декабр" ]; 
+		var dayNames= ["Якшанбе","Душанбе","Сешанбе","Чоршанбе","Панҷшанбе","Ҷумъа","Шанбе"]
+		
+		// Создаем объект newDate()
+		var newDate = new Date();
+		// Извлекаем текущую дату из объекта Date
+		newDate.setDate(newDate.getDate());
+		// Навыходе день, дата, месяц и год    
+		$('#Date').html(dayNames[newDate.getDay()] + ", " + 27 + ' ' + monthNames[09] + ", c. " + 2026);
+			
+		}); 
+</script>
+
+
+
+
+													
+					<div style="text-align:center">
+	 						 
+	 						 <!-- Hijra Date -->
+	 						 <span id="hijri"> </span> <br>
+	 			 <script type="text/javascript" charset="UTF-8" src="js/hijri_date_tj.js"></script> 
+
+               <!-- Detail Date info -->   
+	 						 <span id="Date"> </span>
+	 						 
+
+                    <span class="clock_main">
+
+                        <ul>
+                            <li id="hours"></li>
+                            <li id="point">:</li>
+                            <li id="min"></li>
+                            <li id="point">:</li>
+                            <li id="sec"></li>
+                        </ul>
+									</span>
+
+
+                   		<!-- Определяем текущее время намаза -->
+                        <!-- а также проверяем, если промежутки между намазами то сообщение выводить другое -->
+     
+          <span id="namaz_name_h1"> Ҳозир вақти намози: "Пешин" </span> <br>
+                            <span id="namaz_name_h2"> То охири "Пешин" мондааст:</span>
+                    <span class="clock">
+                        <ul>
+                            <li id="hours_down"></li>
+                            <li id="point">:</li>
+                            <li id="min_down"></li>
+                            <li id="point">:</li>
+                            <li id="sec_down"></li>
+                        </ul>
+										</span>
+
+				 <!--- For Printing Current Namaz time and Next namaz time info  -->
+				<div id="next_namaz_time_block">
+				</div>
+
+   </div> 
+
+
+
+
+    <!-- Begin. JavaScript -->
+
+
+
+
+<script Language="JavaScript">
+
+             /* Обратный отсчет времени намазов */
+	var timer;
+	var hours_down = 00;
+	var min_down   = 34;
+	var sec_down   = 35;
+
+ function display_down() {
+
+			//Для того, чтобы вместо 60 показать 0 секунд при обратном отсчете
+			if (sec_down<1) {sec_down=0;}
+			
+			//Если переменная секунда еще не ноль то, минусуем по одной секунде
+			if (sec_down>=0) { sec_down-=1; }
+			
+			//Если секунда стала равным ноль, а минута еще больше нуля то, минусуем одну минуту
+			//и секунду делаем 60
+			if (sec_down<0 && min_down>0)
+			{
+			  min_down-=1;
+			  sec_down=59;
+			}
+			
+			//Если минут уже ноль, но часы больше нуля то, делаем минус 1 час
+			if (min_down==0 && hours_down>0)
+			{
+			  hours_down-=1;
+			  min_down=59;
+			}
+			
+			//Если минута и часы равны нулю то, переменную минута обнуляем
+			else if (min_down==0 && hours_down==0) { min_down=0; }
+			
+			//Если секунда, минута и часы равны нулю то, все переменные обнуляем и
+			//останавливаем счетчик
+			else if (min_down==0 && hours_down==0 && sec_down==0) { sec_down=0; }
+			if (hours_down==0)
+			    hours_down=0;
+			
+			if (sec_down<10)
+			  sec2display = "0"+sec_down;
+			else
+			  sec2display = sec_down;
+			
+			if (min_down<10)
+			  min2display = "0"+min_down;
+			else
+			  min2display = min_down;
+			
+			if (hours_down<10)
+			  hour2display = "0"+hours_down;
+			else
+			  hour2display = hours_down;
+
+
+
+		document.getElementById("hours_down").innerHTML = hour2display;
+		document.getElementById("min_down").innerHTML = min2display;
+		document.getElementById("sec_down").innerHTML = sec2display;
+		
+		timer = setTimeout("display_down();", 1000);
+  }
+
+	display_down();
+
+	function stop() {
+	  clearTimeout(timer);
+	}
+	function start() {
+	  timer = setTimeout("display_down();", 1000);
+	}
+
+	var cities = ['шаҳри Душанбе', 'н. Айни','н. Ашт','ш. Бӯстон','ш. Ваҳдат','ш. Истаравшан','ш. Исфара','ш. Конибодом','ш. Кӯлоб','ш. Қӯрғонтеппа','Мурғоб','ш. Норак','ш. Панҷакент','н. Рашт','н. Турсунзода','ш. Ҳисор','ш. Хоруғ','ш. Хуҷанд','н. Шаҳритус'];
+	var shifts = [0,5,-9,-7,0,-5,-9,-9,-5,4,-20,-4,5,-7,0,0,-12,-7,5];
+	var curr_shift = 0;
+
+
+     function getCookie(name) {
+        var matches = document.cookie.match(new RegExp(
+        "(?:^|; )" + name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, '\\$1') + "=([^;]*)"
+       ))
+      return matches ? decodeURIComponent(matches[1]) : undefined
+}
+    function setCookie(name, value, props) {
+	    props = props || {}
+	    var exp = props.expires
+	    if (typeof exp == "number" && exp) {
+	        var d = new Date()
+	        d.setTime(d.getTime() + exp*1000)
+	        exp = props.expires = d
+    }
+   
+   if(exp && exp.toUTCString) { props.expires = exp.toUTCString() }
+	    value = encodeURIComponent(value)
+	    var updatedCookie = name + "=" + value
+	    for(var propName in props){
+	        updatedCookie += "; " + propName
+	        var propValue = props[propName]
+	        if(propValue !== true){ updatedCookie += "=" + propValue }
+    }
+    document.cookie = updatedCookie;
+
+ }
+  function deleteCookie(name) {
+    setCookie(name, "", { expires: -1 })
+   }
+    
+    
+    function fn(){
+       var elem= document.getElementsByName('sel')[0]
+       var currentOptionIndex= elem.selectedIndex;
+        setCookie('OptionIndex', currentOptionIndex);
+			}
+
+      
+      var elem = document.getElementsByName('sel')[0]; //Из элемента Select берем значение "option name"
+      //Передаем значение "option name" в функцию getCookie чтобы проверить наличие лишних символов. 
+      //Теперь мы сможем использовать значение "elem.selectedIndex" для нахождения данных в массиве "shift"
+      elem.selectedIndex = getCookie('OptionIndex'); 
+
+        
+    window.onload=function(){
+ 
+ stop(); //Останавливаем таймер
+
+
+	var shift = shifts[jQuery('.select-outer select option:selected').attr('name')]; //Получаем сдвиг
+	var minutes = min_down+parseInt(shift-curr_shift); //Получаем новое время для города, прибавив сдвиг к текущему времени
+	//console.log(minutes);
+	//console.log(min_down);
+	//console.log(shift, "Это шифт");
+	var nminutes = Math.abs(minutes)-shift;
+
+ // Проверяем на валидность новое время
+		if (minutes > 60) {
+		  min_down = 0;
+		  hours_down++;
+		  minutes-=59;
+		}
+		if (minutes < 0) {
+		  hours_down--;
+		  minutes = (60-Math.abs(minutes))
+				}
+				if (hours_down < 0) {
+				   swal({
+				    title: "<span id=\"swal_title\"> \u0414\u0430\u0440 \u0448\u0430\u04b3\u0440\u0438 (\u043d\u043e\u04b3\u0438\u044f\u0438) \u0428\u0443\u043c\u043e \u04b2\u043e\u0437\u0438\u0440 \u0412\u0430\u049b\u0442\u0438 \u043d\u0430\u043c\u043e\u0437\u0438 \"\u0410\u0441\u0440\"!" + "",
+				    text: "<span id=\"swal_text\"> \u0412\u0430\u049b\u0442\u04b3\u043e\u0438 \u043d\u0430\u043c\u043e\u0437\u0438 \"\u0410\u0441\u0440\" \u0431\u0430\u0440\u043e\u0438 \u0448\u0430\u04b3\u0440\u0438 \u0428\u0443\u043c\u043e \u0434\u0430\u0440 \u043f\u043e\u0451\u043d \u043e\u0432\u0430\u0440\u0434\u0430 \u0448\u0443\u0434\u0430\u0430\u0441\u0442." + "",
+						html: true,	  	
+
+				    showConfirmButton: true
+				    });
+
+				   //var nextnamoz_az = "15:19:00";
+				   //var nextnamoz_to = "16:56:00";
+				   //var nextTimer = nextnamoz_az - nextnamoz_to;
+				   //console.log(nextTimer, "nextimer");
+				//setTimeout("location.reload();", 5000);
+				}
+				min_down = minutes;
+			curr_shift = shift;
+
+	start(); //Перезапускаем таймер
+ };
+
+ //console.log(getCookie('OptionIndex'));
+
+
+	jQuery('#block_time').change(function(e) {
+	  e.preventDefault();
+
+ stop(); //Останавливаем таймер
+
+  var shift = shifts[jQuery('.select-outer select option:selected').attr('name')]; //Получаем сдвиг
+
+	var minutes = min_down+parseInt(shift-curr_shift); //Получаем новое время для города, прибавив сдвиг к текущему времени
+	console.log(minutes);
+	console.log(min_down);
+	console.log(shift, "Это шифт");
+	var nminutes = Math.abs(minutes)-shift;
+
+ // Проверяем на валидность новое время
+  if (minutes > 60) {
+  min_down = 0;
+	  hours_down++;
+	  minutes-=59;
+	}
+	if (minutes < 0) {
+	  hours_down--;
+	  minutes = (60-Math.abs(minutes))
+	}
+/*	if (hours_down < 0) {
+	
+	   swal({
+	    title: "Время намаза для данного региона уже прошло!" + minutes,
+	    text: "Намози оянда: Аср \n\r аз 15:19:00 то 16:56:00 ",
+		  type: 'info',	    
+	    showConfirmButton: true
+	    });
+				
+	   //var nextnamoz_az = "15:19:00";
+	   //var nextnamoz_to = "16:56:00";
+	   //var nextTimer = nextnamoz_az - nextnamoz_to;
+	   //console.log(nextTimer, "nextimer");
+	//setTiswalmeout("location.reload();", 5000);
+ }*/
+
+	min_down = minutes;
+	curr_shift = shift;
+	
+	//1000 - 1 second. We need to reload the page because Namaz Time for Today, Tomorrow and AfterTomorrow also need to be Updated.
+				setTimeout("location.reload();", 500); 
+  
+  start(); //Перезапускаем таймер. While we using Reload Page we don't need it.
+ });
+
+</script>
+
+<!-- End. Обратный отсчет времени намазов -->
+
+
+  <!-- Begin. Главные часы -->
+
+ <script Language="JavaScript">
+         
+            var hours = 15;
+            var min = 54;
+            var sec = 25;
+           
+      function display_up() {
+           
+              sec+=1;
+           
+            if (sec>=60)
+            {
+	            min+=1;
+	            sec=0;
+            }
+            if (min>=60)
+            {
+	            hours+=1;
+	            min=0;
+            }
+            if (hours>=24)
+	            hours=0;
+	            
+            
+            if (sec<10)
+               sec2display = "0"+sec;
+            else
+               sec2display = sec;
+            
+            
+            if (min<10)
+               min2display = "0"+min;
+            else
+               min2display = min;
+            
+            if (hours<10)
+               hour2display = "0"+hours;
+            else
+               hour2display = hours;
+            
+            document.getElementById("hours").innerHTML = hour2display;
+            document.getElementById("min").innerHTML = min2display;
+            document.getElementById("sec").innerHTML = sec2display;
+            setTimeout("display_up();", 1000);
+       }
+            display_up();
+    
+ </script>
+    <!-- End. Главные часы -->
+
+
+    <!-- Begin. Ракааты намазов в левом углу сайта -->
+    
+ <script Language="JavaScript">
+
+ /* Определяем день недели для показа ракаатов Пятничного намаза*/
+
+		var dayNames_for_rakaat= ["Якшанбе","Душанбе","Сешанбе","Чоршанбе","Панҷшанбе","Ҷумъа","Шанбе"]
+
+	// Создаем объект newDate()
+		var newDate = new Date();
+	// Извлекаем текущую дату из объекта Date
+		newDate.setDate(newDate.getDate());
+
+	  var week_day = dayNames_for_rakaat[newDate.getDay()];
+
+ 
+ /* Определяем текущее время, чтобы до 13:20 удалить ракааты Пятничной молитвы*/ 
+		var hour_for_jumaa_rakaat = 15;
+		var min_for_jumaa_rakaat  = 54;		
+
+
+ /* Определяем текущий намаз, чтобы показать Раккаты*/
+  var name_of_namaz = "peshin";
+  /* Сохраним данные о ракъатах в этой переменной*/
+  var rakaat = "";
+
+	/*Web element from holly file, TJ Side*/
+	var wb_element_rakaaty = "wb_element_instance7";
+	  
+  /* Найдем текущий намаз и покажем ракъаты*/
+ switch (name_of_namaz) {
+  	
+	/* Для Намаза Бомдод*/
+			case 'bomdod':
+		  rakaat = "<div id=\"rakaat_div_namaz_name_cur\">" +  "Намози Бомдод:" + "<div id=\"rakaat_div_namaz_rakaat_cur\">" + "2 ракъат суннат" + "<br>" + "2 ракъат фарз" + "<br>" + "<br>" + 
+		  				 "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Пешин:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "4 ракъат суннат" + "<br>" + "4 ракъат фарз" + "<br>" + "2 ракъат суннат" + "</div>" + "</div>" + "</div>" + "</div>";
+			break;
+
+	/* До намаза Пешин и Если день недели Ҷумъа, то покажем ракъата Намози Ҷумъа*/
+			case 'between_bom_peshin':
+		  if (week_day != "Ҷумъа") {	
+		  			rakaat = "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Пешин:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "4 ракъат суннат" + "<br>" + "4 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "<br>" +
+		  								"<div id=\"rakaat_div_namaz_name_next\">" + "Баъд аз Пешин намози Аср:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "4 ракъат фарз" + "</div>" + "</div>" + "</div>" + "</div>";
+				} else {
+						rakaat = "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Пешин:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "4 ракъат суннат" + "<br>" + "4 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "<br>" +
+						         "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Ҷумъа:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "4 ракъат суннат" + "<br>" + "2 ракъат фарз" + "<br>" + "4 ракъат суннат" + "</div>" + "</div>" + "</div>" + "</div>";
+					}
+			break;	
+		
+		
+	/* Намаз Пешин и Если день недели Ҷумъа, то покажем ракъаты Намози Ҷумъа и в 13:21 прекращаем показывать*/
+		  case 'peshin':
+			  if (week_day == 'Ҷумъа' && hour_for_jumaa_rakaat == 13 && min_for_jumaa_rakaat <= 20)
+			      {	
+			  			rakaat = "<div id=\"rakaat_div_namaz_name_cur\">" + "Намози Пешин:" + "<div id=\"rakaat_div_namaz_rakaat_cur\">" + "4 ракъат суннат" + "<br>" + "4 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "<br>" + 
+							         "<div id=\"rakaat_div_namaz_name_cur\">" + "Намози Ҷумъа:" + "<div id=\"rakaat_div_namaz_rakaat_cur\">" + "4 ракъат суннат" + "<br>" + "2 ракъат фарз" + "<br>" + "4 ракъат суннат" + "</div>" + "</div>" + "</div>" + "</div>";     	
+
+					} else if (week_day == 'Ҷумъа' && hour_for_jumaa_rakaat == 13 && min_for_jumaa_rakaat > 20) {
+							rakaat = "<div id=\"rakaat_div_namaz_name_cur\">" + "<div id=\"rakaat_div_namaz_name_cur\">" + "Намози Пешин:" + "<div id=\"rakaat_div_namaz_rakaat_cur\">" + "4 ракъат суннат" + "<br>" + "4 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "<br>" +
+			  				 			 "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Аср:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "4 ракъат фарз" + "</div>" + "</div>" + "</div>" + "</div>";	
+						} else {
+							
+							rakaat = "<div id=\"rakaat_div_namaz_name_cur\">" +  "Намози Пешин:" + "<div id=\"rakaat_div_namaz_rakaat_cur\">" + "4 ракъат суннат" + "<br>" + "4 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "<br>" +
+			  				 			 "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Аср:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "4 ракъат фарз" + "</div>" + "</div>" + "</div>" + "</div>";	
+							}
+
+			break;	
+	
+			
+	/* Намаз Аср*/
+			case 'asr':
+		  rakaat = "<div id=\"rakaat_div_namaz_name_cur\">" + "Намози Аср: " + "<div id=\"rakaat_div_namaz_rakaat_cur\">" + "4 ракъат фарз" + "<br>" + "<br>" +
+		  				 "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Шом:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "3 ракъат фарз" + "<br>" + "2 ракъат суннат" + "</div>" + "</div>" + "</div>" + "</div>";
+			break;	
+			
+	/* Намаз Аср*/
+			case 'asr':
+		  rakaat = "<div id=\"rakaat_div_namaz_name_cur\">" +  "Намози Аср: " + "<div id=\"rakaat_div_namaz_rakaat_cur\">" + "4 ракъат фарз" + "<br>" + "<br>" +
+		  				 "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Шом:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "3 ракъат фарз" + "<br>" + "2 ракъат суннат" + "</div>" + "</div>" + "</div>" + "</div>";
+			break;						
+
+	/* После намаза Аср и До намаза Шом*/
+			case 'forbidden_time':
+		  rakaat = "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Шом:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "3 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "<br>" +
+		  				 "<div id=\"rakaat_div_namaz_name_next\">" + "Баъд аз Шом намози Хуфтан:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "4 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "3 ракъат Витри Воҷиб" + "</div>" + "</div>" + "</div>" + "</div>";
+			break;													
+
+
+	/* Намаз Шом*/
+			case 'shom':
+		  rakaat = "<div id=\"rakaat_div_namaz_name_cur\">" +  "Намози Шом: " + "<div id=\"rakaat_div_namaz_rakaat_cur\">" + "3 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "<br>" +
+		  				 "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Хуфтан:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "4 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "3 ракъат Витри Воҷиб" + "</div>" + "</div>" + "</div>" + "</div>";
+			break;													
+
+
+	/* После намаза Шом и До намаза Хуфтан*/
+			case 'shom_khuftan_between':
+		  rakaat = "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Хуфтан:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "4 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "3 ракъат Витри Воҷиб" + "<br>" + "<br>" + 
+		 					 "<div id=\"rakaat_div_namaz_name_next\">" + "Баъд аз Хуфтан намози Бомдод:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "2 ракъат суннат" + "<br>" + "2 ракъат фарз" + "</div>" + "</div>" + "</div>" + "</div>";
+			break;
+		
+	/* Намаз Хуфтан*/
+			case 'khuftan_do':
+			case 'khuftan_posle':			
+		  rakaat = "<div id=\"rakaat_div_namaz_name_cur\">" +  "Намози Хуфтан:" + "<div id=\"rakaat_div_namaz_rakaat_cur\">" + "4 ракъат фарз" + "<br>" + "2 ракъат суннат" + "<br>" + "3 ракъат Витри Воҷиб" + "<br>" + "<br>" +
+		  				 "<div id=\"rakaat_div_namaz_name_next\">" + "Намози Оянда" + "<br>" + "Бомдод:" + "<div id=\"rakaat_div_namaz_rakaat_next\">" + "2 ракъат суннат" + "<br>" + "2 ракъат фарз" + "</div>" + "</div>" + "</div>" + "</div>";
+			break;													
+		
+}
+				/* Выводим данные на необходимый Объект 200x200*/
+  document.getElementById(wb_element_rakaaty).innerHTML = rakaat;
+
+</script>
+
+    <!-- End. Ракааты намазов в левом углу сайта -->
+    
+    
+
+
+    <!-- Begin. Исламские месяцы -->
+    
+ <script Language="JavaScript">
+
+ /* Исламские месяцы в массиве*/
+    var iMonthNames = new Array("", "Муҳаррам","Сафар","Рабеъ-ул Аввал","Рабеъ-ул Сонӣ","Ҷимод-ул Аввал","Ҷимод-ул Сонӣ","Раҷаб","Шаъбон","Рамазон","Шаввол","Зулқаъда","Зулҳиҷа");
+
+ /* Определяем текущий месяц ID из Базы*/ 
+		var month_islam_name_id = "4";
+
+ /* Переменная для хранения данных о месяцах*/	
+	var islam_month_for_print = "";
+
+	/* Web element from holly file, TJ Side*/
+	var wb_element_islam_month = "wb_element_instance8";
+  
+  /* Найдем текущий исламский месяц и Выделим*/
+ switch (iMonthNames [month_islam_name_id]) {
+  	
+	/* Мухаррам*/
+			case 'Муҳаррам':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																	"<div id=\"month_div_whole\">" + 
+  																"<div id=\"month_div_cur\">" + 	
+																				"1. Муҳаррам" + "<br>" + 
+																		"</div>" + 
+																				"2. Сафар" + "<br>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																				"7. Раҷаб" + "<br>" +
+																				"8. Шаъбон" + "<br>" +
+																				"9. Рамазон" + "<br>" +
+																				"10. Шаввол" + "<br>" +
+																				"11. Зулқаъда" + "<br>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+
+
+	/* Сафар*/
+			case 'Сафар':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																		"<div id=\"month_div_cur\">" +
+																				"2. Сафар" + "<br>" + 
+																		"</div>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																				"7. Раҷаб" + "<br>" +
+																				"8. Шаъбон" + "<br>" +
+																				"9. Рамазон" + "<br>" +
+																				"10. Шаввол" + "<br>" +
+																				"11. Зулқаъда" + "<br>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+			
+	/* Рабеъ-ул Аввал*/
+			case 'Рабеъ-ул Аввал':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																				"2. Сафар" + "<br>" + 
+																		"<div id=\"month_div_cur\">" + 	
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																		"</div>" + 
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																				"7. Раҷаб" + "<br>" +
+																				"8. Шаъбон" + "<br>" +
+																				"9. Рамазон" + "<br>" +
+																				"10. Шаввол" + "<br>" +
+																				"11. Зулқаъда" + "<br>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+			
+			
+	/* Рабеъ-ул Сонӣ*/
+			case 'Рабеъ-ул Сонӣ':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																				"2. Сафар" + "<br>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																		"<div id=\"month_div_cur\">" + 	
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																		"</div>" + 
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																				"7. Раҷаб" + "<br>" +
+																				"8. Шаъбон" + "<br>" +
+																				"9. Рамазон" + "<br>" +
+																				"10. Шаввол" + "<br>" +
+																				"11. Зулқаъда" + "<br>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+			
+			
+			
+	/* Ҷимод-ул Аввал*/
+			case 'Ҷимод-ул Аввал':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																				"2. Сафар" + "<br>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																		"<div id=\"month_div_cur\">" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																		"</div>" + 
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																				"7. Раҷаб" + "<br>" +
+																				"8. Шаъбон" + "<br>" +
+																				"9. Рамазон" + "<br>" +
+																				"10. Шаввол" + "<br>" +
+																				"11. Зулқаъда" + "<br>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+			
+			
+			
+	/* Ҷимод-ул Сонӣ*/
+			case 'Ҷимод-ул Сонӣ':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																				"2. Сафар" + "<br>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																		"<div id=\"month_div_cur\">" + 
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																		"</div>" + 
+																				"7. Раҷаб" + "<br>" +
+																				"8. Шаъбон" + "<br>" +
+																				"9. Рамазон" + "<br>" +
+																				"10. Шаввол" + "<br>" +
+																				"11. Зулқаъда" + "<br>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+			
+			
+	/* Раҷаб*/
+			case 'Раҷаб':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																				"2. Сафар" + "<br>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																		"<div id=\"month_div_cur\">" + 	
+																				"7. Раҷаб" + "<br>" +
+																		"</div>" + 	
+																				"8. Шаъбон" + "<br>" +
+																				"9. Рамазон" + "<br>" +
+																				"10. Шаввол" + "<br>" +
+																				"11. Зулқаъда" + "<br>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+			
+			
+			
+	/* Шаъбон*/
+			case 'Шаъбон':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																				"2. Сафар" + "<br>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																				"7. Раҷаб" + "<br>" +
+																		"<div id=\"month_div_cur\">" + 		
+																				"8. Шаъбон" + "<br>" +
+																		"</div>" + 
+																				"9. Рамазон" + "<br>" +
+																				"10. Шаввол" + "<br>" +
+																				"11. Зулқаъда" + "<br>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+			
+			
+			
+	/* Рамазон*/
+			case 'Рамазон':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																				"2. Сафар" + "<br>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																				"7. Раҷаб" + "<br>" +
+																				"8. Шаъбон" + "<br>" +
+																		"<div id=\"month_div_cur\">" + 	
+																				"9. Рамазон" + "<br>" +
+																		"</div>" + 
+																				"10. Шаввол" + "<br>" +
+																				"11. Зулқаъда" + "<br>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+			
+			
+	/* Шаввол*/
+			case 'Шаввол':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																				"2. Сафар" + "<br>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																				"7. Раҷаб" + "<br>" +
+																				"8. Шаъбон" + "<br>" +
+																				"9. Рамазон" + "<br>" +
+																		"<div id=\"month_div_cur\">" +
+																				"10. Шаввол" + "<br>" +
+																		"</div>" +
+																				"11. Зулқаъда" + "<br>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+			
+			
+			
+	/* Зулқаъда*/
+			case 'Зулқаъда':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																				"2. Сафар" + "<br>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																				"7. Раҷаб" + "<br>" +
+																				"8. Шаъбон" + "<br>" +
+																				"9. Рамазон" + "<br>" +
+																				"10. Шаввол" + "<br>" +
+																		"<div id=\"month_div_cur\">" + 
+																				"11. Зулқаъда" + "<br>" +
+																		"</div>" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;
+			
+			
+	/* Зулҳиҷа*/
+			case 'Зулҳиҷа':
+					islam_month_for_print = "<div id=\"month_div_title\">" + 
+																				"Моҳҳои Мусулмонӣ:" + "<br>" +
+																		"<div id=\"month_div_whole\">" + 
+																				"1. Муҳаррам" + "<br>" + 
+																				"2. Сафар" + "<br>" + 
+																				"3. Рабеъ-ул Аввал" + "<br>" +
+																				"4. Рабеъ-ул Сонӣ" + "<br>" +
+																				"5. Ҷимод-ул Аввал" + "<br>" +
+																				"6. Ҷимод-ул Сонӣ" + "<br>" +
+																				"7. Раҷаб" + "<br>" +
+																				"8. Шаъбон" + "<br>" +
+																				"9. Рамазон" + "<br>" +
+																				"10. Шаввол" + "<br>" +
+																				"11. Зулқаъда" + "<br>" +
+																		"<div id=\"month_div_cur\">" +
+																				"12. Зулҳиҷа" + "<br>" + 
+																		"</div>" + 
+																 "</div>" +
+																 "</div>"
+																	;																																																																																																																																																									
+			break;			
+																														
+
+		
+}
+				/* Выводим данные на необходимый Объект 200x260*/
+  document.getElementById(wb_element_islam_month).innerHTML = islam_month_for_print;
+
+</script>
+
+    <!-- End. Исламские месяцы -->
+    
+    
+  
+        
+ 
+
+ 
+ 
+  <!-- Begin. Current and Next Namaz time for the Main block with reverse clock --> 
+ 
+<script Language="JavaScript">
+
+
+	//getting city for information and shift_time for the city, and according them we will change time	
+	var city_name = cities[elem.selectedIndex];
+	var shift_for_namaz_next = shifts [elem.selectedIndex];
+
+	/*Название текущего намаза*/
+	var curr_namoz_name  = "\u041f\u0435\u0448\u0438\u043d";
+	/*Название следующего намаза*/
+	var next_namoz_name  = "\u0410\u0441\u0440";
+
+	/*Для определения как показывать время отсчета, когда между намазами будет запрещенное или длительное время.
+		 В этой переменной будет храниться название Намаза*/
+	var namoz_id = "peshin";
+
+
+				// For the time now
+				Date.prototype.timeNow = function () {
+				     return ((this.getHours() < 10)?"0":"") + this.getHours() +":"+ ((this.getMinutes() < 10)?"0":"") + this.getMinutes() +":"+ ((this.getSeconds() < 10)?"0":"") + this.getSeconds();
+				};
+				
+			//Берем текущюю дату и время в переменную
+			var currentdate = new Date(); 
+			var current_time = currentdate.timeNow();
+
+
+switch (shift_for_namaz_next) {
+
+/* Душанбе, Вахдат, Турсунзаде, Хисор*/
+			case 0:
+
+				 var curr_namoz_time_az  				= "12:40:00";
+				 var curr_namoz_time_to  				= "16:29:00";
+				 var next_namoz_time_az  				= "16:30:00";
+				 var next_namoz_time_to  				= "18:02:00";
+				 
+  		break;
+
+
+/* Айни, Панчакент, Шахритус*/
+			case 5:
+
+				 var curr_namoz_time_az  				= "12:45:00";
+				 var curr_namoz_time_to	  			= "16:34:00";
+				 var next_namoz_time_az  				= "16:35:00";
+				 var next_namoz_time_to  				= "18:07:00";
+
+  		break;
+
+
+/* Ашт, Исфара, Конибодом*/
+			case -9:
+
+				 var curr_namoz_time_az  				= "12:31:00";
+				 var curr_namoz_time_to	  			= "16:20:00";
+				 var next_namoz_time_az  				= "16:21:00";
+				 var next_namoz_time_to  				= "17:53:00";
+
+  		break;
+
+
+/*Бустон, Рашт, Хучанд */
+			case -7:
+			
+				 var curr_namoz_time_az  				= "12:33:00";
+				 var curr_namoz_time_to	  			= "16:22:00";
+				 var next_namoz_time_az  				= "16:23:00";
+				 var next_namoz_time_to  				= "17:55:00";
+
+  		break;			
+
+
+/*Истаравшан, Кулоб*/
+			case -5:
+
+				 var curr_namoz_time_az  				= "12:35:00";
+				 var curr_namoz_time_to	  			= "16:24:00";
+				 var next_namoz_time_az  				= "16:25:00";
+				 var next_namoz_time_to  				= "17:57:00";
+
+  		break;	
+
+
+/*Кургонтеппа*/
+			case 4:
+
+				 var curr_namoz_time_az  				= "12:44:00";
+				 var curr_namoz_time_to	  			= "16:33:00";
+				 var next_namoz_time_az  				= "16:34:00";
+				 var next_namoz_time_to  				= "18:06:00";
+
+  		break;	
+
+
+/*Мургоб*/
+		case -20:
+
+				 var curr_namoz_time_az  				= "12:20:00";
+				 var curr_namoz_time_to	  			= "16:09:00";
+				 var next_namoz_time_az  				= "16:10:00";
+				 var next_namoz_time_to  				= "17:42:00";
+
+  		break;	
+
+
+/*Норак*/
+		case -4:
+
+				 var curr_namoz_time_az  				= "12:36:00";
+				 var curr_namoz_time_to	  			= "16:25:00";
+				 var next_namoz_time_az  				= "16:26:00";
+				 var next_namoz_time_to  				= "17:58:00";
+
+  		break;	
+
+
+/*Хоруг*/
+		case -12:
+
+				 var curr_namoz_time_az  				= "12:28:00";
+				 var curr_namoz_time_to	  			= "16:17:00";
+				 var next_namoz_time_az  				= "16:18:00";
+				 var next_namoz_time_to  				= "17:50:00";
+
+  		break;	
+}	
+
+		if (namoz_id == 'between_bom_peshin'  || namoz_id == 'shom_khuftan_between' || namoz_id == 'forbidden_time') 
+								{
+							  next_namaz_time =
+									"<span id=\"namaz_name_h2\">" + "Намози оянда: \"" + next_namoz_name + "\"<br>" +
+							             "Вақтҳои намози \"" + next_namoz_name + "\" барои имрӯз: <br>" +
+													 "<dd>" + "аз: " + next_namoz_time_az +  
+													 " то: " + next_namoz_time_to + "<br>" +
+													 "</span>";
+									}
+									else if (namoz_id == 'khuftan_do' && current_time < '23:59:59') 
+										{
+																				next_namaz_time =
+											"<span id=\"namaz_name_h4\">" + "Вақтҳои намози \"" + curr_namoz_name + "\" барои имрӯз: <br>" +
+		                            "<dd>аз: " + curr_namoz_time_az +
+		                            " то: " + curr_namoz_time_to + " </span> <br>" +    
+											"<span id=\"namaz_name_h3\">" + "Намози оянда: \"" + next_namoz_name + "\"<br>" +
+									             "Вақтҳои намози \"" + next_namoz_name + "\" барои пагоҳ: <br>" +
+															 "<dd>" + "аз: " + next_namoz_time_az +  
+															 " то: " + next_namoz_time_to + "<br>" +
+															 "</span>";
+										}
+								else {
+									
+									next_namaz_time =
+											"<span id=\"namaz_name_h4\">" + "Вақтҳои намози \"" + curr_namoz_name + "\" барои имрӯз: <br>" +
+		                            "<dd>аз: " + curr_namoz_time_az +
+		                            " то: " + curr_namoz_time_to + " </span> <br>" +    
+											"<span id=\"namaz_name_h3\">" + "Намози оянда: \"" + next_namoz_name + "\"<br>" +
+									             "Вақтҳои намози \"" + next_namoz_name + "\" барои имрӯз: <br>" +
+															 "<dd>" + "аз: " + next_namoz_time_az +  
+															 " то: " + next_namoz_time_to + "<br>" +
+															 "</span>";
+									}
+
+		document.getElementById("next_namaz_time_block").innerHTML = next_namaz_time;
+
+</script>
+ 
+  <!-- END. Current and Next Namaz time for the Main block with reverse clock -->
+  
+ 
+  <!---      <span id="namaz_name_h4">Вақтҳои намози "Пешин" барои имрӯз:<br>
+                            <dd>аз: 12:40:00
+                            то: 16:29:00 </span> <br>
+								  				
+								  				<span id="namaz_name_h3"> Намози оянда: "Аср" <br>
+							             	Вақтҳои намози "Аср" барои имрӯз: <br>
+													  <dd>аз:  16:30:00
+													  то: 18:02:00 <br>
+													</span> 				-->
+ 
+ 
+ 
+ 
+                           
+
+ <!-- Begin. Месяц Рамазан, Таквими Рамазон-->
+   
+<script Language="JavaScript">
+		
+		 /* Даты начала и конца месяца Рамазан из файла Holly_params.php, на данный момент эти параметры не используется */ 
+			/*	var holly_date_start_ram = 	24.05.2016 15:39:00;
+				var holly_date_end_ram = 	  24.05.2016 15:45:00; 
+				*/
+
+	//getting city for information and shift_time for the city, and according them we will change time
+	var city_name_ramazon = cities[elem.selectedIndex];
+	var shift_for_takvimi_ramazon = shifts [elem.selectedIndex];
+
+	/* Web element from holly file, TJ Side*/
+	var wb_element_takvimi_duohoi_ramazon = "wb_element_instance13";
+	
+	/* For printing needed data in the Ramazon Block*/
+	var takvimi_ramazon_2_ruz = "";
+
+	//Берем текущюю дату и время в переменную
+	var currentdate_ramazan = new Date(); 
+	
+	//Дату и время берем из файла holly_php  
+  	var schedule_datetime_hollyphp_start_ramazan = new Date ("2026-02-18");
+	var schedule_datetime_hollyphp_end_ramazan = new Date ("2026-03-20");
+
+//If Ramazan Month then show the Takvim
+if (currentdate_ramazan.getTime() > schedule_datetime_hollyphp_start_ramazan.getTime() && currentdate_ramazan.getTime() < schedule_datetime_hollyphp_end_ramazan.getTime()) {
+
+	switch (shift_for_takvimi_ramazon) {
+	/* После того как Рамазон начнется необходимо удалить знаки комента с кодов начиная после слова case и до break, также после того как Рамазон */
+	/* закончится также нужно будет обратно закоментировать, кроме кода для Хорога */
+
+	/* Душанбе, Вахдат, Турсунзаде, Хисор*/
+				case 0:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */
+						var date_imruz_ramazon = "27-09-2026";  
+						var imruz_saharhuri_to = "04:47";
+						var imruz_iftoz_az     = "18:25";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:48";
+						var pagoh_iftoz_az     = "18:23";
+				
+				break;
+
+
+	/* Айни, Панчакент, Шахритус*/
+				case 5:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+						var date_imruz_ramazon = "27-09-2026";  			 
+						var imruz_saharhuri_to = "04:52";
+						var imruz_iftoz_az     = "18:30";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:53";
+						var pagoh_iftoz_az     = "18:28";
+
+				break;
+
+
+	/* Ашт, Исфара, Конибодом*/
+				case -9:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+						var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:38";
+						var imruz_iftoz_az     = "18:16";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:39";
+						var pagoh_iftoz_az     = "18:14";
+		
+				break;
+
+
+	/*Бустон, Рашт, Хучанд */
+				case -7:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+						var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:40";
+						var imruz_iftoz_az     = "18:18";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:41";
+						var pagoh_iftoz_az     = "18:16";
+				
+				break;
+
+
+	/*Истаравшан, Кулоб*/
+				case -5:
+
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+						var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:42";
+						var imruz_iftoz_az     = "18:20";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:43";
+						var pagoh_iftoz_az     = "18:18";
+				
+				break;
+
+	/*Кургонтеппа*/
+				case 4:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+						var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:51";
+						var imruz_iftoz_az     = "18:29";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:52";
+						var pagoh_iftoz_az     = "18:27";
+				
+			  break;
+				
+
+	/*Мургоб*/
+			case -20:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+						var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:27";
+						var imruz_iftoz_az     = "18:05";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:28";
+						var pagoh_iftoz_az     = "18:03";
+				
+			break;
+
+
+	/*Норак*/
+			case -4:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+						var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:43";
+						var imruz_iftoz_az     = "18:21";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:44";
+						var pagoh_iftoz_az     = "18:19";
+				
+			break;
+
+
+	/*Хоруг. Кроме этой части кода для Хоруга, остальные должны быть закомментированы*/
+			case -12:	
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+					  var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:35";
+						var imruz_iftoz_az     = "18:13";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:36";
+						var pagoh_iftoz_az     = "18:11";
+					  
+			break;
+
+		}		
+
+				/*Text of Takvimi Ramazon and Duo*/
+					takvimi_ramazon_2_ruz = 
+																	"<div id=\"takvim_ramazon_title\">" + "Тақвими Рамазон:" + "<br>" + "(" + city_name_ramazon + ") <br>" + "<div id=\"takvim_ramazon_date_title\">" + "Барои имрӯз: " + date_imruz_ramazon + "<br>" + "Саҳархӯрӣ то: " + imruz_saharhuri_to + "<br>" + "Ифтор аз: " + imruz_iftoz_az + "<br>" + "<br>" +
+																	"<div id=\"takvim_ramazon_title\">" + "<div id=\"takvim_ramazon_date_title\">" + "Барои пагоҳ: " + date_pagoh_ramazon + "<br>"  + "Саҳархӯрӣ то: " +  pagoh_saharhuri_to + "<br>" + "Ифтор аз: " + pagoh_iftoz_az + "<br>" + "<br>" +
+																	"<div id=\"takvim_ramazon_duo_title\">" + "Нияти Рӯза" + "<br>" + "Арабӣ:" + "<br>" + "<div id=\"takvim_ramazon_duo_text\">" + "Ва лисавми ғаддин мин шаҳри рамазоналлазй фаризатан навайту." + "<br>" + "<div id=\"takvim_ramazon_duo_title\">" +  "<br>" + "Тоҷикӣ:" + 
+																				"<br>" + "<div id=\"takvim_ramazon_duo_text\">" + "Ният кардам рӯзаи моҳи шарифи Рамазон аз субҳи содиқ то фурӯ рафтани офтоб." + "<br>" + "<br>" + 
+																	"<div id=\"takvim_ramazon_duo_title\">" + "Дуъои Ифтор" + "<br>" + "Арабӣ:" + "<br>" + "<div id=\"takvim_ramazon_duo_text\">" + "Аллоҳума лака сумту ва бика оманту ва алайка таваккалту ва ало ризқиқа афтарту. Бираҳматика ё арҳамар роҳимин." + "<br>" + 
+																				"<div id=\"takvim_ramazon_duo_title\">" + "<br>" + "Тоҷикӣ:" + "<br>" + "<div id=\"takvim_ramazon_duo_text\">" + "Парвардигоро! Барои ризогии Ту рӯза доштам ва ба Ту имон овардам ва ба Ту такя дорам ва ба ризқи додаи Ту ифтор кардам." + "<br>" + "<br>" + 
+																						"</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>";	
+
+
+							/* Выводим Таквими Рамазон на 2 дня*/
+		  document.getElementById(wb_element_takvimi_duohoi_ramazon).innerHTML = takvimi_ramazon_2_ruz;
+} // If section
+
+// If not Ramazan Month then comment the section.
+else {
+	switch (shift_for_takvimi_ramazon) {
+	/* После того как Рамазон начнется необходимо удалить знаки комента с кодов начиная после слова case и до break, также после того как Рамазон */
+	/* закончится также нужно будет обратно закоментировать, кроме кода для Хорога */
+
+	/* Душанбе, Вахдат, Турсунзаде, Хисор*/
+				case 0:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */
+					  /*var date_imruz_ramazon = "27-09-2026";  
+						var imruz_saharhuri_to = "04:47";
+						var imruz_iftoz_az     = "18:25";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:48";
+						var pagoh_iftoz_az     = "18:23";*/
+				
+				break;
+
+
+	/* Айни, Панчакент, Шахритус*/
+				case 5:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+					  /*var date_imruz_ramazon = "27-09-2026";  			 
+						var imruz_saharhuri_to = "04:52";
+						var imruz_iftoz_az     = "18:30";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:53";
+						var pagoh_iftoz_az     = "18:28";*/
+
+				break;
+
+
+	/* Ашт, Исфара, Конибодом*/
+				case -9:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+					  /*var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:38";
+						var imruz_iftoz_az     = "18:16";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:39";
+						var pagoh_iftoz_az     = "18:14";*/
+		
+				break;
+
+
+	/*Бустон, Рашт, Хучанд */
+				case -7:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+					  /*var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:40";
+						var imruz_iftoz_az     = "18:18";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:41";
+						var pagoh_iftoz_az     = "18:16";*/
+				
+				break;
+
+
+	/*Истаравшан, Кулоб*/
+				case -5:
+
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+					  /*var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:42";
+						var imruz_iftoz_az     = "18:20";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:43";
+						var pagoh_iftoz_az     = "18:18";*/
+				
+				break;
+
+	/*Кургонтеппа*/
+				case 4:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+					  /*var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:51";
+						var imruz_iftoz_az     = "18:29";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:52";
+						var pagoh_iftoz_az     = "18:27";*/
+				
+			  break;
+				
+
+	/*Мургоб*/
+			case -20:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+					  /*var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:27";
+						var imruz_iftoz_az     = "18:05";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:28";
+						var pagoh_iftoz_az     = "18:03";*/
+				
+			break;
+
+
+	/*Норак*/
+			case -4:
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+					  /*var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:43";
+						var imruz_iftoz_az     = "18:21";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:44";
+						var pagoh_iftoz_az     = "18:19";*/
+				
+			break;
+
+
+	/*Хоруг. Кроме этой части кода для Хоруга, остальные должны быть закомментированы*/
+			case -12:	
+			
+				 /* Время Сахархури и ИФтор для Сегодня и Завтра, берем из БД */ 
+					  var date_imruz_ramazon = "27-09-2026";
+						var imruz_saharhuri_to = "04:35";
+						var imruz_iftoz_az     = "18:13";
+						var date_pagoh_ramazon = "28-09-2026";
+						var pagoh_saharhuri_to = "04:36";
+						var pagoh_iftoz_az     = "18:11";
+					  
+			break;
+
+		}		
+
+				/*Text of Takvimi Ramazon and Duo*/
+					takvimi_ramazon_2_ruz = 
+																	"<div id=\"takvim_ramazon_title\">" + "Тақвими Рамазон:" + "<br>" + "(" + city_name_ramazon + ") <br>" + "<div id=\"takvim_ramazon_date_title\">" + "Барои имрӯз: " + date_imruz_ramazon + "<br>" + "Саҳархӯрӣ то: " + imruz_saharhuri_to + "<br>" + "Ифтор аз: " + imruz_iftoz_az + "<br>" + "<br>" +
+																	"<div id=\"takvim_ramazon_title\">" + "<div id=\"takvim_ramazon_date_title\">" + "Барои пагоҳ: " + date_pagoh_ramazon + "<br>"  + "Саҳархӯрӣ то: " +  pagoh_saharhuri_to + "<br>" + "Ифтор аз: " + pagoh_iftoz_az + "<br>" + "<br>" +
+																	"<div id=\"takvim_ramazon_duo_title\">" + "Нияти Рӯза" + "<br>" + "Арабӣ:" + "<br>" + "<div id=\"takvim_ramazon_duo_text\">" + "Ва лисавми ғаддин мин шаҳри рамазоналлазй фаризатан навайту." + "<br>" + "<div id=\"takvim_ramazon_duo_title\">" +  "<br>" + "Тоҷикӣ:" + 
+																				"<br>" + "<div id=\"takvim_ramazon_duo_text\">" + "Ният кардам рӯзаи моҳи шарифи Рамазон аз субҳи содиқ то фурӯ рафтани офтоб." + "<br>" + "<br>" + 
+																	"<div id=\"takvim_ramazon_duo_title\">" + "Дуъои Ифтор" + "<br>" + "Арабӣ:" + "<br>" + "<div id=\"takvim_ramazon_duo_text\">" + "Аллоҳума лака сумту ва бика оманту ва алайка таваккалту ва ало ризқиқа афтарту. Бираҳматика ё арҳамар роҳимин." + "<br>" + 
+																				"<div id=\"takvim_ramazon_duo_title\">" + "<br>" + "Тоҷикӣ:" + "<br>" + "<div id=\"takvim_ramazon_duo_text\">" + "Парвардигоро! Барои ризогии Ту рӯза доштам ва ба Ту имон овардам ва ба Ту такя дорам ва ба ризқи додаи Ту ифтор кардам." + "<br>" + "<br>" + 
+																						"</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>" + "</div>";	
+
+
+							/* Выводим Таквими Рамазон на 2 дня*/
+		  document.getElementById(wb_element_takvimi_duohoi_ramazon).innerHTML = takvimi_ramazon_2_ruz;
+} // Else section		
+
+</script>		
+		  
+ <!-- End. Месяц Рамазан, Таквими Рамазон-->			                    
+  
+
+
+
+ <!-- Begin. Выводим данные о времени намазов на сегодня, завтра, послезавтра-->
+   
+<script Language="JavaScript">  
+
+	//getting city for information and shift_time for the city, and according them we will change time	
+	var city_name = cities[elem.selectedIndex];
+	var shift_for_namaz = shifts [elem.selectedIndex];
+
+	/* Web element from holly file, TJ Side*/
+	var wb_element_namaz_time_for_today = "wb_element_instance16";
+	var wb_element_namaz_time_for_tomorrow = "wb_element_instance17";
+	var wb_element_namaz_time_for_aftertomorow = "wb_element_instance18";	
+	
+switch (shift_for_namaz) {
+
+/* Душанбе, Вахдат, Турсунзаде, Хисор*/
+			case 0:
+				
+
+			/* Namaz Time for Today*/
+				 var date_imruz         = "27-09-2026"  
+				 var bomdod_from_imruz  = "04:47";
+				 var bomdod_to_imruz    = "06:14"  
+				 var peshin_from_imruz  = "12:40"   
+				 var peshin_to_imruz    = "16:29"  
+				 var asr_from_imruz     = "16:30"   
+				 var asr_to_imruz       = "18:02"  
+				 var forbidden_time_from_imruz = "18:03"   
+				 var forbidden_time_to_imruz = "18:24"  
+				 var shom_from_imruz    = "18:25"   
+				 var shom_to_imruz      = "19:05"  
+				 var khuftan_from_imruz = "19:55"   
+				 var khuftan_to_imruz   = "04:46"     
+			
+			
+			/* Namaz Time for Tomorrow*/
+				 var date_pagoh         = "28-09-2026"  
+				 var bomdod_from_pagoh  = "04:48"  
+				 var bomdod_to_pagoh    = "06:15"  
+				 var peshin_from_pagoh  = "12:40"   
+				 var peshin_to_pagoh    = "16:27"  
+				 var asr_from_pagoh     = "16:29"   
+				 var asr_to_pagoh       = "18:01"  
+				 var forbidden_time_from_pagoh = "18:02"   
+				 var forbidden_time_to_pagoh = "18:22"  
+				 var shom_from_pagoh    = "18:23"   
+				 var shom_to_pagoh      = "19:03"  
+				 var khuftan_from_pagoh = "19:53"   
+				 var khuftan_to_pagoh   = "04:47"  
+			 
+			
+			/* Namaz Time for After-Tomorrow*/
+				 var date_pagohi_digar         = "29-09-2026"  
+				 var bomdod_from_pagohi_digar  = "04:49"  
+				 var bomdod_to_pagohi_digar    = "06:16"  
+				 var peshin_from_pagohi_digar  = "12:40"   
+				 var peshin_to_pagohi_digar    = "16:26"  
+				 var asr_from_pagohi_digar     = "16:27"   
+				 var asr_to_pagohi_digar       = "18:00"  
+				 var forbidden_time_from_pagohi_digar = "18:01"   
+				 var forbidden_time_to_pagohi_digar = "18:20"  
+				 var shom_from_pagohi_digar    = "18:21"   
+				 var shom_to_pagohi_digar      = "19:01"  
+				 var khuftan_from_pagohi_digar = "19:51"   
+				 var khuftan_to_pagohi_digar   = "04:48"  
+
+		 break;	 
+
+
+/* Айни, Панчакент, Шахритус*/
+			case 5:
+
+			/* Namaz Time for Today*/
+				 var date_imruz         = "27-09-2026"  
+				 var bomdod_from_imruz  = "04:52";
+				 var bomdod_to_imruz    = "06:19"  
+				 var peshin_from_imruz  = "12:45"   
+				 var peshin_to_imruz    = "16:34"  
+				 var asr_from_imruz     = "16:35"   
+				 var asr_to_imruz       = "18:07"  
+				 var forbidden_time_from_imruz = "18:08"   
+				 var forbidden_time_to_imruz = "18:29"  
+				 var shom_from_imruz    = "18:30"   
+				 var shom_to_imruz      = "19:10"  
+				 var khuftan_from_imruz = "20:00"   
+				 var khuftan_to_imruz   = "04:51"  
+			
+			
+			/* Namaz Time for Tomorrow*/
+				 var date_pagoh         = "28-09-2026"  
+				 var bomdod_from_pagoh  = "04:53"  
+				 var bomdod_to_pagoh    = "06:20"  
+				 var peshin_from_pagoh  = "12:45"   
+				 var peshin_to_pagoh    = "16:32"  
+				 var asr_from_pagoh     = "16:34"   
+				 var asr_to_pagoh       = "18:06"  
+				 var forbidden_time_from_pagoh = "18:07"   
+				 var forbidden_time_to_pagoh = "18:27"  
+				 var shom_from_pagoh    = "18:28"   
+				 var shom_to_pagoh      = "19:08"  
+				 var khuftan_from_pagoh = "19:58"   
+				 var khuftan_to_pagoh   = "04:52"  
+			 
+			
+			/* Namaz Time for After-Tomorrow*/
+				 var date_pagohi_digar         = "29-09-2026"  
+				 var bomdod_from_pagohi_digar  = "04:54"  
+				 var bomdod_to_pagohi_digar    = "06:21"  
+				 var peshin_from_pagohi_digar  = "12:45"   
+				 var peshin_to_pagohi_digar    = "16:31"  
+				 var asr_from_pagohi_digar     = "16:32"   
+				 var asr_to_pagohi_digar       = "18:05"  
+				 var forbidden_time_from_pagohi_digar = "18:06"   
+				 var forbidden_time_to_pagohi_digar = "18:25"  
+				 var shom_from_pagohi_digar    = "18:26"   
+				 var shom_to_pagohi_digar      = "19:06"  
+				 var khuftan_from_pagohi_digar = "19:56"   
+				 var khuftan_to_pagohi_digar   = "04:53"  
+
+		 break;	 
+
+
+/* Ашт, Исфара, Конибодом*/
+			case -9:
+
+			/* Namaz Time for Today*/
+				 var date_imruz         = "27-09-2026"  
+				 var bomdod_from_imruz  = "04:38";
+				 var bomdod_to_imruz    = "06:05"  
+				 var peshin_from_imruz  = "12:31"   
+				 var peshin_to_imruz    = "16:20"  
+				 var asr_from_imruz     = "16:21"   
+				 var asr_to_imruz       = "17:53"  
+				 var forbidden_time_from_imruz = "17:54"   
+				 var forbidden_time_to_imruz = "18:15"  
+				 var shom_from_imruz    = "18:16"   
+				 var shom_to_imruz      = "18:56"  
+				 var khuftan_from_imruz = "19:46"   
+				 var khuftan_to_imruz   = "04:37"  
+			
+			
+			/* Namaz Time for Tomorrow*/
+				 var date_pagoh         = "28-09-2026"  
+				 var bomdod_from_pagoh  = "04:39"  
+				 var bomdod_to_pagoh    = "06:06"  
+				 var peshin_from_pagoh  = "12:31"   
+				 var peshin_to_pagoh    = "16:18"  
+				 var asr_from_pagoh     = "16:20"   
+				 var asr_to_pagoh       = "17:52"  
+				 var forbidden_time_from_pagoh = "17:53"   
+				 var forbidden_time_to_pagoh = "18:13"  
+				 var shom_from_pagoh    = "18:14"   
+				 var shom_to_pagoh      = "18:54"  
+				 var khuftan_from_pagoh = "19:44"   
+				 var khuftan_to_pagoh   = "04:38"  
+			 
+			
+			/* Namaz Time for After-Tomorrow*/
+				 var date_pagohi_digar         = "29-09-2026"  
+				 var bomdod_from_pagohi_digar  = "04:40"  
+				 var bomdod_to_pagohi_digar    = "06:07"  
+				 var peshin_from_pagohi_digar  = "12:31"   
+				 var peshin_to_pagohi_digar    = "16:17"  
+				 var asr_from_pagohi_digar     = "16:18"   
+				 var asr_to_pagohi_digar       = "17:51"  
+				 var forbidden_time_from_pagohi_digar = "17:52"   
+				 var forbidden_time_to_pagohi_digar = "18:11"  
+				 var shom_from_pagohi_digar    = "18:12"   
+				 var shom_to_pagohi_digar      = "18:52"  
+				 var khuftan_from_pagohi_digar = "19:42"   
+				 var khuftan_to_pagohi_digar   = "04:39"  
+
+		 break;	 
+
+
+/*Бустон, Рашт, Хучанд */
+			case -7:
+
+			/* Namaz Time for Today*/
+				 var date_imruz         = "27-09-2026"  
+				 var bomdod_from_imruz  = "04:40";
+				 var bomdod_to_imruz    = "06:07"  
+				 var peshin_from_imruz  = "12:33"   
+				 var peshin_to_imruz    = "16:22"  
+				 var asr_from_imruz     = "16:23"   
+				 var asr_to_imruz       = "17:55"  
+				 var forbidden_time_from_imruz = "17:56"   
+				 var forbidden_time_to_imruz = "18:17"  
+				 var shom_from_imruz    = "18:18"   
+				 var shom_to_imruz      = "18:58"  
+				 var khuftan_from_imruz = "19:48"   
+				 var khuftan_to_imruz   = "04:39"  
+			
+			
+			/* Namaz Time for Tomorrow*/
+				 var date_pagoh         = "28-09-2026"  
+				 var bomdod_from_pagoh  = "04:41"  
+				 var bomdod_to_pagoh    = "06:08"  
+				 var peshin_from_pagoh  = "12:33"   
+				 var peshin_to_pagoh    = "16:20"  
+				 var asr_from_pagoh     = "16:22"   
+				 var asr_to_pagoh       = "17:54"  
+				 var forbidden_time_from_pagoh = "17:55"   
+				 var forbidden_time_to_pagoh = "18:15"  
+				 var shom_from_pagoh    = "18:16"   
+				 var shom_to_pagoh      = "18:56"  
+				 var khuftan_from_pagoh = "19:46"   
+				 var khuftan_to_pagoh   = "04:40"  
+			 
+			
+			/* Namaz Time for After-Tomorrow*/
+				 var date_pagohi_digar         = "29-09-2026"  
+				 var bomdod_from_pagohi_digar  = "04:42"  
+				 var bomdod_to_pagohi_digar    = "06:09"  
+				 var peshin_from_pagohi_digar  = "12:33"   
+				 var peshin_to_pagohi_digar    = "16:19"  
+				 var asr_from_pagohi_digar     = "16:20"   
+				 var asr_to_pagohi_digar       = "17:53"  
+				 var forbidden_time_from_pagohi_digar = "17:54"   
+				 var forbidden_time_to_pagohi_digar = "18:13"  
+				 var shom_from_pagohi_digar    = "18:14"   
+				 var shom_to_pagohi_digar      = "18:54"  
+				 var khuftan_from_pagohi_digar = "19:44"   
+				 var khuftan_to_pagohi_digar   = "04:41"  
+
+		 break;	 
+
+
+/*Истаравшан, Кулоб*/
+			case -5:
+
+			/* Namaz Time for Today*/
+				 var date_imruz         = "27-09-2026"  
+				 var bomdod_from_imruz  = "04:42";
+				 var bomdod_to_imruz    = "06:09"  
+				 var peshin_from_imruz  = "12:35"   
+				 var peshin_to_imruz    = "16:24"  
+				 var asr_from_imruz     = "16:25"   
+				 var asr_to_imruz       = "17:57"  
+				 var forbidden_time_from_imruz = "17:58"   
+				 var forbidden_time_to_imruz = "18:19"  
+				 var shom_from_imruz    = "18:20"   
+				 var shom_to_imruz      = "19:00"  
+				 var khuftan_from_imruz = "19:50"   
+				 var khuftan_to_imruz   = "04:41"  
+			
+			
+			/* Namaz Time for Tomorrow*/
+				 var date_pagoh         = "28-09-2026"  
+				 var bomdod_from_pagoh  = "04:43"  
+				 var bomdod_to_pagoh    = "06:10"  
+				 var peshin_from_pagoh  = "12:35"   
+				 var peshin_to_pagoh    = "16:22"  
+				 var asr_from_pagoh     = "16:24"   
+				 var asr_to_pagoh       = "17:56"  
+				 var forbidden_time_from_pagoh = "17:57"   
+				 var forbidden_time_to_pagoh = "18:17"  
+				 var shom_from_pagoh    = "18:18"   
+				 var shom_to_pagoh      = "18:58"  
+				 var khuftan_from_pagoh = "19:48"   
+				 var khuftan_to_pagoh   = "04:42"  
+			 
+			
+			/* Namaz Time for After-Tomorrow*/
+				 var date_pagohi_digar         = "29-09-2026"  
+				 var bomdod_from_pagohi_digar  = "04:44"  
+				 var bomdod_to_pagohi_digar    = "06:11"  
+				 var peshin_from_pagohi_digar  = "12:35"   
+				 var peshin_to_pagohi_digar    = "16:21"  
+				 var asr_from_pagohi_digar     = "16:22"   
+				 var asr_to_pagohi_digar       = "17:55"  
+				 var forbidden_time_from_pagohi_digar = "17:56"   
+				 var forbidden_time_to_pagohi_digar = "18:15"  
+				 var shom_from_pagohi_digar    = "18:16"   
+				 var shom_to_pagohi_digar      = "18:56"  
+				 var khuftan_from_pagohi_digar = "19:46"   
+				 var khuftan_to_pagohi_digar   = "04:43"  
+
+		 break;	 
+
+
+/*Кургонтеппа*/
+			case 4:
+
+			/* Namaz Time for Today*/
+				 var date_imruz         = "27-09-2026"  
+				 var bomdod_from_imruz  = "04:51";
+				 var bomdod_to_imruz    = "06:18"  
+				 var peshin_from_imruz  = "12:44"   
+				 var peshin_to_imruz    = "16:33"  
+				 var asr_from_imruz     = "16:34"   
+				 var asr_to_imruz       = "18:06"  
+				 var forbidden_time_from_imruz = "18:07"   
+				 var forbidden_time_to_imruz = "18:28"  
+				 var shom_from_imruz    = "18:29"   
+				 var shom_to_imruz      = "19:09"  
+				 var khuftan_from_imruz = "19:59"   
+				 var khuftan_to_imruz   = "04:50"  
+			
+			
+			/* Namaz Time for Tomorrow*/
+				 var date_pagoh         = "28-09-2026"  
+				 var bomdod_from_pagoh  = "04:52"  
+				 var bomdod_to_pagoh    = "06:19"  
+				 var peshin_from_pagoh  = "12:44"   
+				 var peshin_to_pagoh    = "16:31"  
+				 var asr_from_pagoh     = "16:33"   
+				 var asr_to_pagoh       = "18:05"  
+				 var forbidden_time_from_pagoh = "18:06"   
+				 var forbidden_time_to_pagoh = "18:26"  
+				 var shom_from_pagoh    = "18:27"   
+				 var shom_to_pagoh      = "19:07"  
+				 var khuftan_from_pagoh = "19:57"   
+				 var khuftan_to_pagoh   = "04:51"  
+			 
+			
+			/* Namaz Time for After-Tomorrow*/
+				 var date_pagohi_digar         = "29-09-2026"  
+				 var bomdod_from_pagohi_digar  = "04:53"  
+				 var bomdod_to_pagohi_digar    = "06:20"  
+				 var peshin_from_pagohi_digar  = "12:44"   
+				 var peshin_to_pagohi_digar    = "16:30"  
+				 var asr_from_pagohi_digar     = "16:31"   
+				 var asr_to_pagohi_digar       = "18:04"  
+				 var forbidden_time_from_pagohi_digar = "18:05"   
+				 var forbidden_time_to_pagohi_digar = "18:24"  
+				 var shom_from_pagohi_digar    = "18:25"   
+				 var shom_to_pagohi_digar      = "19:05"  
+				 var khuftan_from_pagohi_digar = "19:55"   
+				 var khuftan_to_pagohi_digar   = "04:52"  
+
+		 break;	 
+
+
+/*Мургоб*/
+		case -20:
+
+			/* Namaz Time for Today*/
+				 var date_imruz         = "27-09-2026"  
+				 var bomdod_from_imruz  = "04:27";
+				 var bomdod_to_imruz    = "05:54"  
+				 var peshin_from_imruz  = "12:20"   
+				 var peshin_to_imruz    = "16:09"  
+				 var asr_from_imruz     = "16:10"   
+				 var asr_to_imruz       = "17:42"  
+				 var forbidden_time_from_imruz = "17:43"   
+				 var forbidden_time_to_imruz = "18:04"  
+				 var shom_from_imruz    = "18:05"   
+				 var shom_to_imruz      = "18:45"  
+				 var khuftan_from_imruz = "19:35"   
+				 var khuftan_to_imruz   = "04:26"  
+			
+			
+			/* Namaz Time for Tomorrow*/
+				 var date_pagoh         = "28-09-2026"  
+				 var bomdod_from_pagoh  = "04:28"  
+				 var bomdod_to_pagoh    = "05:55"  
+				 var peshin_from_pagoh  = "12:20"   
+				 var peshin_to_pagoh    = "16:07"  
+				 var asr_from_pagoh     = "16:09"   
+				 var asr_to_pagoh       = "17:41"  
+				 var forbidden_time_from_pagoh = "17:42"   
+				 var forbidden_time_to_pagoh = "18:02"  
+				 var shom_from_pagoh    = "18:03"   
+				 var shom_to_pagoh      = "18:43"  
+				 var khuftan_from_pagoh = "19:33"   
+				 var khuftan_to_pagoh   = "04:27"  
+			 
+			
+			/* Namaz Time for After-Tomorrow*/
+				 var date_pagohi_digar         = "29-09-2026"  
+				 var bomdod_from_pagohi_digar  = "04:29"  
+				 var bomdod_to_pagohi_digar    = "05:56"  
+				 var peshin_from_pagohi_digar  = "12:20"   
+				 var peshin_to_pagohi_digar    = "16:06"  
+				 var asr_from_pagohi_digar     = "16:07"   
+				 var asr_to_pagohi_digar       = "17:40"  
+				 var forbidden_time_from_pagohi_digar = "17:41"   
+				 var forbidden_time_to_pagohi_digar = "18:00"  
+				 var shom_from_pagohi_digar    = "18:01"   
+				 var shom_to_pagohi_digar      = "18:41"  
+				 var khuftan_from_pagohi_digar = "19:31"   
+				 var khuftan_to_pagohi_digar   = "04:28"  
+
+		 break;	 
+
+
+/*Норак*/
+		case -4:
+
+			/* Namaz Time for Today*/
+				 var date_imruz         = "27-09-2026"  
+				 var bomdod_from_imruz  = "04:43";
+				 var bomdod_to_imruz    = "06:10"  
+				 var peshin_from_imruz  = "12:36"   
+				 var peshin_to_imruz    = "16:25"  
+				 var asr_from_imruz     = "16:26"   
+				 var asr_to_imruz       = "17:58"  
+				 var forbidden_time_from_imruz = "17:59"   
+				 var forbidden_time_to_imruz = "18:20"  
+				 var shom_from_imruz    = "18:21"   
+				 var shom_to_imruz      = "19:01"  
+				 var khuftan_from_imruz = "19:51"   
+				 var khuftan_to_imruz   = "04:42"  
+			
+			
+			/* Namaz Time for Tomorrow*/
+				 var date_pagoh         = "28-09-2026"  
+				 var bomdod_from_pagoh  = "04:44"  
+				 var bomdod_to_pagoh    = "06:11"  
+				 var peshin_from_pagoh  = "12:36"   
+				 var peshin_to_pagoh    = "16:23"  
+				 var asr_from_pagoh     = "16:25"   
+				 var asr_to_pagoh       = "17:57"  
+				 var forbidden_time_from_pagoh = "17:58"   
+				 var forbidden_time_to_pagoh = "18:18"  
+				 var shom_from_pagoh    = "18:19"   
+				 var shom_to_pagoh      = "18:59"  
+				 var khuftan_from_pagoh = "19:49"   
+				 var khuftan_to_pagoh   = "04:43"  
+			 
+			
+			/* Namaz Time for After-Tomorrow*/
+				 var date_pagohi_digar         = "29-09-2026"  
+				 var bomdod_from_pagohi_digar  = "04:45"  
+				 var bomdod_to_pagohi_digar    = "06:12"  
+				 var peshin_from_pagohi_digar  = "12:36"   
+				 var peshin_to_pagohi_digar    = "16:22"  
+				 var asr_from_pagohi_digar     = "16:23"   
+				 var asr_to_pagohi_digar       = "17:56"  
+				 var forbidden_time_from_pagohi_digar = "17:57"   
+				 var forbidden_time_to_pagohi_digar = "18:16"  
+				 var shom_from_pagohi_digar    = "18:17"   
+				 var shom_to_pagohi_digar      = "18:57"  
+				 var khuftan_from_pagohi_digar = "19:47"   
+				 var khuftan_to_pagohi_digar   = "04:44"  
+
+		 break;	 
+
+
+/*Хоруг*/
+		case -12:
+
+			/* Namaz Time for Today*/
+				 var date_imruz         = "27-09-2026"  
+				 var bomdod_from_imruz  = "04:35";
+				 var bomdod_to_imruz    = "06:02"  
+				 var peshin_from_imruz  = "12:28"   
+				 var peshin_to_imruz    = "16:17"  
+				 var asr_from_imruz     = "16:18"   
+				 var asr_to_imruz       = "17:50"  
+				 var forbidden_time_from_imruz = "17:51"   
+				 var forbidden_time_to_imruz = "18:12"  
+				 var shom_from_imruz    = "18:13"   
+				 var shom_to_imruz      = "18:53"  
+				 var khuftan_from_imruz = "19:43"   
+				 var khuftan_to_imruz   = "04:34"  
+			
+			
+			/* Namaz Time for Tomorrow*/
+				 var date_pagoh         = "28-09-2026"  
+				 var bomdod_from_pagoh  = "04:36"  
+				 var bomdod_to_pagoh    = "06:03"  
+				 var peshin_from_pagoh  = "12:28"   
+				 var peshin_to_pagoh    = "16:15"  
+				 var asr_from_pagoh     = "16:17"   
+				 var asr_to_pagoh       = "17:49"  
+				 var forbidden_time_from_pagoh = "17:50"   
+				 var forbidden_time_to_pagoh = "18:10"  
+				 var shom_from_pagoh    = "18:11"   
+				 var shom_to_pagoh      = "18:51"  
+				 var khuftan_from_pagoh = "19:41"   
+				 var khuftan_to_pagoh   = "04:35"  
+			 
+			
+			/* Namaz Time for After-Tomorrow*/
+				 var date_pagohi_digar         = "29-09-2026"  
+				 var bomdod_from_pagohi_digar  = "04:37"  
+				 var bomdod_to_pagohi_digar    = "06:04"  
+				 var peshin_from_pagohi_digar  = "12:28"   
+				 var peshin_to_pagohi_digar    = "16:14"  
+				 var asr_from_pagohi_digar     = "16:15"   
+				 var asr_to_pagohi_digar       = "17:48"  
+				 var forbidden_time_from_pagohi_digar = "17:49"   
+				 var forbidden_time_to_pagohi_digar = "18:08"  
+				 var shom_from_pagohi_digar    = "18:09"   
+				 var shom_to_pagohi_digar      = "18:49"  
+				 var khuftan_from_pagohi_digar = "19:39"   
+				 var khuftan_to_pagohi_digar   = "04:36"  
+
+		 break;	 
+
+	}			
+			
+
+		namaz_time_for_today =
+					  "<table  id=\"table_namoz_time_today\">" +
+								"<tr class=\"tr_namoz_time_today\">" +
+									"<th colspan=\"2\" class=\"th_namoz_time_today\"> Вақтҳои намоз барои  <br>" + city_name + ", Имрӯз: <br>" + date_imruz + "</th>" +
+					      "</tr>" +    
+								
+								"<tr class=\"tr_namoz_time_today\">" +		
+									"<th class=\"th_namoz_time_today\">Бомдод</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + bomdod_from_imruz + " то " + bomdod_to_imruz + "</td>" + 								
+					      "</tr>" +      
+					
+								"<tr>" +                 
+									"<th class=\"th_namoz_time_today\">Пешин</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + peshin_from_imruz + " то " + peshin_to_imruz + "</td>" +
+					      "</tr>" + 				
+					      
+								"<tr>" +     
+					      	"<th class=\"th_namoz_time_today\">Аср</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + asr_from_imruz + " то " + asr_to_imruz + "</td>" +      	
+					      "</tr>" +                 
+					
+								"<tr>" +      
+									"<th style=\"text-wrap:normal\" class=\"th_namoz_time_today\">Даромадани офтоб, <br >хондани намоз <br>мумкин нест (макрӯҳ)</th>" +
+					        "<td class=\"td_namoz_time_today\"> аз " + forbidden_time_from_imruz + " то " + forbidden_time_to_imruz + "</td>" +
+					      "</tr>" +
+					 			
+					 			"<tr>" +                     
+									"<th class=\"th_namoz_time_today\">Шом</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + shom_from_imruz + " то " + shom_to_imruz + "</td>" +
+					      "</tr>" +
+					 			
+					 			"<tr>" +       				
+					        "<th class=\"th_namoz_time_today\">Хуфтан</th>" + 
+								  "<td class=\"td_namoz_time_today\"> аз " + khuftan_from_imruz + " то " + khuftan_to_imruz + "</td>" +
+								"</tr>" +
+					  "</table>";
+					  
+					  
+			namaz_time_for_tomorrow =		  
+					  "<table  id=\"table_namoz_time_today\">" +
+								"<tr class=\"tr_namoz_time_today\">" +
+									"<th colspan=\"2\" class=\"th_namoz_time_today\"> Вақтҳои намоз барои  <br>" + city_name + ", Пагоҳ: <br>" + date_pagoh + "</th>" +
+					      "</tr>" +    
+								
+								"<tr class=\"tr_namoz_time_today\">" +		
+									"<th class=\"th_namoz_time_today\">Бомдод</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + bomdod_from_pagoh + " то " + bomdod_to_pagoh + "</td>" + 								
+					      "</tr>" +      
+					
+								"<tr>" +                 
+									"<th class=\"th_namoz_time_today\">Пешин</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + peshin_from_pagoh + " то " + peshin_to_pagoh + "</td>" +
+					      "</tr>" + 				
+					      
+								"<tr>" +     
+					      	"<th class=\"th_namoz_time_today\">Аср</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + asr_from_pagoh + " то " + asr_to_pagoh + "</td>" +      	
+					      "</tr>" +                 
+					
+								"<tr>" +      
+									"<th style=\"text-wrap:normal\" class=\"th_namoz_time_today\">Даромадани офтоб, <br >хондани намоз <br>мумкин нест (макрӯҳ)</th>" +
+					        "<td class=\"td_namoz_time_today\"> аз " + forbidden_time_from_pagoh + " то " + forbidden_time_to_pagoh + "</td>" +
+					      "</tr>" +
+					 			
+					 			"<tr>" +                     
+									"<th class=\"th_namoz_time_today\">Шом</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + shom_from_pagoh + " то " + shom_to_pagoh + "</td>" +
+					      "</tr>" +
+					 			
+					 			"<tr>" +       				
+					        "<th class=\"th_namoz_time_today\">Хуфтан</th>" + 
+								  "<td class=\"td_namoz_time_today\"> аз " + khuftan_from_pagoh + " то " + khuftan_to_pagoh + "</td>" +
+								"</tr>" +
+					  "</table>";
+					  
+			
+		 namaz_time_for_after_tomorrow =	
+					  "<table  id=\"table_namoz_time_today\">" +
+								"<tr class=\"tr_namoz_time_today\">" +
+									"<th colspan=\"2\" class=\"th_namoz_time_today\"> Вақтҳои намоз барои  <br>" + city_name + ", Рӯзи: <br>" + date_pagohi_digar + "</th>" +
+					      "</tr>" +    
+								
+								"<tr class=\"tr_namoz_time_today\">" +		
+									"<th class=\"th_namoz_time_today\">Бомдод</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + bomdod_from_pagohi_digar + " то " + bomdod_to_pagohi_digar + "</td>" + 								
+					      "</tr>" +      
+					
+								"<tr>" +                 
+									"<th class=\"th_namoz_time_today\">Пешин</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + peshin_from_pagohi_digar + " то " + peshin_to_pagohi_digar + "</td>" +
+					      "</tr>" + 				
+					      
+								"<tr>" +     
+					      	"<th class=\"th_namoz_time_today\">Аср</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + asr_from_pagohi_digar + " то " + asr_to_pagohi_digar + "</td>" +      	
+					      "</tr>" +                 
+					
+								"<tr>" +      
+									"<th style=\"text-wrap:normal\" class=\"th_namoz_time_today\">Даромадани офтоб, <br >хондани намоз <br>мумкин нест (макрӯҳ)</th>" +
+					        "<td class=\"td_namoz_time_today\"> аз " + forbidden_time_from_pagohi_digar + " то " + forbidden_time_to_pagohi_digar + "</td>" +
+					      "</tr>" +
+					 			
+					 			"<tr>" +                     
+									"<th class=\"th_namoz_time_today\">Шом</th>" + 
+									"<td class=\"td_namoz_time_today\"> аз " + shom_from_pagohi_digar + " то " + shom_to_pagohi_digar + "</td>" +
+					      "</tr>" +
+					 			
+					 			"<tr>" +       				
+					        "<th class=\"th_namoz_time_today\">Хуфтан</th>" + 
+								  "<td class=\"td_namoz_time_today\"> аз " + khuftan_from_pagohi_digar + " то " + khuftan_to_pagohi_digar + "</td>" +
+								"</tr>" +
+					  "</table>";
+
+
+
+										/* Выводим время намазов на сегодня, завтра и послезавтра*/
+					  document.getElementById(wb_element_namaz_time_for_today).innerHTML  = namaz_time_for_today;
+					  document.getElementById(wb_element_namaz_time_for_tomorrow).innerHTML = namaz_time_for_tomorrow;
+					  document.getElementById(wb_element_namaz_time_for_aftertomorow).innerHTML = namaz_time_for_after_tomorrow;		  		  
+
+	</script>
+	
+<!-- End. Выводим данные о времени намазов на сегодня, завтра, послезавтра-->
+
+
+
+
+<!-- Begin. Бегущая строка для сайта -->
+ 
+  <script Language="JavaScript">
+		
+			/* Уточняем текущее время для того, чтобы показать или скрыть не нужные тексты*/
+				// For todays date;
+				Date.prototype.today = function () { 
+				    return ((this.getDate() < 10)?"0":"") + this.getDate() +"."+(((this.getMonth()+1) < 10)?"0":"") + (this.getMonth()+1) +"."+ this.getFullYear();
+				};
+				
+				// For the time now
+				Date.prototype.timeNow = function () {
+				     return ((this.getHours() < 10)?"0":"") + this.getHours() +":"+ ((this.getMinutes() < 10)?"0":"") + this.getMinutes() +":"+ ((this.getSeconds() < 10)?"0":"") + this.getSeconds();
+				};
+			
+			//Берем текущюю дату и время в переменную
+			var currentdate = new Date(); 
+			var current_datetime = currentdate.today() + " " + currentdate.timeNow();
+		
+		  //Дату и время берем из файла holly_php
+			var schedule_datetime_hollyphp_start = new Date ("2026-05-27");
+			var schedule_datetime_hollyphp_end = new Date ("2026-05-30");
+		
+			//Берем текст из файла holly_php
+			var text_for_marquee = "\u0414\u04ef\u0441\u0442\u043e\u043d\u0438 \u0410\u0437\u0438\u0437! \u0418\u0434\u0438 \u049a\u0443\u0440\u0431\u043e\u043d \u043c\u0443\u0431\u043e\u0440\u0430\u043a \u0431\u043e\u0448\u0430\u0434! \u0411\u0430 \u0428\u0443\u043c\u043e \u0432\u0430 \u0430\u04b3\u043b\u0438 \u043e\u0438\u043b\u0430\u0430\u0442\u043e\u043d \u0421\u0430\u043b\u043e\u043c\u0430\u0442\u0438 \u0432\u0430 \u0425\u0443\u0448\u0431\u0430\u0445\u0442\u0438\u0440\u043e \u0445\u043e\u04b3\u043e\u043d\u0435\u043c!";
+			var text_for_marquee_default = "\u0412\u0430\u049b\u0442\u04b3\u043e\u0438 \u043d\u0430\u043c\u043e\u0437 \u041e\u043d\u043b\u0430\u0439\u043d \u0431\u0430\u0440\u043e\u0438 19 \u0448\u0430\u04b3\u0440\u0443 \u043d\u043e\u04b3\u0438\u044f\u04b3\u043e\u0438 \u04b6\u0443\u043c\u04b3\u0443\u0440\u0438\u0438 \u0422\u043e\u04b7\u0438\u043a\u0438\u0441\u0442\u043e\u043d!";
+		
+			//Переменная для вывода текста на сайт
+			var marquee_text_for_print = "";
+
+			var wb_element_marquee_text = "wb_element_instance24";
+
+			//Если Дата и время показа текста активные (данные из файла holly_php), то показываем их,
+			//Необходимо заметить, что JS будет сравнивать со временем на телефоне или компе, если там дата будет некорректная и дата отображения
+			//текста совпадает с ним, то текст будет показываться. К примеру, сегодня 08.04.2018, на телефона 15.05.2018, текст для показа с 15.05.2018,
+			// то пользователь уже будет видеть этот текст.
+	 if (currentdate.getTime() > schedule_datetime_hollyphp_start.getTime() && currentdate.getTime() < schedule_datetime_hollyphp_end.getTime()) {
+			
+				 marquee_text_for_print = "<marquee id=\"marquee_style\">" + text_for_marquee + "</marquee>";
+			
+			 } //В противном случае покажем текст по умолчанию
+		 	 else {
+			 	
+			 		marquee_text_for_print = "<marquee id=\"marquee_style\">" + text_for_marquee_default + "</marquee>";
+			 		
+			 	}
+		
+												/* Выводим Бегущую строку на сайт*/
+							  document.getElementById(wb_element_marquee_text).innerHTML  = marquee_text_for_print;
+ </script>
+	
+<!-- End. Бегущая строка для сайта -->
+
+
+
+ <!-- Begin. Данные о времени намазов в Центральной мечети Душанбе. Чтение намаза вовремя фарз. Read_Namaz_In_Time-->
+   
+<script Language="JavaScript">  
+
+	//getting city for information and shift_time for the city, and according them we will change time	
+	var city_name = cities[elem.selectedIndex];
+	var shift_for_namaz = shifts [elem.selectedIndex];
+
+	/* Text about reading namazin time for Dushanbe and others  city for the Read_Namaz_in_Time block*/
+	if (city_name == 'шаҳри Душанбе') {
+			var text_namaz_in_time = 'Дӯстони азиз! Хондани намоз барои мӯъминон дар вақташ Фарз аст! <br> Вақтҳои намоз дар масҷиди Марказии ';
+			} 
+			else {
+				var text_namaz_in_time = 'Дӯстони азиз! Хондани намоз барои мӯъминон дар вақташ Фарз аст! <br> Вақтҳои намоз дар масҷиди ';
+			}
+
+	/* Web element ID from holly file, constructor's element, TJ Side*/
+	var wb_element_read_namaz_in_time = "wb_element_instance27";
+	
+		/*
+		Variables from the Holly param file for correcting Mosque namaz time:
+		$read_namaz_in_time_shom
+		$read_namaz_in_time_khuftan
+		*/	
+
+			
+switch (shift_for_namaz) {
+
+/* Душанбе, Вахдат, Турсунзаде, Хисор*/
+			case 0:
+				
+
+			/* Namaz Time according Central Mosque of Dushanbe and others for Today*/
+				 var date_imruz         	= "27-09-2026";
+				 var bomdod_from_imruz  	= "05:28";
+				 var peshin_from_imruz  	= "12:40";
+				 var asr_in_masjid_imruz  = "16:44";
+				 var shom_from_imruz    	= "18:27";   
+				 var khuftan_from_imruz 	= "19:56";  
+			 
+			 break;		 
+
+/* Айни, Панчакент, Шахритус*/
+			case 5:
+
+			/* Namaz Time for the Block Read Namaz in Time Today*/
+				 var date_imruz          = "27-09-2026";
+				 var bomdod_from_imruz   = "05:33";
+				 var peshin_from_imruz   = "12:45";
+				 var asr_in_masjid_imruz = "16:49";
+				 var shom_from_imruz     = "18:30";
+				 var khuftan_from_imruz  = "20:00";
+
+			break;	 
+
+
+/* Ашт, Исфара, Конибодом*/
+			case -9:
+
+			/* Namaz Time for the Block Read Namaz in Time Today*/
+				 var date_imruz          = "27-09-2026";
+				 var bomdod_from_imruz   = "05:19";
+				 var peshin_from_imruz   = "12:40";
+				 var asr_in_masjid_imruz = "16:35";
+				 var shom_from_imruz     = "18:16";
+				 var khuftan_from_imruz  = "19:46";
+
+			break;	  
+
+/*Бустон, Рашт, Хучанд */
+			case -7:
+
+			/* Namaz Time for the Block Read Namaz in Time Today*/
+				 var date_imruz          = "27-09-2026";
+				 var bomdod_from_imruz   = "05:21";
+				 var peshin_from_imruz   = "12:40";
+				 var asr_in_masjid_imruz = "16:37";
+				 var shom_from_imruz     = "18:18";
+				 var khuftan_from_imruz  = "19:48";
+
+			break;	
+
+/*Истаравшан, Кулоб*/
+			case -5:
+			
+			/* Namaz Time for the Block Read Namaz in Time Today*/
+				 var date_imruz          = "27-09-2026";
+				 var bomdod_from_imruz   = "05:23";
+				 var peshin_from_imruz   = "12:40";
+				 var asr_in_masjid_imruz = "16:39";
+				 var shom_from_imruz     = "18:20";
+				 var khuftan_from_imruz  = "19:50";
+
+			break;	
+
+/*Кургонтеппа*/
+			case 4:
+
+			/* Namaz Time for the Block Read Namaz in Time Today*/
+				 var date_imruz          = "27-09-2026";
+				 var bomdod_from_imruz   = "05:32";
+				 var peshin_from_imruz   = "12:40";
+				 var asr_in_masjid_imruz = "16:48";
+				 var shom_from_imruz     = "18:29";
+				 var khuftan_from_imruz  = "19:59";
+
+			break;	
+
+/*Мургоб*/
+		case -20:
+
+			/* Namaz Time for the Block Read Namaz in Time Today*/
+				 var date_imruz          = "27-09-2026";
+				 var bomdod_from_imruz   = "05:08";
+				 var peshin_from_imruz   = "12:40";
+				 var asr_in_masjid_imruz = "16:24";
+				 var shom_from_imruz     = "18:05";
+				 var khuftan_from_imruz  = "19:35";
+
+			break;	
+
+/*Норак*/
+		case -4:
+
+			/* Namaz Time for the Block Read Namaz in Time Today*/
+				 var date_imruz          = "27-09-2026";
+				 var bomdod_from_imruz   = "05:24";
+				 var peshin_from_imruz   = "12:40";
+				 var asr_in_masjid_imruz = "16:40";
+				 var shom_from_imruz     = "18:21";
+				 var khuftan_from_imruz  = "19:51";
+
+			break;	
+
+/*Хоруг*/
+		case -12:
+
+			/* Namaz Time for the Block Read Namaz in Time Today*/
+				 var date_imruz          = "27-09-2026";
+				 var bomdod_from_imruz   = "05:16";
+				 var peshin_from_imruz   = "12:40";
+				 var asr_in_masjid_imruz = "16:32";
+				 var shom_from_imruz     = "18:13";
+				 var khuftan_from_imruz  = "19:43";
+
+			break;	
+}
+
+					 
+		/*Text of block for Read Namaz in time*/		 			
+		read_namaz_in_time =
+					  "<table  id=\"table_namoz_time_today\">" +
+								"<tr class=\"tr_namoz_time_today\">" +
+									"<th colspan=\"2\" class=\"th_namoz_time_today\">" + text_namaz_in_time + city_name + ", Имрӯз: " + date_imruz + "</th>" +
+					      "</tr>" +    
+								
+								"<tr class=\"tr_namoz_time_today\">" +		
+									"<th class=\"th_namoz_time_today\">Бомдод</th>" + 
+									"<td class=\"td_namoz_time_today\">" + bomdod_from_imruz + "</td>" + 								
+					      "</tr>" +      
+					
+								"<tr>" +                 
+									"<th class=\"th_namoz_time_today\">Пешин</th>" + 
+									"<td class=\"td_namoz_time_today\">" + peshin_from_imruz + "</td>" +
+					      "</tr>" + 				
+					      
+								"<tr>" +     
+					      	"<th class=\"th_namoz_time_today\">Аср</th>" + 
+									"<td class=\"td_namoz_time_today\">" + asr_in_masjid_imruz + "</td>" +      	
+					      "</tr>" +                 
+					 			
+					 			"<tr>" +                     
+									"<th class=\"th_namoz_time_today\">Шом</th>" + 
+									"<td class=\"td_namoz_time_today\">" + shom_from_imruz + "</td>" +
+					      "</tr>" +
+					 			
+					 			"<tr>" +       				
+					        "<th class=\"th_namoz_time_today\">Хуфтан</th>" + 
+								  "<td class=\"td_namoz_time_today\">" + khuftan_from_imruz + "</td>" +
+								"</tr>" +
+					  "</table>";
+
+	
+			
+										/* Выводим время намазов на сегодня, завтра и послезавтра*/
+					  document.getElementById(wb_element_read_namaz_in_time).innerHTML  = read_namaz_in_time;
+  		  
+
+	</script>
+
+					  
+ <!-- End. Данные о времени намазов в Центральной мечети Душанбе. Чтение намаза вовремя фарз. Read_Namaz_In_Time-->

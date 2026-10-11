@@ -1,0 +1,33 @@
+{
+  "entities": 1835,
+  "triples": 10922,
+  "predicates": 16,
+  "facetAttributes": 9,
+  "facetValues": 9851,
+  "byKind": {
+    "admin_area": 146,
+    "authority": 6,
+    "concept": 10,
+    "country": 5,
+    "method": 6,
+    "place": 1642,
+    "timezone": 37
+  },
+  "byPredicate": {
+    "accuracy-worst-case": 4,
+    "accuracy-worst-field-mean": 4,
+    "checked-against": 268,
+    "has-timezone": 1642,
+    "is-administrative-seat": 127,
+    "located-in": 1774,
+    "method-parameters-published": 251,
+    "population": 1641,
+    "publishes-intervals": 1,
+    "publishes-timetable-for": 5,
+    "uses-madhhab": 6,
+    "uses-method": 1647,
+    "utc-offset-january": 1642,
+    "utc-offset-july": 1642,
+    "verified-nearby": 268
+  }
+}

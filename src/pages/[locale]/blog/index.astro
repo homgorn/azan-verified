@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../../../layouts/Base.astro'
+import { absolute, blogPath, blogPostPath, alternates, localePath, LOCALE_CODES } from '../../../lib/site.mjs'
+import { notesForLocale } from '../../../lib/notes.mjs'
+import { title, label } from '../../../lib/i18n.mjs'
+import { t, AUTONYM } from '../../../lib/strings.mjs'
+
+export async function getStaticPaths () {
+  const entries = await getCollection('notes', ({ data }) => !data.draft)
+  return LOCALE_CODES.map((locale) => ({
+    params: { locale },
+    // Resolved per locale. The index is the first page a Russian reader reaches in this
+    // section, and an index of English titles under a Russian heading teaches them
+    // before anything else that the Russian version does not exist.
+    props: {
+      locale,
+      notes: notesForLocale(entries, locale).map((n) => ({
+        slug: n.slug,
+        title: n.entry.data.title,
+        description: n.entry.data.description,
+        published: n.entry.data.published,
+        country: n.entry.data.country,
+        measuredOn: n.entry.data.measuredOn,
+        writtenIn: n.entry.data.locale,
+        isTranslation: n.isTranslation
+      }))
+    }
+  }))
+}
+
+const { locale, notes: ordered } = Astro.props
+const canonical = absolute(blogPath(locale))
+const countryName = { KZ: 'Kazakhstan', KG: 'Kyrgyzstan', UZ: 'Uzbekistan', TJ: 'Tajikistan', RU: 'Russia' }
+
+/** How many of this locale's notes are shown in something other than their own language. */
+const borrowed = ordered.filter((n) => n.isTranslation).length
+
+const jsonLd = [{
+  '@type': 'CollectionPage',
+  '@id': canonical,
+  name: title(locale, 'notes'),
+  url: canonical,
+  mainEntity: { '@id': `${canonical}#list` }
+}, {
+  '@type': 'ItemList',
+  '@id': `${canonical}#list`,
+  numberOfItems: ordered.length,
+  itemListElement: ordered.map((e, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: absolute(blogPostPath(locale, e.slug)),
+    name: e.title,
+    inLanguage: e.writtenIn
+  }))
+}]
+---
+
+<Base
+  locale={locale}
+  title={title(locale, 'notes')}
+  description={t(locale, 'notesIndexAnswer', { count: ordered.length })}
+  canonical={canonical}
+  alternates={alternates('blog')}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ label: label(locale, 'home'), href: localePath(locale) }, { label: label(locale, 'notes') }]}
+>
+  <Fragment slot="localeSwitch">
+    <nav class="switch" aria-label={label(locale, 'language')}>
+      {LOCALE_CODES.map((l) => <a href={blogPath(l)} hreflang={l} aria-current={l === locale ? 'page' : undefined}>{l}</a>)}
+    </nav>
+  </Fragment>
+
+  <h1>{title(locale, 'notes')}</h1>
+
+  <p class="answer">{t(locale, 'notesIndexAnswer', { count: ordered.length })}</p>
+
+  {/*
+    What is missing from this index, said before the list rather than as a badge on each
+    item. A reader who reads the first two titles in English has already concluded the
+    Russian section is empty, and no amount of inline marking brings that conclusion
+    back afterwards.
+  */}
+  {borrowed > 0 && locale !== 'en' && (
+    <p class="borrowed">{t(locale, 'notesBorrowed', { count: borrowed })}</p>
+  )}
+
+  <ul class="posts">
+    {ordered.map((e) => (
+      <li>
+        <h2><a href={blogPostPath(locale, e.slug)}>{e.title}</a></h2>
+        <p class="meta">
+          {e.published.toISOString().slice(0, 10)}
+          {e.country && <> · {countryName[e.country]}</>}
+          {e.measuredOn && <> · {t(locale, 'measuredShort')} {e.measuredOn.toISOString().slice(0, 10)}</>}
+          {e.isTranslation && (
+            <>
+              {' '}· {e.writtenIn === 'en'
+                ? t(locale, 'translationShort')
+                : t(locale, 'translationNoticeName', { language: AUTONYM[e.writtenIn] }).replace(/\.$/, '')}
+            </>
+          )}
+        </p>
+        <p>{e.description}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .posts { list-style: none; padding: 0; max-width: var(--max); }
+  .posts li { border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+  .posts h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+  .meta { color: var(--muted); font-size: .88rem; margin: 0 0 .4rem; }
+  .borrowed {
+    border-inline-start: 3px solid var(--line);
+    margin: 0 0 2rem;
+    padding: .1rem 0 .1rem .8rem;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  [dir="rtl"] .borrowed { padding: .1rem .8rem .1rem 0; }
+  .switch { display: flex; gap: .5rem; margin-top: .5rem; font-size: .9rem; }
+</style>

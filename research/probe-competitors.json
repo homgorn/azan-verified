@@ -1,0 +1,517 @@
+{
+ "retrievedAt": "2026-09-27T10:53:30.356Z",
+ "results": [
+  {
+   "url": "https://sajda.com/",
+   "label": "sajda root",
+   "pass": "bare",
+   "status": 200,
+   "contentType": "text/html; charset=utf-8",
+   "server": "cloudflare",
+   "bytes": 347976,
+   "ms": 149,
+   "chain": [
+    {
+     "url": "https://sajda.com/",
+     "status": 307,
+     "location": "/en"
+    },
+    {
+     "url": "https://sajda.com/en",
+     "status": 200,
+     "location": null
+    }
+   ],
+   "rawFile": "C:\\susa ai\\azan.su\\research\\raw\\sajda.com.bare.html"
+  },
+  {
+   "url": "https://sajda.com/",
+   "label": "sajda root",
+   "bare": {
+    "status": 200,
+    "bytes": 347976,
+    "contentType": "text/html; charset=utf-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/",
+      "status": 307,
+      "location": "/en"
+     },
+     {
+      "url": "https://sajda.com/en",
+      "status": 200,
+      "location": null
+     }
+    ]
+   },
+   "withUa": null,
+   "head200": "<!DOCTYPE html><html lang=\"en\" class=\"scheherazade_new_83427bf0-module__LG1q4G__variable sfpro_3f253095-module__rG2MGG__variable sfprorounded_125ca971-module__lxW9NG__variable\" data-mantine-color-scheme=\"light\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" href=\"/_next/static/media/8fb9e96a9b440dde-s.p.3a0dfc10cqaqf.woff2\" as="
+  },
+  {
+   "url": "https://sajda.com/prayer-times/kazakhstan",
+   "label": "sajda kz",
+   "bare": {
+    "status": 403,
+    "bytes": 5490,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/prayer-times/kazakhstan",
+      "status": 403,
+      "location": null
+     }
+    ]
+   },
+   "withUa": {
+    "status": 403,
+    "bytes": 5768,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/prayer-times/kazakhstan",
+      "status": 403,
+      "location": null
+     }
+    ]
+   },
+   "head200": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39"
+  },
+  {
+   "url": "https://sajda.com/prayer-times/uzbekistan",
+   "label": "sajda uz",
+   "bare": {
+    "status": 403,
+    "bytes": 5490,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/prayer-times/uzbekistan",
+      "status": 403,
+      "location": null
+     }
+    ]
+   },
+   "withUa": {
+    "status": 403,
+    "bytes": 5768,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/prayer-times/uzbekistan",
+      "status": 403,
+      "location": null
+     }
+    ]
+   },
+   "head200": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39"
+  },
+  {
+   "url": "https://sajda.com/prayer-times/kyrgyzstan",
+   "label": "sajda kg",
+   "bare": {
+    "status": 403,
+    "bytes": 5490,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/prayer-times/kyrgyzstan",
+      "status": 403,
+      "location": null
+     }
+    ]
+   },
+   "withUa": {
+    "status": 403,
+    "bytes": 5789,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/prayer-times/kyrgyzstan",
+      "status": 403,
+      "location": null
+     }
+    ]
+   },
+   "head200": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39"
+  },
+  {
+   "url": "https://sajda.com/prayer-times/tajikistan",
+   "label": "sajda tj",
+   "bare": {
+    "status": 403,
+    "bytes": 5490,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/prayer-times/tajikistan",
+      "status": 403,
+      "location": null
+     }
+    ]
+   },
+   "withUa": {
+    "status": 403,
+    "bytes": 5768,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/prayer-times/tajikistan",
+      "status": 403,
+      "location": null
+     }
+    ]
+   },
+   "head200": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39"
+  },
+  {
+   "url": "https://sajda.com/prayer-times/turkmenistan",
+   "label": "sajda tm",
+   "bare": {
+    "status": 403,
+    "bytes": 5496,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/prayer-times/turkmenistan",
+      "status": 403,
+      "location": null
+     }
+    ]
+   },
+   "withUa": {
+    "status": 403,
+    "bytes": 5774,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://sajda.com/prayer-times/turkmenistan",
+      "status": 403,
+      "location": null
+     }
+    ]
+   },
+   "head200": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39"
+  },
+  {
+   "url": "https://namaz.day/",
+   "label": "namaz.day root",
+   "pass": "bare",
+   "status": 200,
+   "contentType": "text/html; charset=UTF-8",
+   "server": "cloudflare",
+   "bytes": 66970,
+   "ms": 1072,
+   "chain": [
+    {
+     "url": "https://namaz.day/",
+     "status": 200,
+     "location": null
+    }
+   ],
+   "rawFile": "C:\\susa ai\\azan.su\\research\\raw\\namaz.day.bare.html"
+  },
+  {
+   "url": "https://namaz.day/",
+   "label": "namaz.day root",
+   "bare": {
+    "status": 200,
+    "bytes": 66970,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://namaz.day/",
+      "status": 200,
+      "location": null
+     }
+    ]
+   },
+   "withUa": null,
+   "head200": "<!DOCTYPE html>\n<!-- <html lang=\"en\"> -->\n<!-- <html lang=\"en\" dir=\"ltr\"> -->\n\n\n<html lang=\"en\" dir=\"ltr\">\n\n\n    \n<head>\n\n\t<meta charset=\"UTF-8\" />\n\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n\t<meta name=\"format-detection\" content=\"telephone=no\"/>\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n\t\n\t\n\t<title>Prayer Times for Today and Monthly Schedule | Namaz.D"
+  },
+  {
+   "url": "https://prayer-times.e-corlu.com/",
+   "label": "e-corlu root",
+   "pass": "bare",
+   "status": 200,
+   "contentType": "text/html;charset=utf-8; Charset=utf-8",
+   "server": "cloudflare",
+   "bytes": 57876,
+   "ms": 398,
+   "chain": [
+    {
+     "url": "https://prayer-times.e-corlu.com/",
+     "status": 200,
+     "location": null
+    }
+   ],
+   "rawFile": "C:\\susa ai\\azan.su\\research\\raw\\prayer-times.e-corlu.com.bare.html"
+  },
+  {
+   "url": "https://prayer-times.e-corlu.com/",
+   "label": "e-corlu root",
+   "bare": {
+    "status": 200,
+    "bytes": 57876,
+    "contentType": "text/html;charset=utf-8; Charset=utf-8",
+    "server": "cloudflare",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://prayer-times.e-corlu.com/",
+      "status": 200,
+      "location": null
+     }
+    ]
+   },
+   "withUa": null,
+   "head200": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n\r\n<!-- Google tag (gtag.js) -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-8PE6DCL0ZP\"></script>\r\n<script>\r\n  window.dataLayer = window.dataLayer || [];\r\n  function gtag(){dataLayer.push(arguments);}\r\n  gtag('js', new Date());\r\n\r\n  gtag('config', 'G-8PE6DCL0ZP');\r\n</script>\r\n\r\n    <meta charset=\"utf-8\">\r\n\t<meta http-equiv=\"conte"
+  },
+  {
+   "url": "https://namazwaqyti.com/",
+   "label": "namazwaqyti root",
+   "pass": "bare",
+   "status": 200,
+   "contentType": "text/html; charset=UTF-8",
+   "server": "nginx-reuseport/1.21.1",
+   "bytes": 21414,
+   "ms": 1030,
+   "chain": [
+    {
+     "url": "https://namazwaqyti.com/",
+     "status": 200,
+     "location": null
+    }
+   ],
+   "rawFile": "C:\\susa ai\\azan.su\\research\\raw\\namazwaqyti.com.bare.html"
+  },
+  {
+   "url": "https://namazwaqyti.com/",
+   "label": "namazwaqyti root",
+   "bare": {
+    "status": 200,
+    "bytes": 21414,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "nginx-reuseport/1.21.1",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://namazwaqyti.com/",
+      "status": 200,
+      "location": null
+     }
+    ]
+   },
+   "withUa": null,
+   "head200": "\n<!DOCTYPE html>\n<html lang=\"kk\" prefix=\"og: http://ogp.me/ns#\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\n\t\t<title>Намаз уақыты</title>\n\t\t<meta name=\"description\" content=\"Қалаңыз үшін намаздың нақты уақытын және құбыла бағытын біліңіз.\">\n\t\t\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\">\n\t\t\n\t\t\t\t<meta name=\"robots\" content=\"index\">\n\t\t\t\t\n\t\t<link rel=\"preload\" href="
+  },
+  {
+   "url": "https://takvim.tj/",
+   "label": "takvim.tj root",
+   "pass": "bare",
+   "status": 200,
+   "contentType": "text/html; charset=utf-8",
+   "server": "LiteSpeed",
+   "bytes": 18679,
+   "ms": 333,
+   "chain": [
+    {
+     "url": "https://takvim.tj/",
+     "status": 200,
+     "location": null
+    }
+   ],
+   "rawFile": "C:\\susa ai\\azan.su\\research\\raw\\takvim.tj.bare.html"
+  },
+  {
+   "url": "https://takvim.tj/",
+   "label": "takvim.tj root",
+   "bare": {
+    "status": 200,
+    "bytes": 18679,
+    "contentType": "text/html; charset=utf-8",
+    "server": "LiteSpeed",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://takvim.tj/",
+      "status": 200,
+      "location": null
+     }
+    ]
+   },
+   "withUa": null,
+   "head200": "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n\n\t<!-- Google tag (gtag.js) -->\n\t<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-LXJBQ9ZFWL\"></script>\n\t<script>\n\t  window.dataLayer = window.dataLayer || [];\n\t  function gtag(){dataLayer.push(arguments);}\n\t  gtag('js', new Date());\n\n\t  gtag('config', 'G-LXJBQ9ZFWL');\n\t</script>\n\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=u"
+  },
+  {
+   "url": "https://www.namazvakti.com/",
+   "label": "namazvakti root",
+   "pass": "bare",
+   "status": 200,
+   "contentType": "text/html; charset=UTF-8",
+   "server": "nginx",
+   "bytes": 61480,
+   "ms": 1028,
+   "chain": [
+    {
+     "url": "https://www.namazvakti.com/",
+     "status": 200,
+     "location": null
+    }
+   ],
+   "rawFile": "C:\\susa ai\\azan.su\\research\\raw\\www.namazvakti.com.bare.html"
+  },
+  {
+   "url": "https://www.namazvakti.com/",
+   "label": "namazvakti root",
+   "bare": {
+    "status": 200,
+    "bytes": 61480,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "nginx",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://www.namazvakti.com/",
+      "status": 200,
+      "location": null
+     }
+    ]
+   },
+   "withUa": null,
+   "head200": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <title>İstanbul - İstanbul/Türkiye, Dünya Namaz Vakitleri</title>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"description\" content=\"Dünya genelinde 100 binden fazla nokta için namaz vakitleri yayınlanmaktadır. Ayrıca imsakiye, aylık ve yıllık namaz vakitleri ile birlikte sahih hesaplamalar"
+  },
+  {
+   "url": "https://vremya-namazov.com/",
+   "label": "vremya-namazov.com",
+   "pass": "bare",
+   "status": 200,
+   "contentType": "text/html; charset=UTF-8",
+   "server": "nginx-reuseport/1.21.1",
+   "bytes": 21863,
+   "ms": 821,
+   "chain": [
+    {
+     "url": "https://vremya-namazov.com/",
+     "status": 200,
+     "location": null
+    }
+   ],
+   "rawFile": "C:\\susa ai\\azan.su\\research\\raw\\vremya-namazov.com.bare.html"
+  },
+  {
+   "url": "https://vremya-namazov.com/",
+   "label": "vremya-namazov.com",
+   "bare": {
+    "status": 200,
+    "bytes": 21863,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "nginx-reuseport/1.21.1",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://vremya-namazov.com/",
+      "status": 200,
+      "location": null
+     }
+    ]
+   },
+   "withUa": null,
+   "head200": "<!DOCTYPE html>\n<html lang=\"ru\" class=\"no-js light\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\n\t\t<title>Время намазов</title>\n<meta name=\"description\" content=\"Точное время для пяти обязательных намазов: Фаджр, Зухр, Аср, Магриб и Иша.\">\n<meta name=\"robots\" content=\"index,follow\">\n<link rel=\"canonical\" href=\"https://vremya-namazov.com/\">\n<meta property=\"og:type\" content=\"article\">\n<meta property=\"og:loca"
+  },
+  {
+   "url": "https://vremya-namaza.net/",
+   "label": "vremya-namaza.net",
+   "pass": "bare",
+   "status": 200,
+   "contentType": "text/html; charset=UTF-8",
+   "server": "nginx-reuseport/1.21.1",
+   "bytes": 21206,
+   "ms": 811,
+   "chain": [
+    {
+     "url": "https://vremya-namaza.net/",
+     "status": 200,
+     "location": null
+    }
+   ],
+   "rawFile": "C:\\susa ai\\azan.su\\research\\raw\\vremya-namaza.net.bare.html"
+  },
+  {
+   "url": "https://vremya-namaza.net/",
+   "label": "vremya-namaza.net",
+   "bare": {
+    "status": 200,
+    "bytes": 21206,
+    "contentType": "text/html; charset=UTF-8",
+    "server": "nginx-reuseport/1.21.1",
+    "error": null,
+    "chain": [
+     {
+      "url": "https://vremya-namaza.net/",
+      "status": 200,
+      "location": null
+     }
+    ]
+   },
+   "withUa": null,
+   "head200": "\n<!DOCTYPE html>\n<html lang=\"ru\" prefix=\"og: //ogp.me/ns#\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>Время намаза</title>\n\t\t<meta name=\"description\" content=\"Точное время обязательных намазов (Фаждр, Зухр, Аср, Магриб, Иша) на сегодня и текущий месяц.\">\n\t\t\n\t\t\t\t\n\t\t<meta name=\"robots\" content=\"index,follow\">\n\t\t<meta property=\"og:type\" content=\"website\">\n\t\t<meta property=\"og:locale\" content=\"ru\">\n\t\t"
+  },
+  {
+   "url": "https://azan.info/",
+   "label": "azan.info root",
+   "bare": {
+    "status": 0,
+    "bytes": 0,
+    "contentType": null,
+    "server": null,
+    "error": "This operation was aborted",
+    "chain": [
+     {
+      "url": "https://azan.info/",
+      "status": 0,
+      "location": null
+     }
+    ]
+   },
+   "withUa": {
+    "status": 0,
+    "bytes": 0,
+    "contentType": null,
+    "server": null,
+    "error": "This operation was aborted",
+    "chain": [
+     {
+      "url": "https://azan.info/",
+      "status": 0,
+      "location": null
+     }
+    ]
+   },
+   "head200": null
+  }
+ ]
+}

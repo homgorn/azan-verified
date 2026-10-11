@@ -1,0 +1,18 @@
+# Cloudflare Pages project configuration.
+#
+# A plain static build. There is deliberately no build command beyond Astro's own and
+# no compatibility date tied to a Worker runtime, because nothing here runs on the
+# edge: the calculation is a pure function of coordinates, date and method, done at
+# build time, so there is nothing for a server to add that a static file cannot carry.
+#
+# The consequence worth stating: if the build fails, the previous deployment keeps
+# serving. A reader always gets a page, and a page that is one build stale beats a 5xx.
+
+name = "azan"
+compatibility_date = "2026-10-01"
+pages_build_output_dir = "dist"
+
+# Not used, and deliberately absent rather than defaulted: the Cloudflare adapter.
+# It dropped Pages support, and its replacement requires the domain's nameservers to
+# be on Cloudflare for a custom domain to attach. A plain static build keeps the
+# ability to move off the subdomain in one line of site.config.mjs.

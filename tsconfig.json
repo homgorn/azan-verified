@@ -1,0 +1,15 @@
+{
+  "//": "Type-checks the Astro frontmatter. This is a JavaScript project with no annotations, so strict mode is off: `noImplicitAny` alone would report every untyped parameter in the codebase as an error and bury the two findings that matter.",
+  "//2": "The gate exists for the classes TypeScript catches and nothing else does: an undefined identifier, a property that does not exist on an object, a signature that will not accept what is passed to it. `ts(7006)` implicit-any noise is not one of them, and a check whose output is 99% noise gets its output ignored.",
+  "extends": "astro/tsconfigs/base",
+  "compilerOptions": {
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": [".astro/types.d.ts", "src/**/*", "tools/**/*"],
+  "exclude": ["dist", "node_modules", ".astro", "tools/one-offs"]
+}

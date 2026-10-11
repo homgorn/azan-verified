@@ -1,0 +1,1187 @@
+{
+  "methods": [
+    {
+      "id": "mwl",
+      "name": "Muslim World League",
+      "nameLocalized": {
+        "ru": "Всемирная мусульманская лига",
+        "kk": "Ұлы дүние мұсылман лигасы",
+        "uz": "Jamoat diniy elchilar ittifoqi"
+      },
+      "fajrAngle": 18,
+      "ishaAngle": 17,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": null,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [],
+      "unconfirmed": false,
+      "source": "Standard MWL parameters as used by PrayTimes.org.",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": null,
+      "supersededParameters": {
+        "id": "mwl",
+        "name": "Muslim World League",
+        "nameLocalized": {
+          "ru": "Всемирная мусульманская лига",
+          "kk": "Ұлы дүние мұсылман лигасы",
+          "uz": "Jamoat diniy elchilar ittifoqi"
+        },
+        "fajrAngle": 18,
+        "ishaAngle": 17,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": null,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [],
+        "unconfirmed": false,
+        "source": "Standard MWL parameters as used by PrayTimes.org.",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "isna",
+      "name": "Islamic Society of North America",
+      "nameLocalized": {
+        "ru": "Исламское общество Северной Америки"
+      },
+      "fajrAngle": 15,
+      "ishaAngle": 15,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": null,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "US",
+        "CA"
+      ],
+      "unconfirmed": false,
+      "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "America/New_York",
+        "America/Toronto",
+        "America/Detroit",
+        "America/Chicago",
+        "America/Winnipeg",
+        "America/Edmonton",
+        "America/Denver",
+        "America/Vancouver",
+        "America/Halifax"
+      ],
+      "supersededParameters": {
+        "id": "isna",
+        "name": "Islamic Society of North America",
+        "nameLocalized": {
+          "ru": "Исламское общество Северной Америки"
+        },
+        "fajrAngle": 15,
+        "ishaAngle": 15,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": null,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "US",
+          "CA"
+        ],
+        "unconfirmed": false,
+        "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "kuwaiti-civil",
+      "name": "Kuwaiti and Islamic civil tabular calendars",
+      "nameLocalized": {
+        "ru": "Кувейтский и исламский гражданский табличный календарь"
+      },
+      "fajrAngle": 18,
+      "ishaAngle": 17,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": null,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 2,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [],
+      "unconfirmed": false,
+      "source": "Tabular, not astronomical. Kuwaiti epoch JD 1948084, Islamic civil epoch 622-07-19",
+      "notes": null,
+      "madhhab": "hanafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": null,
+      "supersededParameters": {
+        "id": "kuwaiti-civil",
+        "name": "Kuwaiti and Islamic civil tabular calendars",
+        "nameLocalized": {
+          "ru": "Кувейтский и исламский гражданский табличный календарь"
+        },
+        "fajrAngle": 18,
+        "ishaAngle": 17,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": null,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 2,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [],
+        "unconfirmed": false,
+        "source": "Tabular, not astronomical. Kuwaiti epoch JD 1948084, Islamic civil epoch 622-07-19",
+        "notes": null,
+        "madhhab": "hanafi"
+      }
+    },
+    {
+      "id": "egypt",
+      "name": "Egyptian General Authority of Survey",
+      "nameLocalized": {
+        "ru": "Египетское управление по делам религии"
+      },
+      "fajrAngle": 19.5,
+      "ishaAngle": 17.5,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": null,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "EG"
+      ],
+      "unconfirmed": false,
+      "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Africa/Cairo"
+      ],
+      "supersededParameters": {
+        "id": "egypt",
+        "name": "Egyptian General Authority of Survey",
+        "nameLocalized": {
+          "ru": "Египетское управление по делам религии"
+        },
+        "fajrAngle": 19.5,
+        "ishaAngle": 17.5,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": null,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "EG"
+        ],
+        "unconfirmed": false,
+        "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "makkah",
+      "name": "Umm al-Qura University, Makkah",
+      "nameLocalized": {
+        "ru": "Университет Умм аль-Кура, Мекка"
+      },
+      "fajrAngle": 18.5,
+      "ishaAngle": null,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": null,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "SA"
+      ],
+      "unconfirmed": false,
+      "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27 â€” note the 90/120 minute Ramadan variant is unmodelled",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Asia/Riyadh"
+      ],
+      "supersededParameters": {
+        "id": "makkah",
+        "name": "Umm al-Qura University, Makkah",
+        "nameLocalized": {
+          "ru": "Университет Умм аль-Кура, Мекка"
+        },
+        "fajrAngle": 18.5,
+        "ishaAngle": null,
+        "ishaIntervalMinutes": 90,
+        "sunriseAngle": null,
+        "maghribAngle": null,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "SA"
+        ],
+        "unconfirmed": false,
+        "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27 â€” note the 90/120 minute Ramadan variant is unmodelled",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "karachi",
+      "name": "University of Islamic Sciences, Karachi",
+      "nameLocalized": {
+        "ru": "Университет исламских наук, Карачи"
+      },
+      "fajrAngle": 18,
+      "ishaAngle": 18,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": null,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "PK",
+        "IN",
+        "BD"
+      ],
+      "unconfirmed": false,
+      "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Asia/Karachi",
+        "Asia/Kolkata",
+        "Asia/Dhaka"
+      ],
+      "supersededParameters": {
+        "id": "karachi",
+        "name": "University of Islamic Sciences, Karachi",
+        "nameLocalized": {
+          "ru": "Университет исламских наук, Карачи"
+        },
+        "fajrAngle": 18,
+        "ishaAngle": 18,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": null,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "PK",
+          "IN",
+          "BD"
+        ],
+        "unconfirmed": false,
+        "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "turkey",
+      "name": "Diyanet Isleri Baskanligi, Turkiye",
+      "nameLocalized": {
+        "ru": "Управление по делам религии в Турции"
+      },
+      "fajrAngle": 18,
+      "ishaAngle": 17,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": null,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "TR"
+      ],
+      "unconfirmed": false,
+      "source": "Diyanet Isleri Baskanligi convention 18/17, identical to MWL; corroborated by 5namaz.com and namaz.pro stating MWL 18/17 for Bishkek, 2026-09-27",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Europe/Istanbul"
+      ],
+      "supersededParameters": {
+        "id": "turkey",
+        "name": "Diyanet Isleri Baskanligi, Turkiye",
+        "nameLocalized": {
+          "ru": "Управление по делам религии в Турции"
+        },
+        "fajrAngle": 18,
+        "ishaAngle": 17,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": null,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "TR"
+        ],
+        "unconfirmed": false,
+        "source": "Diyanet Isleri Baskanligi convention 18/17, identical to MWL; corroborated by 5namaz.com and namaz.pro stating MWL 18/17 for Bishkek, 2026-09-27",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "jafari",
+      "name": "Shia Ithna-Ashari, Jaafari",
+      "nameLocalized": {
+        "ru": "Шииты Исна Ашари, Джаффариты"
+      },
+      "fajrAngle": 16,
+      "ishaAngle": 14,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": null,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "IR",
+        "IQ",
+        "AZ"
+      ],
+      "unconfirmed": false,
+      "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27 â€” listed there as \"Leva Research Institute, Qum\" 16/14",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Asia/Tehran",
+        "Asia/Baghdad",
+        "Asia/Baku"
+      ],
+      "supersededParameters": {
+        "id": "jafari",
+        "name": "Shia Ithna-Ashari, Jaafari",
+        "nameLocalized": {
+          "ru": "Шииты Исна Ашари, Джаффариты"
+        },
+        "fajrAngle": 16,
+        "ishaAngle": 14,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": null,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "IR",
+          "IQ",
+          "AZ"
+        ],
+        "unconfirmed": false,
+        "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27 â€” listed there as \"Leva Research Institute, Qum\" 16/14",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "tehran",
+      "name": "Institute of Geophysics, University of Tehran",
+      "nameLocalized": {
+        "ru": "Институт геофизики Тегеранского университета"
+      },
+      "fajrAngle": 17.7,
+      "ishaAngle": 14,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": null,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "IR"
+      ],
+      "unconfirmed": false,
+      "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27 â€” 17.7 cited, but the source footnotes that the Isha angle is not explicitly defined in the Tehran method, so 14 is assumed",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Asia/Tehran"
+      ],
+      "supersededParameters": {
+        "id": "tehran",
+        "name": "Institute of Geophysics, University of Tehran",
+        "nameLocalized": {
+          "ru": "Институт геофизики Тегеранского университета"
+        },
+        "fajrAngle": 17.7,
+        "ishaAngle": 14,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": null,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "IR"
+        ],
+        "unconfirmed": false,
+        "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27 â€” 17.7 cited, but the source footnotes that the Isha angle is not explicitly defined in the Tehran method, so 14 is assumed",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "singapore",
+      "name": "Majlis Ugama Islam Singapura",
+      "nameLocalized": {
+        "ru": "Муслимский совет Сингапура"
+      },
+      "fajrAngle": 20,
+      "ishaAngle": 18,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": null,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "SG"
+      ],
+      "unconfirmed": false,
+      "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Asia/Singapore"
+      ],
+      "supersededParameters": {
+        "id": "singapore",
+        "name": "Majlis Ugama Islam Singapura",
+        "nameLocalized": {
+          "ru": "Муслимский совет Сингапура"
+        },
+        "fajrAngle": 20,
+        "ishaAngle": 18,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": null,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "SG"
+        ],
+        "unconfirmed": false,
+        "source": "https://praytimes.org/docs/calculation, convention table, retrieved 2026-09-27",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "kazakhstan",
+      "name": "Spiritual Administration of Muslims of Kazakhstan",
+      "nameLocalized": {
+        "ru": "Духовное управление мусульман Казахстана",
+        "kk": "Қазақстандағы мұсылмандар діни басқаруы"
+      },
+      "fajrAngle": 15,
+      "ishaAngle": 15.05,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": 1.4,
+      "maghribAngle": 0.86,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 2,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": "angle-based",
+      "highLatsThreshold": -20.5,
+      "highLatsFajrFrac": 0.245,
+      "highLatsIshaFrac": 0.245,
+      "validBelow": null,
+      "maxLatitude": 55.4,
+      "countries": [
+        "KZ"
+      ],
+      "unconfirmed": true,
+      "source": "Solved from https://api.muftyat.kz/prayer-times/ by tools/resolve-kz.mjs (2,920 day-records, 8 cities) and tools/pin-threshold.mjs (4,015 day-records, 12 cities), 2026-09-27",
+      "notes": null,
+      "madhhab": "hanafi",
+      "minutesAddedByField": {
+        "dhuhr": 3,
+        "asr": 3,
+        "maghrib": 3
+      },
+      "latitudeBands": [
+        {
+          "upTo": 47.956,
+          "minutesAddedByField": {
+            "dhuhr": 3,
+            "asr": 3,
+            "maghrib": 3
+          },
+          "maghribDelayMinutes": 0
+        },
+        {
+          "upTo": 90,
+          "minutesAddedByField": {
+            "dhuhr": 5,
+            "asr": 5,
+            "maghrib": 5
+          },
+          "maghribDelayMinutes": 0
+        }
+      ],
+      "timezones": [
+        "Asia/Almaty"
+      ],
+      "supersededParameters": {
+        "id": "kazakhstan",
+        "name": "Spiritual Administration of Muslims of Kazakhstan",
+        "nameLocalized": {
+          "ru": "Духовное управление мусульман Казахстана",
+          "kk": "Қазақстандағы мұсылмандар діни басқаруы"
+        },
+        "fajrAngle": 15.7,
+        "ishaAngle": 14.33,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": 2.04,
+        "maghribAngle": 0.64,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 2,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 4.4,
+        "highLatsRule": "angle-based",
+        "highLatsThreshold": -21.56,
+        "highLatsFajrFrac": 0.24736,
+        "highLatsIshaFrac": 0.22659,
+        "validBelow": null,
+        "maxLatitude": 55.4,
+        "countries": [
+          "KZ"
+        ],
+        "unconfirmed": true,
+        "source": "Solved from https://api.muftyat.kz/prayer-times/ by tools/resolve-kz.mjs (2,920 day-records, 8 cities) and tools/pin-threshold.mjs (4,015 day-records, 12 cities), 2026-09-27",
+        "notes": null,
+        "madhhab": "hanafi"
+      }
+    },
+    {
+      "id": "uzbekistan",
+      "name": "Administration of Muslims of Uzbekistan",
+      "nameLocalized": {
+        "ru": "Управление мусульман Узбекистана",
+        "uz": "O‘zbekiston Musulmonlar boshqarmasi"
+      },
+      "fajrAngle": 15.4,
+      "ishaAngle": 15.4,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": 1.4,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 2,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "UZ"
+      ],
+      "unconfirmed": true,
+      "source": "Solved from https://muslim.uz/ru by tools/check-uz.mjs, 2026-09-27, one date only",
+      "notes": null,
+      "madhhab": "hanafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Asia/Tashkent"
+      ],
+      "supersededParameters": {
+        "id": "uzbekistan",
+        "name": "Administration of Muslims of Uzbekistan",
+        "nameLocalized": {
+          "ru": "Управление мусульман Узбекистана",
+          "uz": "O‘zbekiston Musulmonlar boshqarmasi"
+        },
+        "fajrAngle": 15.4,
+        "ishaAngle": 15.4,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": 1.4,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 2,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "UZ"
+        ],
+        "unconfirmed": true,
+        "source": "Solved from https://muslim.uz/ru by tools/check-uz.mjs, 2026-09-27, one date only",
+        "notes": null,
+        "madhhab": "hanafi"
+      }
+    },
+    {
+      "id": "kyrgyzstan",
+      "name": "Spiritual Administration of Muslims of Kyrgyzstan",
+      "nameLocalized": {
+        "ru": "Духовное управление мусульман Кыргызстана",
+        "kg": "Кыргызстандын мусульмандар дини башкармасы"
+      },
+      "fajrAngle": 18,
+      "ishaAngle": 16,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": 0.833,
+      "maghribDelayMinutes": 7,
+      "shadowFactor": 2,
+      "asrOffsetMinutes": 1.33,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "KG"
+      ],
+      "unconfirmed": true,
+      "source": "Solved from the authority's own API and calendar pages, re-solved 2026-09-30 by tools/db/fit-asr.mjs and tools/db/fit-asr-offset.mjs over 1,825 day-records from five cities; the authority states no method, angles, madhhab or calculation basis anywhere on its site, across 4,272 sitemap URLs",
+      "notes": null,
+      "madhhab": "hanafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Asia/Bishkek"
+      ],
+      "supersededParameters": {
+        "id": "kyrgyzstan",
+        "name": "Spiritual Administration of Muslims of Kyrgyzstan",
+        "nameLocalized": {
+          "ru": "Духовное управление мусульман Кыргызстана",
+          "kg": "Кыргызстандын мусульмандар дини башкармасы"
+        },
+        "fajrAngle": 18,
+        "ishaAngle": 16,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": 0.833,
+        "maghribDelayMinutes": 7,
+        "shadowFactor": 2,
+        "asrOffsetMinutes": 1.33,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "KG"
+        ],
+        "unconfirmed": true,
+        "source": "Solved from the authority's own API and calendar pages, re-solved 2026-09-30 by tools/db/fit-asr.mjs and tools/db/fit-asr-offset.mjs over 1,825 day-records from five cities; the authority states no method, angles, madhhab or calculation basis anywhere on its site, across 4,272 sitemap URLs",
+        "notes": null,
+        "madhhab": "hanafi"
+      }
+    },
+    {
+      "id": "tatarstan",
+      "name": "Spiritual Administration of Muslims of Tatarstan",
+      "nameLocalized": {
+        "ru": "Духовное управление мусульман Республики Татарстан"
+      },
+      "fajrAngle": 18,
+      "ishaAngle": 14.8,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": 0.62,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "RU"
+      ],
+      "unconfirmed": true,
+      "source": "Fitted against azan.su Kazan output by tools/solve-method.mjs, 2026-09-27; not published by the authority",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Europe/Kaliningrad",
+        "Europe/Moscow",
+        "Europe/Samara",
+        "Asia/Yekaterinburg",
+        "Asia/Omsk",
+        "Asia/Krasnoyarsk",
+        "Asia/Irkutsk",
+        "Asia/Yakutsk",
+        "Asia/Vladivostok",
+        "Asia/Magadan",
+        "Asia/Kamchatka"
+      ],
+      "supersededParameters": {
+        "id": "tatarstan",
+        "name": "Spiritual Administration of Muslims of Tatarstan",
+        "nameLocalized": {
+          "ru": "Духовное управление мусульман Республики Татарстан"
+        },
+        "fajrAngle": 18,
+        "ishaAngle": 14.8,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": 0.62,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "RU"
+        ],
+        "unconfirmed": true,
+        "source": "Fitted against azan.su Kazan output by tools/solve-method.mjs, 2026-09-27; not published by the authority",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "rf",
+      "name": "Spiritual Administration of Muslims of Russia",
+      "nameLocalized": {
+        "ru": "Духовное управление мусульман Российской Федерации"
+      },
+      "fajrAngle": 16,
+      "ishaAngle": 14.8,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": 0.62,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 1,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": "angle-based",
+      "highLatsThreshold": -21,
+      "highLatsFajrFrac": 0.27,
+      "highLatsIshaFrac": 0.255,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "RU"
+      ],
+      "unconfirmed": false,
+      "source": "https://praytimes.org/docs/calculation (convention table, retrieved 2026-09-27); fitted against https://azan.su by tools/solve-method.mjs; high-latitude rule solved from azan.su archived via web.archive.org by tools/fit-ru-highlat.mjs, 2026-09-27",
+      "notes": null,
+      "madhhab": "shafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Europe/Kaliningrad",
+        "Europe/Moscow",
+        "Europe/Samara",
+        "Asia/Yekaterinburg",
+        "Asia/Omsk",
+        "Asia/Krasnoyarsk",
+        "Asia/Irkutsk",
+        "Asia/Yakutsk",
+        "Asia/Vladivostok",
+        "Asia/Magadan",
+        "Asia/Kamchatka"
+      ],
+      "supersededParameters": {
+        "id": "rf",
+        "name": "Spiritual Administration of Muslims of Russia",
+        "nameLocalized": {
+          "ru": "Духовное управление мусульман Российской Федерации"
+        },
+        "fajrAngle": 16,
+        "ishaAngle": 14.8,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": 0.62,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 1,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": "angle-based",
+        "highLatsThreshold": -21,
+        "highLatsFajrFrac": 0.27,
+        "highLatsIshaFrac": 0.255,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "RU"
+        ],
+        "unconfirmed": false,
+        "source": "https://praytimes.org/docs/calculation (convention table, retrieved 2026-09-27); fitted against https://azan.su by tools/solve-method.mjs; high-latitude rule solved from azan.su archived via web.archive.org by tools/fit-ru-highlat.mjs, 2026-09-27",
+        "notes": null,
+        "madhhab": "shafi"
+      }
+    },
+    {
+      "id": "tajikistan",
+      "name": "Tajikistan",
+      "nameLocalized": {
+        "ru": "Управление ислами Душанбе",
+        "tg": "Раҳбарии динии Душанбе"
+      },
+      "fajrAngle": 18,
+      "ishaAngle": 18,
+      "ishaIntervalMinutes": null,
+      "sunriseAngle": null,
+      "maghribAngle": 0,
+      "maghribDelayMinutes": null,
+      "shadowFactor": 2,
+      "asrOffsetMinutes": null,
+      "minutesAdded": 0,
+      "highLatsRule": null,
+      "highLatsThreshold": null,
+      "highLatsFajrFrac": null,
+      "highLatsIshaFrac": null,
+      "validBelow": null,
+      "maxLatitude": null,
+      "countries": [
+        "TJ"
+      ],
+      "unconfirmed": true,
+      "source": "https://shuroiulamo.tj/ru/namaz, a month per page, no date parameter, windows only, no sunrise published, makruh sunset published. Parameters are placeholders and are NOT fitted.",
+      "notes": null,
+      "madhhab": "hanafi",
+      "minutesAddedByField": null,
+      "latitudeBands": null,
+      "timezones": [
+        "Asia/Dushanbe"
+      ],
+      "supersededParameters": {
+        "id": "tajikistan",
+        "name": "Tajikistan",
+        "nameLocalized": {
+          "ru": "Управление ислами Душанбе",
+          "tg": "Раҳбарии динии Душанбе"
+        },
+        "fajrAngle": 18,
+        "ishaAngle": 18,
+        "ishaIntervalMinutes": null,
+        "sunriseAngle": null,
+        "maghribAngle": 0,
+        "maghribDelayMinutes": null,
+        "shadowFactor": 2,
+        "asrOffsetMinutes": null,
+        "minutesAdded": 0,
+        "highLatsRule": null,
+        "highLatsThreshold": null,
+        "highLatsFajrFrac": null,
+        "highLatsIshaFrac": null,
+        "validBelow": null,
+        "maxLatitude": null,
+        "countries": [
+          "TJ"
+        ],
+        "unconfirmed": true,
+        "source": "https://shuroiulamo.tj/ru/namaz, a month per page, no date parameter, windows only, no sunrise published, makruh sunset published. Parameters are placeholders and are NOT fitted.",
+        "notes": null,
+        "madhhab": "hanafi"
+      }
+    }
+  ],
+  "calibrations": [
+    {
+      "methodId": "kazakhstan",
+      "scope": "high-latitude",
+      "parameters": {
+        "threshold": -21.56,
+        "fajrFrac": 0.24736,
+        "ishaFrac": 0.22659
+      },
+      "recordCount": 3574,
+      "meanMinutes": 1.3641915690490942,
+      "p50Minutes": 1.1096520606530902,
+      "p95Minutes": 3.3432857472527644,
+      "maxMinutes": 7.849624698690931,
+      "toleranceMinutes": 1,
+      "provenance": "joint grid search over 516304 triples, fast path verified against the engine to 0.0000 min; registry values retained; the exhaustive search could not beat them; control PASSED; scored on a fixed day set of 1787 days, 536 rule-governed, 3574 field comparisons; search optimum interior",
+      "measuredAt": "2026-09-30"
+    },
+    {
+      "methodId": "rf",
+      "scope": "high-latitude",
+      "parameters": {
+        "threshold": -21,
+        "fajrFrac": 0.27,
+        "ishaFrac": 0.255
+      },
+      "recordCount": 180,
+      "meanMinutes": 0.991138654132751,
+      "p50Minutes": 0.8924340620116489,
+      "p95Minutes": 2.1797218169512433,
+      "maxMinutes": 4.087313173187113,
+      "toleranceMinutes": 1,
+      "provenance": "joint grid search over 516304 triples, fast path verified against the engine to 0.0000 min; registry values retained; the exhaustive search could not beat them; control PASSED; scored on a fixed day set of 90 days, 83 rule-governed, 180 field comparisons; search optimum interior",
+      "measuredAt": "2026-09-30"
+    }
+  ],
+  "verifications": [
+    {
+      "claim": "KG prayer times reproduced from the authority's own published values",
+      "method": "rescored from the database, no network",
+      "scope": "KG / kyrgyzstan",
+      "records": 1825,
+      "meanMinutes": 0.42032118721461237,
+      "p50Minutes": 0.379,
+      "p95Minutes": 0.927,
+      "maxMinutes": 1.268,
+      "verdict": "VERIFIED",
+      "ranAt": "2026-10-01"
+    },
+    {
+      "claim": "KZ prayer times reproduced from the authority's own published values",
+      "method": "rescored from the database, no network",
+      "scope": "KZ / kazakhstan",
+      "records": 3650,
+      "meanMinutes": 0.5407243378995452,
+      "p50Minutes": 0.411,
+      "p95Minutes": 1.467,
+      "maxMinutes": 3.067,
+      "verdict": "VERIFIED",
+      "ranAt": "2026-10-01"
+    },
+    {
+      "claim": "RU prayer times reproduced from the authority's own published values",
+      "method": "rescored from the database, no network",
+      "scope": "RU / rf",
+      "records": 90,
+      "meanMinutes": 1.262816666666666,
+      "p50Minutes": 0.595,
+      "p95Minutes": 5.094,
+      "maxMinutes": 6.925,
+      "verdict": "NOT VERIFIED",
+      "ranAt": "2026-10-01"
+    },
+    {
+      "claim": "TJ prayer times reproduced from the authority's own published values",
+      "method": "rescored from the database, no network",
+      "scope": "TJ / tajikistan",
+      "records": 30,
+      "meanMinutes": 8.949020000000003,
+      "p50Minutes": 9.611,
+      "p95Minutes": 22.618,
+      "maxMinutes": 25.011,
+      "verdict": "NOT VERIFIED",
+      "ranAt": "2026-10-01"
+    },
+    {
+      "claim": "UZ prayer times reproduced from the authority's own published values",
+      "method": "rescored from the database, no network",
+      "scope": "UZ / uzbekistan",
+      "records": 1,
+      "meanMinutes": 0.43533333333333335,
+      "p50Minutes": 0.419,
+      "p95Minutes": 0.933,
+      "maxMinutes": 0.933,
+      "verdict": "PARTIAL",
+      "ranAt": "2026-10-01"
+    },
+    {
+      "claim": "every stored record reproduced by one engine revision, all countries",
+      "method": "rescored from the database, no network",
+      "scope": "all",
+      "records": 5596,
+      "meanMinutes": 0.5506249925475477,
+      "p50Minutes": 0.403,
+      "p95Minutes": 1.37,
+      "maxMinutes": 25.011,
+      "verdict": "VERIFIED",
+      "ranAt": "2026-10-01"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+---
+// The country hub.
+//
+// This is a browseable level of the hierarchy, not a listing. The distinction is the
+// difference between a hub and a doorway set: a hub answers a question a reader
+// actually has ("what are the prayer time rules in Kazakhstan, and which city is in
+// which region"), and a doorway exists only to point at the same destination from
+// more addresses. So the hub carries real content about the country and its regions
+// before it carries any list of cities.
+
+import Base from '../../../layouts/Base.astro'
+import { places, placesOfCountrySlug, placesOfRegion, regionsOfCountry, accuracyOf, methodRegistry, nameOf } from '../../../lib/data.mjs'
+import { absolute, cityPath, regionPath, countryPath, methodPath, accuracyPath, alternates, LOCALE_CODES } from '../../../lib/site.mjs'
+import { title, countryName } from '../../../lib/i18n.mjs'
+import { t } from '../../../lib/strings.mjs'
+
+export async function getStaticPaths () {
+  const countries = [...new Set(places.map((p) => p.countrySlug))]
+  // `props` is not optional in practice: a page that reads its own params out of
+  // `Astro.props` instead of `Astro.params` gets undefined, and a hub whose locale
+  // is undefined emits its canonical as the site root — a page canonicalising itself
+  // to the wrong address, which is exactly the sort of defect no tool warns about.
+  return LOCALE_CODES.flatMap((locale) =>
+    countries.map((countrySlug) => ({
+      params: { locale, country: countrySlug },
+      props: { locale, country: countrySlug }
+    }))
+  )
+}
+
+const { locale, country } = Astro.props
+const here = placesOfCountrySlug(country)
+const sample = here[0]
+if (!sample) throw new Error(`no published place has country slug "${country}", so /${locale}/${country}/ has nothing to describe`)
+const accuracy = accuracyOf(sample.country)
+const method = methodRegistry.find((m) => m.id === sample.methodId)
+const regions = regionsOfCountry(sample.country)
+const canonical = absolute(countryPath(locale, country))
+const alts = alternates(country)
+const top = [...here].sort((a, b) => b.population - a.population).slice(0, 24)
+const verifiedHere = here.filter((p) => p.proof.verifiedNearby).length
+// Settlements the gazetteer records with no region at all. They are real places and
+// stay published, but they cannot appear under a region that does not exist, and
+// dropping them from the hub would leave them with no inbound link — which is the
+// orphan problem this site exists to avoid, reappearing one level down.
+const regionless = here
+  .filter((p) => !p.regionSlug)
+  .sort((a, b) => b.population - a.population)
+const listedInRegions = new Set(regions.flatMap((r) => placesOfRegion(sample.country, r.slug).map((p) => p.geonameId)))
+const inARegion = here.filter((p) => p.regionSlug && listedInRegions.has(p.geonameId))
+
+/**
+ * The country, in the reader's language.
+ *
+ * Everything on this page used to say `KZ`. A bare ISO code is a database key, not a
+ * name, and it is the heading of the page — the one string a reader is guaranteed to
+ * read and guaranteed not to understand. The code is still what the `Country` node in
+ * the markup and the machine-readable exports use, because those consumers read codes
+ * and translating them helps nothing.
+ */
+const countryLabel = countryName(locale, sample.country)
+const methodName = method?.name ?? sample.methodId
+
+/**
+ * The accuracy clause, or an empty string.
+ *
+ * A separate sentence rather than a `{accuracy}` placeholder, because the clause is
+ * conditionally present and a placeholder resolving to nothing leaves a semicolon
+ * hanging where the reader can see it. Tajikistan publishes intervals rather than times
+ * and gets a different clause entirely — comparing an instant against an interval is
+ * the question that country's page actually has to answer.
+ */
+const accuracyClause = accuracy?.publishesWindows
+  ? t(locale, 'countryHubAccuracyWindows', {
+      inside: accuracy.windowInside,
+      total: accuracy.windowChecks
+    })
+  : accuracy?.meanMinutes != null
+    ? t(locale, 'countryHubAccuracyClause', {
+        records: accuracy.verifiedRecords.toLocaleString('en-GB'),
+        min: accuracy.meanMinutes
+      })
+    : ''
+---
+
+<Base
+  locale={locale}
+  title={title(locale, 'country', { name: countryLabel })}
+  description={t(locale, 'countryHubMeta', {
+    count: here.length,
+    country: countryLabel,
+    method: methodName,
+    madhhab: sample.madhhab
+  })}
+  canonical={canonical}
+  alternates={alts}
+  jsonLd={[{
+    '@type': 'CollectionPage',
+    '@id': canonical,
+    name: title(locale, 'country', { name: countryLabel }),
+    url: canonical,
+    isPartOf: { '@id': `${absolute(`/${locale}/`)}#website` },
+    about: { '@id': `${canonical}#country` },
+    mainEntity: { '@id': `${canonical}#country` }
+  }, {
+    '@type': 'Country',
+    '@id': `${canonical}#country`,
+    // The code, not the localized name. This node is the machine-readable identity and
+    // `alternateName` is where a translation belongs; a `name` that changes with the
+    // locale makes the same entity five entities.
+    name: sample.country,
+    alternateName: countryLabel
+  }]}
+  breadcrumbs={[{ label: t(locale, 'homeBreadcrumb'), href: `/${locale}/` }, { label: countryLabel }]}
+>
+  <Fragment slot="localeSwitch">
+    <nav class="switch" aria-label={t(locale, 'languageSwitchLabel')}>
+      {alts.filter((a) => a.hreflang !== 'x-default').map((a) => <a href={a.href} hreflang={a.hreflang}>{a.hreflang}</a>)}
+    </nav>
+  </Fragment>
+
+  <h1>{title(locale, 'country', { name: countryLabel })}</h1>
+
+  <p class="answer">
+    {t(locale, 'countryHubAnswer', {
+      count: here.length,
+      country: countryLabel,
+      method: methodName,
+      madhhab: sample.madhhab,
+      accuracy: accuracyClause
+    })}
+  </p>
+
+  <h2>{t(locale, 'countryHowHeading')}</h2>
+  <p>{t(locale, 'countryHowBody')}</p>
+  <p>
+    <a href={methodPath(locale, sample.methodId)}>{t(locale, 'countryMethodLink')}</a> ·
+    <a href={accuracyPath(locale)}>{t(locale, 'countryAccuracyLink')}</a>
+  </p>
+
+  <h2>{t(locale, 'checkedHeading')}</h2>
+  <dl class="evidence" data-evidence="measured">
+    <dt>{t(locale, 'checkedPublishedTimes')}</dt>
+    <dd>
+      {accuracy
+        ? t(locale, 'checkedRecordsSpots', {
+            records: accuracy.verifiedRecords.toLocaleString('en-GB'),
+            spots: accuracy.verifiedSpots,
+            from: accuracy.windowFrom,
+            to: accuracy.windowTo
+          })
+        : t(locale, 'checkedNone')}
+    </dd>
+    <dt>{t(locale, 'checkedOfThese', { count: here.length })}</dt>
+    <dd>
+      {t(locale, 'checkedOfTheseBody', {
+        verified: verifiedHere,
+        rest: here.length - verifiedHere
+      })}
+    </dd>
+    {accuracy?.meanMinutes != null && (
+      <>
+        <dt>{t(locale, 'checkedWorstField')}</dt>
+        <dd>
+          {t(locale, 'checkedWorstFieldBody', {
+            mean: accuracy.meanMinutes,
+            worst: accuracy.worstMinutes
+          })}
+        </dd>
+      </>
+    )}
+    {accuracy?.publishesWindows && (
+      <>
+        <dt>{t(locale, 'checkedIntervalsTitle')}</dt>
+        <dd>{t(locale, 'checkedIntervalsBody')}</dd>
+      </>
+    )}
+  </dl>
+
+  {regions.length > 0 && (
+    <>
+      <h2>{t(locale, 'regionsHeading')}</h2>
+      <ul class="grid">
+        {regions.map((r) => (
+          <li class="card">
+            <h3><a href={regionPath(locale, country, r.slug ?? r.code)}>{r.name ?? r.code}</a></h3>
+            <p>
+              {t(locale, 'placesInCountry', { count: r.places })}
+              {r.population ? ` · ${t(locale, 'regionPopulation', { n: (r.population / 1000).toFixed(0) })}` : ''}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {regionless.length > 0 && (
+    <>
+      <h2>{t(locale, 'regionlessHeading', { count: regionless.length })}</h2>
+      <p>{t(locale, 'regionlessBody')}</p>
+      <ul class="grid">
+        {regionless.map((p) => (
+          <li class="card">
+            <h3><a href={cityPath(locale, p.countrySlug, p.slug)}>{nameOf(p, locale).name}</a></h3>
+            <p>
+              {p.population
+                ? t(locale, 'peopleCount', { n: p.population.toLocaleString('en-GB') })
+                : t(locale, 'noPopulation')}
+              {p.proof.verifiedNearby && ` · ${t(locale, 'checkedNearby')}`}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2>{t(locale, 'largestHeading')}</h2>
+  <ul class="grid">
+    {top.map((p) => (
+      <li class="card">
+        <h3><a href={cityPath(locale, p.countrySlug, p.slug)}>{nameOf(p, locale).name}</a></h3>
+        <p>
+          {p.tier === 'seat' ? t(locale, 'tierSeat') : t(locale, 'tierSettlement')}
+          {p.population ? ` · ${p.population.toLocaleString('en-GB')}` : ''}
+          {p.proof.verifiedNearby && ` · ${t(locale, 'checkedNearby')}`}
+        </p>
+      </li>
+    ))}
+  </ul>
+
+  {here.length - top.length > 0 && (
+    <p>
+      {t(locale, 'restOnRegionPages', {
+        count: here.length - top.length,
+        // Two caveats, and they compose rather than replace. The old text had
+        // `{regions.length === 1 ? 'region' : 'region'}` — both branches identical, so
+        // the ternary decided nothing and read as a bug someone had half-fixed.
+        caveat: [
+          regionless.length > 0
+            ? t(locale, 'restCaveatRegionless', { count: regionless.length })
+            : '',
+          regions.length > 1
+            ? t(locale, 'restCaveatShare', { inRegions: inARegion.length, total: here.length })
+            : ''
+        ].join('')
+      })}
+    </p>
+  )}
+</Base>
+
+<style>
+  .switch { display: flex; gap: .5rem; margin-top: .5rem; font-size: .9rem; }
+</style>

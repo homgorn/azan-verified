@@ -1,0 +1,46 @@
+# Build output and dependencies — regenerable, and enormous.
+#
+# `dist/` is 17,121 pages. `node_modules/` is larger. Neither belongs in history: the build
+# is deterministic from `src/`, `site.config.mjs` and `site/data/`, so committing the output
+# would put 17,000 files in the way of every future diff.
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Verification logs. Written by hand-started background runs and read once; the verifier
+# prints the same thing it contains.
+verify.log
+verify.err.log
+serve.log
+serve.err.log
+serve.snap
+serveerr.snap
+
+# Screenshots taken during a browser pass.
+.openchamber/
+
+# Nothing in this project should ever produce one, and a committed BOM has broken a build
+# here before: PowerShell's `Out-File -Encoding utf8` writes a BOM, and a BOM at the start of
+# a `.mjs` is a syntax error. If a file starts with EF BB BF, it was written by the wrong
+# tool — find the PowerShell command rather than stripping the byte.
+*.bom
+
+# Editor and OS noise.
+.DS_Store
+Thumbs.db
+*.swp
+# Source datasets. ~400 MB of GeoNames dumps and the research database. Reproducible from
+# public URLs, never read directly by the build, and one file is over GitHub's 100 MB limit.
+# data/README.md is committed and documents exactly what to download and from where.
+data/*
+!data/README.md
+
+# Intermediate copies of verifier output, written by hand-started runs.
+verify.snap
+verifyerr.snap
+qec.log
+qec.err.log
+
+# A capture directory, produced by a crawl or a screenshot pass.
+baseline/

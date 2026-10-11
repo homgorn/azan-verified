@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <title>İstanbul - İstanbul/Türkiye, Dünya Namaz Vakitleri</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dünya genelinde 100 binden fazla nokta için namaz vakitleri yayınlanmaktadır. Ayrıca imsakiye, aylık ve yıllık namaz vakitleri ile birlikte sahih hesaplamalara dayalı veriler sunulmaktadır. Ziyaretçiler, bulundukları konuma özel, doğru ve güvenilir namaz vakitlerine kolayca ulaşabilirler.">
+  <meta name="keywords" content="namaz,prayer,vakit,vakitler,times,islam,dünya,world,şehir,city,cities,worldover,namaz vakit,prayer times,imsakiye">
+  <meta name="geo.placename" content="İstanbul" />
+  <meta name="geo.position" content="41;29" />
+  <meta name="geo.region" content="Türkiye" />
+  <meta name="ICBM" content="41,29" />
+  <meta property="og:title" content="Dünya Namaz Vakitleri">
+  <meta property="og:description" content="İstanbul - İstanbul/Türkiye">
+  <meta property="og:image" content="https://www.namazvakti.com/assets/images/og-image-namazvakti.jpg">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/bootstrap-3.4.1-dist/css/bootstrap.min.css">
+  <script src="/assets/jquery/jquery.min.js"></script>
+  <script src="/assets/bootstrap-3.4.1-dist/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="/assets/css/style-25-2-21.css" />
+</head>
+<body>
+
+	<div class='container'>
+		<div class="panel panel-default mainPanel">
+			<div class="panel-heading pageHeader">
+            	<div class="row">
+					<div class="col-md-4 col-md-push-8 languages">
+						<a href='?cityID=16741&WSLanguage=TR'>TÜRKÇE</a>
+							<span class="menuSeperator">|</span>
+						<a href='?cityID=16741&WSLanguage=EN'>ENGLISH</a>
+							<span class="menuSeperator">|</span>
+						<a href='?cityID=16741&WSLanguage=AR'>العربي</a>
+							<span class="menuSeperator">|</span>
+						<a id="languageModalButton" href="#languageModal" data-toggle="modal"><span class="glyphicon glyphicon-chevron-down"></span> <span class="glyphicon glyphicon-globe"></span></a>
+                    </div>
+					<div class="col-md-8 col-md-pull-4">
+						<div style="display:block" class="width-fit-content">
+							<div id="logo"><div class="logo-icon"><a href="/Main.php?cityID=16741"><img src="/assets/images/logo.svg"/></a></div><div class="logo-text"><div class="logo-text-name"><span class="logo-orange">Namaz</span><span class="logo-white">Vakti.com</span></div><div class="logo-text-description">DÜNYA ŞEHİRLERİ İÇİN NAMAZ VAKİTLERİ</div></div></div>
+						</div>
+					</div>
+                </div>
+				<div class="row">
+					<div class="col-sm-12" id="navigation-menu">
+						<div><a href="/Main.php?cityID=16741">ANA SAYFA</a></div><div class="menuSeperator">|</div><div><a href="/Info.php">BİLGİLER</a></div>
+					</div>
+				</div>
+				<div class="row topBlackBar">
+					<div class="col-md-4 arama" style="text-align:left;">
+						<form action="/CitySearch.php?">
+	<div class="form-group" style="margin-bottom:0px">
+		<div class="input-group">
+			<input type="text" class="form-control input-sm" id="sehirAramaForm" placeholder="Lütfen Şehrin ismini giriniz..." name="SearchText">
+			
+			<div class="input-group-btn">
+				<button class="btn btn-default btn-sm sehirAramaForm-searchIcon" type="submit" >
+					<span class="glyphicon glyphicon-search"></span>
+				</button>	
+				<button class="btn btn-default btn-sm dropdown-toggle" type="button" id="visitedCities" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+					<span class="caret"></span>
+				</button>
+				<ul class="dropdown-menu dropdown-menu-right" aria-labelledby="visitedCities">
+					<li class="dropdown-header">Ziyaret Ettiğiniz Şehirler</li>
+										<li class="divider"></li>
+					<li class="dropdown-header">En çok izlenenler</li>
+										<li><a href="/?cityID=16741">İstanbul</a></li>
+										<li><a href="/?cityID=16709">Ankara</a></li>
+										<li><a href="/?cityID=1425">Bakü (Baki)</a></li>
+										<li><a href="/?cityID=16742">İzmir</a></li>
+										<li><a href="/?cityID=19839">New York</a></li>
+										<li><a href="/?cityID=16724">Bursa</a></li>
+										<li><a href="/?cityID=5789">Berlin</a></li>
+										<li><a href="/?cityID=1422">Viyana (Wien)</a></li>
+										<li><a href="/?cityID=5887">Köln (Cologne)</a></li>
+										<li><a href="/?cityID=16748">Kayseri</a></li>
+									</ul>
+				
+			</div>
+	
+		</div>
+	</div>
+</form>                    </div>
+
+					 <div class="col-md-8">
+						<div id="countryListLink"><a href="/CountryList.php"><span style="margin-right: 5px;" class="glyphicon glyphicon-list"></span>Ülkeler listesi için tıklayınız</a></div>
+						<div class="geolocation-button-container">
+<button onclick="get_coordinates();" type="button" class="btn btn-sm"><img src="/assets/images/geolocation.svg" style="width: 17px;"></button>
+</div>
+<script>
+	var latest_lat = false;
+	var latest_lon = false;
+	var initial_time = Date.now()
+	
+	var urlParams = new URLSearchParams(window.location.search);
+	if(urlParams.has('arz')){
+		if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)){
+			var checkElapsedInterval = setInterval(check_elapsed_time, 1000)
+		}
+	}
+	
+	function get_coordinates(){
+		if (navigator.geolocation) {
+			navigator.geolocation.getCurrentPosition(set_location);
+		} else {
+			alert("Geolocation is not supported by this browser.");
+		}
+	}
+	
+	function set_location(position){
+		if( (Math.abs(position.coords.latitude - latest_lat) < 0.01) && (Math.abs(position.coords.longitude - latest_lon) < 0.01) ){
+			return;
+		}
+		latest_lat = position.coords.latitude;
+		latest_lon = position.coords.longitude;
+
+		const dt = new Date();
+		let tz_offset = dt.getTimezoneOffset();
+		
+		window.location.href = '/Main.php?arz=' + position.coords.latitude + '&tul=' + position.coords.longitude + '&tz_offset=' + tz_offset;
+		
+	}
+	
+	function check_elapsed_time(){
+		if(Date.now() - initial_time > 1000*500){
+			add_location_refresh_button();
+			clearInterval(checkElapsedInterval);
+			get_coordinates();
+		}
+	}
+	
+	function add_location_refresh_button(){
+		$('.cityname-coordinates').css('color','#3c3c3c');
+		$('#sehir').prepend('<button class="btn" onclick="javascript:get_coordinates()"><span class="glyphicon glyphicon-refresh compassRed"></span> </button>')
+	}
+
+</script>                    </div>
+                </div>
+            </div>
+			
+	<div class="modal fade" id="languageModal" role="dialog">
+		<div class="modal-dialog modal-lg">
+		
+		<div class="modal-content">
+			<div class="modal-header">
+				<span class="glyphicon glyphicon-cog"></span>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-sm-4">
+						<div><a href='?cityID=16741&WSLanguage=AR'>العربي</a></div>
+						<div><a href='?cityID=16741&WSLanguage=AM'>አማርኛ</a></div>
+						<div><a href='?cityID=16741&WSLanguage=AZ'>AZӘRBAYCAN</a></div>
+						<div><a href='?cityID=16741&WSLanguage=BG'>БЪЛГАРСКИ‎</a></div>
+						<div><a href='?cityID=16741&WSLanguage=BA'>BOSANSKI</a></div>
+						<div><a href='?cityID=16741&WSLanguage=CH'>中文</a></div>
+						<div><a href='?cityID=16741&WSLanguage=CR'>QIRIMCA</a></div>
+						<div><a href='?cityID=16741&WSLanguage=CR-CYRL'>Къырымджа</a></div>
+						<div><a href='?cityID=16741&WSLanguage=DE'>DEUTSCH</a></div>
+						<div><a href='?cityID=16741&WSLanguage=EN'>ENGLISH</a></div>
+						<div><a href='?cityID=16741&WSLanguage=ES'>ESPAÑOL</a></div>
+						<div><a href='?cityID=16741&WSLanguage=FA'>فارسی</a></div>
+						<div><a href='?cityID=16741&WSLanguage=FR'>FRANÇAIS</a></div>
+						<div><a href='?cityID=16741&WSLanguage=HA'>HAUSA</a></div>
+						<div><a href='?cityID=16741&WSLanguage=HI'>हिंदी</a></div>
+					</div>
+					<div class="col-sm-4">
+						<div><a href='?cityID=16741&WSLanguage=HU'>MAGYAR</a></div>
+						<div><a href='?cityID=16741&WSLanguage=ID'>INDONESIA</a></div>
+						<div><a href='?cityID=16741&WSLanguage=IT'>ITALIANO</a></div>
+						<div><a href='?cityID=16741&WSLanguage=KUR'>KURDÎ</a></div>
+						<div><a href='?cityID=16741&WSLanguage=LG'>OLULIMI OLUGANDA</a></div>
+						<div><a href='?cityID=16741&WSLanguage=JA'>日本語</a></div>
+						<div><a href='?cityID=16741&WSLanguage=KA'>ქართული</a></div>
+						<div><a href='?cityID=16741&WSLanguage=KY'>КЫPГЫЗЧA</a></div>
+						<div><a href='?cityID=16741&WSLanguage=KZ'>қазақша</a></div>
+						<div><a href='?cityID=16741&WSLanguage=MO'>Монголоор</a></div>
+						<div><a href='?cityID=16741&WSLanguage=MS'>MALAY</a></div>
+						<div><a href='?cityID=16741&WSLanguage=NL'>NEDERLANDS</a></div>
+						<div><a href='?cityID=16741&WSLanguage=OM'>OROMOO</a></div>
+						<div><a href='?cityID=16741&WSLanguage=OZ'>O’ZBEKCHA</a></div>
+						<div><a href='?cityID=16741&WSLanguage=OZ-cyrl'>Ўзбекча</a></div>
+					</div>
+					<div class="col-sm-4">
+						<div><a href='?cityID=16741&WSLanguage=PL'>POLSKI</a></div>
+						<div><a href='?cityID=16741&WSLanguage=PS'>PASHTO</a></div>
+						<div><a href='?cityID=16741&WSLanguage=PT'>PORTUGUÊS‎</a></div>
+						<div><a href='?cityID=16741&WSLanguage=RO'>ROMÂNĂ</a></div>
+						<div><a href='?cityID=16741&WSLanguage=RS'>РУССКИЙ</a></div>
+						<div><a href='?cityID=16741&WSLanguage=SH'>SHQIP</a></div>
+						<div><a href='?cityID=16741&WSLanguage=SO'>AF-SOOMAALI</a></div>
+						<div><a href='?cityID=16741&WSLanguage=SW'>KISWAHILI</a></div>
+						<div><a href='?cityID=16741&WSLanguage=TJ'>тоҷикӣ</a></div>
+						<div><a class="selectedLanguage" href='?cityID=16741&WSLanguage=TR'>TÜRKÇE</a></div>
+						<div><a href='?cityID=16741&WSLanguage=TM'>TÜRKMENÇE</a></div>
+						<div><a href='?cityID=16741&WSLanguage=TT'>ТАТАРЧА</a></div>
+						<div><a href='?cityID=16741&WSLanguage=UG'>ئ‍ۇيغۇرچە</a></div>
+						<div><a href='?cityID=16741&WSLanguage=UR'>اردو</a></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		</div>
+	</div><div class="panel-body panelbody printable panelbodyImsakiye" style="padding-top:10px;">
+	<div class="printButton" style="margin-bottom:10px;"><a class="btn btn-default btn-sm" href="javascript: this.print();"><span class="glyphicon glyphicon-print"></span> Yazdır</a></div>
+		
+	<div>
+		<table class="table imsakiyeTable printVakitlerTable table-condensed">
+			<thead>
+			<tr>
+				<td colspan="9" align="center" bgcolor="#000000" style="color:#CCCCCC; padding:10px; font:bold 13px trebuchet ms;border: 1px solid #ddd;text-overflow: unset !important;white-space: unset !important;">HİCRÎ 1448, MÎLÂDÎ 2026 SENESİ, İSTANBUL / İSTANBUL İÇİN RAMEZÂN-I ŞERÎF İMSÂKİYESİ</td>
+			</tr>
+			<tr>
+				<th class="">Ramezân</th>
+				<th class="">Günler</th>
+				<th class="" style="background-color:#F4F4F4;">İmsâk</th>
+				<th class="">Sabâh</th>
+				<th class="">Güneş</th>
+				<th class="">Öğle</th>
+				<th class="">İkindi</th>
+				<th class="" style="background-color:#F4F4F4;">Akşam</th>
+				<th class="">Yatsı</th>
+			</tr>
+			</thead>
+			<tbody>
+					<tr >
+				<td>1</td>
+				<td>19 Şubat, Perşembe</td>
+				<td style="background-color:#F4F4F4 !important;">06:05</td>
+				<td>06:22</td>
+				<td>07:45</td>
+				<td>13:29</td>
+				<td>16:27</td>
+				<td style="background-color:#F4F4F4 !important;">18:52</td>
+				<td>20:21</td>
+			</tr>
+					<tr >
+				<td>2</td>
+				<td>20 Şubat, Cuma</td>
+				<td style="background-color:#F4F4F4 !important;">06:03</td>
+				<td>06:21</td>
+				<td>07:44</td>
+				<td>13:29</td>
+				<td>16:28</td>
+				<td style="background-color:#F4F4F4 !important;">18:53</td>
+				<td>20:22</td>
+			</tr>
+					<tr >
+				<td>3</td>
+				<td>21 Şubat, Cumartesi</td>
+				<td style="background-color:#F4F4F4 !important;">06:02</td>
+				<td>06:19</td>
+				<td>07:43</td>
+				<td>13:29</td>
+				<td>16:29</td>
+				<td style="background-color:#F4F4F4 !important;">18:54</td>
+				<td>20:23</td>
+			</tr>
+					<tr >
+				<td>4</td>
+				<td>22 Şubat, Pazar</td>
+				<td style="background-color:#F4F4F4 !important;">06:01</td>
+				<td>06:18</td>
+				<td>07:41</td>
+				<td>13:29</td>
+				<td>16:30</td>
+				<td style="background-color:#F4F4F4 !important;">18:55</td>
+				<td>20:24</td>
+			</tr>
+					<tr >
+				<td>5</td>
+				<td>23 Şubat, Pazartesi</td>
+				<td style="background-color:#F4F4F4 !important;">05:59</td>
+				<td>06:16</td>
+				<td>07:40</td>
+				<td>13:29</td>
+				<td>16:31</td>
+				<td style="background-color:#F4F4F4 !important;">18:57</td>
+				<td>20:25</td>
+			</tr>
+					<tr >
+				<td>6</td>
+				<td>24 Şubat, Salı</td>
+				<td style="background-color:#F4F4F4 !important;">05:58</td>
+				<td>06:15</td>
+				<td>07:38</td>
+				<td>13:28</td>
+				<td>16:32</td>
+				<td style="background-color:#F4F4F4 !important;">18:58</td>
+				<td>20:26</td>
+			</tr>
+					<tr >
+				<td>7</td>
+				<td>25 Şubat, Çarşamba</td>
+				<td style="background-color:#F4F4F4 !important;">05:57</td>
+				<td>06:14</td>
+				<td>07:37</td>
+				<td>13:28</td>
+				<td>16:33</td>
+				<td style="background-color:#F4F4F4 !important;">18:59</td>
+				<td>20:28</td>
+			</tr>
+					<tr >
+				<td>8</td>
+				<td>26 Şubat, Perşembe</td>
+				<td style="background-color:#F4F4F4 !important;">05:55</td>
+				<td>06:12</td>
+				<td>07:35</td>
+				<td>13:28</td>
+				<td>16:33</td>
+				<td style="background-color:#F4F4F4 !important;">19:00</td>
+				<td>20:29</td>
+			</tr>
+					<tr >
+				<td>9</td>
+				<td>27 Şubat, Cuma</td>
+				<td style="background-color:#F4F4F4 !important;">05:54</td>
+				<td>06:11</td>
+				<td>07:34</td>
+				<td>13:28</td>
+				<td>16:34</td>
+				<td style="background-color:#F4F4F4 !important;">19:01</td>
+				<td>20:30</td>
+			</tr>
+					<tr >
+				<td>10</td>
+				<td>28 Şubat, Cumartesi</td>
+				<td style="background-color:#F4F4F4 !important;">05:52</td>
+				<td>06:09</td>
+				<td>07:32</td>
+				<td>13:28</td>
+				<td>16:35</td>
+				<td style="background-color:#F4F4F4 !important;">19:02</td>
+				<td>20:31</td>
+			</tr>
+					<tr >
+				<td>11</td>
+				<td>1 Mart, Pazar</td>
+				<td style="background-color:#F4F4F4 !important;">05:51</td>
+				<td>06:08</td>
+				<td>07:31</td>
+				<td>13:28</td>
+				<td>16:36</td>
+				<td style="background-color:#F4F4F4 !important;">19:04</td>
+				<td>20:32</td>
+			</tr>
+					<tr >
+				<td>12</td>
+				<td>2 Mart, Pazartesi</td>
+				<td style="background-color:#F4F4F4 !important;">05:49</td>
+				<td>06:06</td>
+				<td>07:29</td>
+				<td>13:27</td>
+				<td>16:37</td>
+				<td style="background-color:#F4F4F4 !important;">19:05</td>
+				<td>20:33</td>
+			</tr>
+					<tr >
+				<td>13</td>
+				<td>3 Mart, Salı</td>
+				<td style="background-color:#F4F4F4 !important;">05:48</td>
+				<td>06:05</td>
+				<td>07:28</td>
+				<td>13:27</td>
+				<td>16:37</td>
+				<td style="background-color:#F4F4F4 !important;">19:06</td>
+				<td>20:34</td>
+			</tr>
+					<tr >
+				<td>14</td>
+				<td>4 Mart, Çarşamba</td>
+				<td style="background-color:#F4F4F4 !important;">05:46</td>
+				<td>06:03</td>
+				<td>07:26</td>
+				<td>13:27</td>
+				<td>16:38</td>
+				<td style="background-color:#F4F4F4 !important;">19:07</td>
+				<td>20:35</td>
+			</tr>
+					<tr >
+				<td>15</td>
+				<td>5 Mart, Perşembe</td>
+				<td style="background-color:#F4F4F4 !important;">05:44</td>
+				<td>06:02</td>
+				<td>07:24</td>
+				<td>13:27</td>
+				<td>16:39</td>
+				<td style="background-color:#F4F4F4 !important;">19:08</td>
+				<td>20:37</td>
+			</tr>
+					<tr >
+				<td>16</td>
+				<td>6 Mart, Cuma</td>
+				<td style="background-color:#F4F4F4 !important;">05:43</td>
+				<td>06:00</td>
+				<td>07:23</td>
+				<td>13:27</td>
+				<td>16:39</td>
+				<td style="background-color:#F4F4F4 !important;">19:09</td>
+				<td>20:38</td>
+			</tr>
+					<tr >
+				<td>17</td>
+				<td>7 Mart, Cumartesi</td>
+				<td style="background-color:#F4F4F4 !important;">05:41</td>
+				<td>05:58</td>
+				<td>07:21</td>
+				<td>13:26</td>
+				<td>16:40</td>
+				<td style="background-color:#F4F4F4 !important;">19:10</td>
+				<td>20:39</td>
+			</tr>
+					<tr >
+				<td>18</td>
+				<td>8 Mart, Pazar</td>
+				<td style="background-color:#F4F4F4 !important;">05:40</td>
+				<td>05:57</td>
+				<td>07:20</td>
+				<td>13:26</td>
+				<td>16:41</td>
+				<td style="background-color:#F4F4F4 !important;">19:12</td>
+				<td>20:40</td>
+			</tr>
+					<tr >
+				<td>19</td>
+				<td>9 Mart, Pazartesi</td>
+				<td style="background-color:#F4F4F4 !important;">05:38</td>
+				<td>05:55</td>
+				<td>07:18</td>
+				<td>13:26</td>
+				<td>16:41</td>
+				<td style="background-color:#F4F4F4 !important;">19:13</td>
+				<td>20:41</td>
+			</tr>
+					<tr >
+				<td>20</td>
+				<td>10 Mart, Salı</td>
+				<td style="background-color:#F4F4F4 !important;">05:36</td>
+				<td>05:53</td>
+				<td>07:16</td>
+				<td>13:26</td>
+				<td>16:42</td>
+				<td style="background-color:#F4F4F4 !important;">19:14</td>
+				<td>20:42</td>
+			</tr>
+					<tr >
+				<td>21</td>
+				<td>11 Mart, Çarşamba</td>
+				<td style="background-color:#F4F4F4 !important;">05:35</td>
+				<td>05:52</td>
+				<td>07:15</td>
+				<td>13:25</td>
+				<td>16:43</td>
+				<td style="background-color:#F4F4F4 !important;">19:15</td>
+				<td>20:43</td>
+			</tr>
+					<tr >
+				<td>22</td>
+				<td>12 Mart, Perşembe</td>
+				<td style="background-color:#F4F4F4 !important;">05:33</td>
+				<td>05:50</td>
+				<td>07:13</td>
+				<td>13:25</td>
+				<td>16:43</td>
+				<td style="background-color:#F4F4F4 !important;">19:16</td>
+				<td>20:45</td>
+			</tr>
+					<tr >
+				<td>23</td>
+				<td>13 Mart, Cuma</td>
+				<td style="background-color:#F4F4F4 !important;">05:31</td>
+				<td>05:48</td>
+				<td>07:11</td>
+				<td>13:25</td>
+				<td>16:44</td>
+				<td style="background-color:#F4F4F4 !important;">19:17</td>
+				<td>20:46</td>
+			</tr>
+					<tr >
+				<td>24</td>
+				<td>14 Mart, Cumartesi</td>
+				<td style="background-color:#F4F4F4 !important;">05:29</td>
+				<td>05:47</td>
+				<td>07:10</td>
+				<td>13:24</td>
+				<td>16:45</td>
+				<td style="background-color:#F4F4F4 !important;">19:18</td>
+				<td>20:47</td>
+			</tr>
+					<tr >
+				<td>25</td>
+				<td>15 Mart, Pazar</td>
+				<td style="background-color:#F4F4F4 !important;">05:28</td>
+				<td>05:45</td>
+				<td>07:08</td>
+				<td>13:24</td>
+				<td>16:45</td>
+				<td style="background-color:#F4F4F4 !important;">19:19</td>
+				<td>20:48</td>
+			</tr>
+					<tr style="font-weight:bold">
+				<td>26</td>
+				<td>16 Mart, Pazartesi</td>
+				<td style="background-color:#F4F4F4 !important;">05:26</td>
+				<td>05:43</td>
+				<td>07:06</td>
+				<td>13:24</td>
+				<td>16:46</td>
+				<td style="background-color:#F4F4F4 !important;">19:20</td>
+				<td>20:49</td>
+			</tr>
+					<tr >
+				<td>27</td>
+				<td>17 Mart, Salı</td>
+				<td style="background-color:#F4F4F4 !important;">05:24</td>
+				<td>05:41</td>
+				<td>07:05</td>
+				<td>13:24</td>
+				<td>16:46</td>
+				<td style="background-color:#F4F4F4 !important;">19:22</td>
+				<td>20:50</td>
+			</tr>
+					<tr >
+				<td>28</td>
+				<td>18 Mart, Çarşamba</td>
+				<td style="background-color:#F4F4F4 !important;">05:22</td>
+				<td>05:40</td>
+				<td>07:03</td>
+				<td>13:23</td>
+				<td>16:47</td>
+				<td style="background-color:#F4F4F4 !important;">19:23</td>
+				<td>20:52</td>
+			</tr>
+					<tr >
+				<td>29</td>
+				<td>19 Mart, Perşembe</td>
+				<td style="background-color:#F4F4F4 !important;">05:21</td>
+				<td>05:38</td>
+				<td>07:01</td>
+				<td>13:23</td>
+				<td>16:48</td>
+				<td style="background-color:#F4F4F4 !important;">19:24</td>
+				<td>20:53</td>
+			</tr>
+					</tbody>
+		</table>
+	</div>
+	<div style="font-weight:bold !important;font: 11px verdana, tahoma, arial;margin-bottom:10px;">
+		Kadir Gecesi : 16 Mart Pazartesi gününü, 17 Mart Salı gününe bağlayan gecedir.		<hr>
+		20 Mart 2026 Cuma Ramazan Bayram Nemâzı Vakti: 07:49		<hr>
+		Tenbih: İmsâk vakti, oruca başlama zamanıdır ve sabâh nemâzının da ilk vaktidir. İmsâkiyedeki “Sabâh” vakti, sabâh nemâzının ihtiyatlı vaktidir.	</div>
+
+</div>
+			<div class="panel-footer footer">
+				<span class="glyphicon glyphicon-envelope" style="margin-right: 7px;"></span><a href="mailto:bilgi@namazvakti.com"><b>bilgi@namazvakti.com</b></a>			</div>
+		</div>
+	</div>
+</body>
+</html>

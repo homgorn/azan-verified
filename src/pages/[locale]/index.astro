@@ -1,0 +1,138 @@
+---
+// The locale home.
+//
+// Deliberately small. A root that lists 1,642 cities is a link farm, and it is also
+// the address most likely to be linked to from elsewhere, so its weight matters
+// more than its length. This page names the countries, states what has been checked
+// and how, and stops.
+
+import { t } from '../../lib/strings.mjs'
+import { label } from '../../lib/i18n.mjs'
+import Base from '../../layouts/Base.astro'
+import { places, placesOfCountry, accuracyOf, nameOf } from '../../lib/data.mjs'
+import { absolute, countryPath, cityPath, accuracyPath, methodPath, LOCALE_CODES, DEFAULT_LOCALE, resolveLocale } from '../../lib/site.mjs'
+
+export async function getStaticPaths () {
+  const countries = [...new Set(places.map((p) => ({ countrySlug: p.countrySlug, country: p.country })))]
+  const byslug = new Map(countries.map((c) => [c.countrySlug, c]))
+  return LOCALE_CODES.map((locale) =>
+    countries.map(({ countrySlug }) => ({ params: { locale, country: countrySlug } })).map((p) => ({ ...p, props: { locale, countries, byslug } }))
+  ).flat()
+}
+
+const { locale } = Astro.props
+const countries = [...new Map(places.map((p) => [p.countrySlug, { slug: p.countrySlug, code: p.country }])).values()]
+const canonical = absolute(`/${locale}/`)
+
+let totalRecords = 0
+let totalSpots = 0
+const rows = countries.map((c) => {
+  const a = accuracyOf(c.code)
+  totalRecords += a?.verifiedRecords ?? 0
+  totalSpots += a?.verifiedSpots ?? 0
+  return { ...c, accuracy: a, count: placesOfCountry(c.code).length, top: [...placesOfCountry(c.code)].sort((x, y) => y.population - x.population)[0] }
+})
+
+const overall = rows.filter((r) => r.accuracy?.meanMinutes != null)
+const worstMean = overall.length ? Math.max(...overall.map((r) => r.accuracy.meanMinutes)) : null
+---
+
+<Base
+  locale={locale}
+  title={t(locale, 'homeTitle')}
+  description={t(locale, 'homeMetaDescription', { places: places.length, countries: countries.length, languages: LOCALE_CODES.length })}
+  canonical={canonical}
+  alternates={LOCALE_CODES.map((l) => ({ hreflang: l, href: absolute(`/${l}/`) })).concat([{ hreflang: 'x-default', href: absolute('/en/') }])}
+  jsonLd={[{
+    '@type': 'CollectionPage',
+    '@id': canonical,
+    name: t(locale, 'homeCollectionName'),
+    url: canonical,
+    about: { '@id': `${canonical}#dataset` },
+    mainEntity: { '@id': `${canonical}#dataset` }
+  }, {
+    '@type': 'Dataset',
+    '@id': `${canonical}#dataset`,
+    name: t(locale, 'homeDatasetName'),
+    description: t(locale, 'homeDatasetDescription', { places: places.length, countries: countries.length }),
+    creator: { '@id': `${absolute('/')}#organization` },
+    spatialCoverage: countries.map((c) => ({ '@type': 'Place', name: c.code })),
+    variableMeasured: ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']
+  }]}
+>
+  <Fragment slot="localeSwitch">
+    <nav class="switch" aria-label="Language">
+      {LOCALE_CODES.map((l) => <a href={`/${l}/`} hreflang={l} aria-current={l === locale ? 'page' : undefined}>{l}</a>)}
+    </nav>
+  </Fragment>
+
+  <h1>{t(locale, 'homeTitle')}</h1>
+
+  <p class="answer">
+    {t(locale, 'homeAnswer', {
+      places: places.length,
+      countries: countries.length,
+      languages: LOCALE_CODES.length,
+      records: totalRecords.toLocaleString('en-GB'),
+      spots: totalSpots
+    })}
+  </p>
+
+  <h2>{label(locale, 'countries')}</h2>
+  <ul class="grid">
+    {rows.map((r) => (
+      <li class="card">
+        <h3><a href={countryPath(locale, r.slug)}>{r.code}</a></h3>
+        <p>
+          {t(locale, 'homePlaces', { count: r.count })}
+          {r.accuracy?.meanMinutes != null && (
+            <> · {t(locale, 'hubWorstField', { min: r.accuracy.meanMinutes })}</>
+          )}
+          {r.accuracy?.publishesWindows && <> · {t(locale, 'hubPublishesWindows')}</>}
+          {r.accuracy && r.accuracy.verifiedRecords <= 1 && <> · {t(locale, 'hubOneDayEvidence')}</>}
+        </p>
+        {r.top && (
+          <p>
+            {t(locale, 'hubLargest', { name: '' })}
+            <a href={cityPath(locale, r.top.countrySlug, r.top.slug)}>{nameOf(r.top, locale).name}</a>
+          </p>
+        )}
+      </li>
+    ))}
+  </ul>
+
+  <h2>{t(locale, 'homeChecked')}</h2>
+  <p>
+    {t(locale, 'homeCheckedBody')}
+  </p>
+  <ul>
+    {rows.map((r) => (
+      <li>
+        <strong>{r.code}</strong> —{' '}
+        {r.accuracy
+          ? r.accuracy.publishesWindows
+            ? t(locale, 'homeRowWindows', { share: r.accuracy.windowInsideShare * 100 | 0 })
+            : t(locale, 'homeRowSingle', {
+                records: r.accuracy.verifiedRecords.toLocaleString('en-GB'),
+                spots: r.accuracy.verifiedSpots,
+                mean: r.accuracy.meanMinutes,
+                max: r.accuracy.worstMinutes != null ? `, max ${r.accuracy.worstMinutes}` : ''
+              })
+          : t(locale, 'homeRowNone')}
+      </li>
+    ))}
+  </ul>
+  <p>
+    <a href={accuracyPath(locale)}>{t(locale, 'homeFullAccuracy')}</a>
+  </p>
+
+  <h2>{t(locale, 'homeNotDo')}</h2>
+  <p>
+    {t(locale, 'homeNotDoBody')}
+  </p>
+</Base>
+
+<style>
+  .switch { display: flex; gap: .5rem; margin-top: .5rem; font-size: .9rem; }
+  .switch a { text-decoration: none; padding: .1rem .35rem; border: 1px solid var(--line); border-radius: .25rem; }
+</style>

@@ -1,0 +1,195 @@
+---
+// The accuracy page: the one page on this site that exists to be checked.
+//
+// Its purpose is to make the site's central claim falsifiable. The claim is that the
+// times are verified, and a claim of verification that cannot be examined is
+// indistinguishable from marketing. So every figure here carries its denominator,
+// its date range and its worst case, and the gaps are listed rather than omitted.
+//
+// The numbers come from site/data/accuracy.json, which is generated from the
+// research database, so this page cannot drift from the evidence: it is rendered
+// from the same rows that produced the calculations.
+
+import Base from '../../layouts/Base.astro'
+import { accuracy, methodRegistry, places, placesOfCountry } from '../../lib/data.mjs'
+import { absolute, countryPath, LOCALE_CODES, DEFAULT_LOCALE } from '../../lib/site.mjs'
+import { title, label, countryName } from '../../lib/i18n.mjs'
+import { t } from '../../lib/strings.mjs'
+
+export async function getStaticPaths () {
+  return LOCALE_CODES.map((locale) => ({ params: { locale }, props: { locale } }))
+}
+
+const { locale } = Astro.props
+const canonical = absolute(`/${locale}/accuracy/`)
+const verified = accuracy.filter((a) => a.verifiedRecords > 0)
+const singleDay = accuracy.filter((a) => a.verifiedRecords <= 1)
+const jsonLd = [{
+  '@type': 'Dataset',
+  '@id': `${canonical}#accuracy`,
+  name: 'Accuracy of the calculation, per country',
+  description: 'Measured difference between computed prayer times and the times each authority publishes, per country, with record counts and date ranges.',
+  creator: { '@id': `${absolute('/')}#organization` }
+}]
+---
+
+<Base
+  locale={locale}
+  title={title(locale, 'accuracy')}
+  description={`Measured difference between computed and published prayer times for each country: records compared, distinct places, date range, mean and worst case of the worst field on a day.`}
+  canonical={canonical}
+  alternates={LOCALE_CODES.map((l) => ({ hreflang: l, href: absolute(`/${l}/accuracy/`) })).concat([{ hreflang: 'x-default', href: absolute(`/en/accuracy/`) }])}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ label: label(locale, 'home'), href: `/${locale}/` }, { label: label(locale, 'accuracy') }]}
+>
+  <Fragment slot="localeSwitch">
+    <nav class="switch" aria-label="Language">
+      {LOCALE_CODES.map((l) => <a href={`/${l}/accuracy/`} hreflang={l}>{l}</a>)}
+    </nav>
+  </Fragment>
+
+  <h1>{title(locale, 'accuracy')}</h1>
+
+  <p class="answer">
+    {t(locale, 'accuracyAnswer', {
+      records: verified.reduce((a, b) => a + b.verifiedRecords, 0).toLocaleString('en-GB'),
+      spots: verified.reduce((a, b) => a + b.verifiedSpots, 0)
+    })}
+  </p>
+
+  <h2>{t(locale, 'accuracyWhatMeasured')}</h2>
+  {
+    /* Seven columns of 
+owrap times do not fit a 390px phone, and a table will not shrink
+       below its minimum content width — so the page scrolled sideways instead of the
+       table. The region scrolls; the table keeps its columns. tabindex makes that region
+       reachable by keyboard. */
+  }
+  <div class="table-scroll" role="region" tabindex="0" aria-label={t(locale, 'accuracyTableLabel')}>
+    <table>
+    <caption>{t(locale, 'accuracyCaption')}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{t(locale, 'accuracyThCountry')}</th>
+        <th scope="col">{t(locale, 'accuracyThRecords')}</th>
+        <th scope="col">{t(locale, 'accuracyThSpots')}</th>
+        <th scope="col">{t(locale, 'accuracyThPeriod')}</th>
+        <th scope="col">{t(locale, 'accuracyThWorstMean')}</th>
+        <th scope="col">{t(locale, 'accuracyThWorstDay')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {accuracy.map((a) => (
+        <tr>
+          <th scope="row">
+            <a href={countryPath(locale, a.countrySlug)}>{countryName(locale, a.country)}</a>
+          </th>
+          <td class="time">{a.verifiedRecords.toLocaleString('en-GB')}</td>
+          <td class="time">{a.verifiedSpots}</td>
+          <td class="time">{a.windowFrom && a.windowFrom === a.windowTo ? a.windowFrom : `${a.windowFrom} to ${a.windowTo}`}</td>
+          <td class="time">{a.meanMinutes != null ? a.meanMinutes : 'n/a'}</td>
+          <td class="time">{a.worstMinutes != null ? a.worstMinutes : 'n/a'}</td>
+        </tr>
+      ))}
+    </tbody>
+    </table>
+  </div>
+
+  {accuracy.some((a) => a.publishesWindows) && (
+    <>
+      <h2>{t(locale, 'accuracyIntervalsHeading')}</h2>
+      {accuracy.filter((a) => a.publishesWindows).map((a) => (
+        <p>
+          {t(locale, 'accuracyIntervalsBody', {
+            country: countryName(locale, a.country),
+            inside: a.windowInside,
+            total: a.windowChecks,
+            // An empty string rather than a dangling comma: the clause only exists when
+            // the authority's windows were measured against, and a comma with nothing
+            // after it is visible to the reader.
+            gap: a.windowGapMeanMinutes != null
+              ? t(locale, 'accuracyIntervalsGap', { gap: a.windowGapMeanMinutes })
+              : ''
+          })}
+        </p>
+      ))}
+    </>
+  )}
+
+  <h2>{t(locale, 'accuracyWhereFrom')}</h2>
+  {accuracy.map((a) => (
+    <section>
+      <h3>
+        {countryName(locale, a.country)} —{' '}
+        {methodRegistry.find((m) => m.id === a.methodId)?.name ?? a.methodId}
+      </h3>
+      <dl class="evidence" data-evidence="measured">
+        <dt>{t(locale, 'accuracyMadhhab')}</dt>
+        <dd>
+          {a.madhhab ?? t(locale, 'accuracyNotStated')}
+          {a.methodUnconfirmed && t(locale, 'accuracySolvedNote')}
+        </dd>
+        <dt>{t(locale, 'accuracyEvidence')}</dt>
+        <dd>
+          {a.evidence === 'windows'
+            ? t(locale, 'accuracyEvidenceWindows', {
+                records: a.verifiedRecords.toLocaleString('en-GB'),
+                spots: a.verifiedSpots,
+                from: a.windowFrom,
+                to: a.windowTo
+              })
+            : t(locale, 'accuracyEvidenceSingle', {
+                records: a.verifiedRecords.toLocaleString('en-GB'),
+                spots: a.verifiedSpots,
+                from: a.windowFrom,
+                to: a.windowTo,
+                sources: a.evidenceSources.join(' & ')
+              })}
+        </dd>
+        <dt>{t(locale, 'accuracyCovered')}</dt>
+        <dd>
+          {t(locale, 'accuracyCoveredBody', {
+            covered: a.verifiedPlaces,
+            total: a.publishedPlaces,
+            share: Math.round(a.coverageShare * 100)
+          })}
+        </dd>
+        {a.spots?.length > 0 && (
+          <>
+            <dt>{t(locale, 'accuracyPlacesCompared')}</dt>
+            <dd>
+              {a.spots.map((s) => `${s.label} (${s.records})`).join(', ')}
+            </dd>
+          </>
+        )}
+      </dl>
+    </section>
+  ))}
+
+  <h2>{t(locale, 'accuracyNotVerifiedHeading')}</h2>
+  {singleDay.length > 0 && (
+    <p>
+      {t(locale, 'accuracySingleDayBody', {
+        countries: singleDay.map((a) => countryName(locale, a.country)).join(', '),
+        // The plural is a property of the count, not of the language: there is no
+        // reliable way to pluralise a country name inside a translation, so the verb
+        // is written to read correctly with one and with several. `rests`/`rest` was
+        // `{...rest{s}}` before, which is English morphology compiled into a template
+        // and rendered untranslated on four locales.
+        s: ''
+      })}
+    </p>
+  )}
+  <p>
+    {t(locale, 'accuracyNotVerifiedBody', { total: places.length.toLocaleString('en-GB') })}
+  </p>
+
+  <h2>{t(locale, 'accuracyWhyHeading')}</h2>
+  <p>{t(locale, 'accuracyWhyBody')}</p>
+
+  <p><a href={`/${DEFAULT_LOCALE}/`}>{t(locale, 'accuracyBackToStart')}</a></p>
+</Base>
+
+<style>
+  .switch { display: flex; gap: .5rem; margin-top: .5rem; font-size: .9rem; }
+</style>

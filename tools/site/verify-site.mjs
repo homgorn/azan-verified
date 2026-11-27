@@ -675,9 +675,19 @@ if (orphans.length) {
     return out
   }
 
-  const englishIn = (text) => {
+  /**
+ * Strip runs of Title-Case words — proper nouns — before looking for English.
+ *
+ * "Republic of Tyva" contains the word "of"; "Spiritual Administration of Muslims of
+ * Russia" contains it twice; a place called "In" is not the English preposition. No list is
+ * needed to know a capitalised run is a name, and no list can be kept in sync with 1,642
+ * places, 131 regions and five locales' spellings. Stripping first is simpler and accurate.
+ */
+const TITLE_CASE_RUN = /\b[A-Z][\w'’-]*(?:\s+(?:of|the|and|de|du|da|al|el|le|la|van|von|bin|ibn)\s+[A-Z][\w'’-]*)+/g
+
+const englishIn = (text) => {
     if (!text) return []
-    const tokens = stripMethodNames(text)
+    const tokens = stripMethodNames(text.replace(TITLE_CASE_RUN, ' '))
       .toLowerCase()
       .split(/[^\p{L}\p{N}]+/u)
       .filter(Boolean)

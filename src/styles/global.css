@@ -162,3 +162,131 @@ td.time { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Replaced and embedded media must never widen the page either. */
 img, svg, video, iframe, pre { max-width: 100%; }
+
+
+/* ===========================================================================
+ * Structure tokens and blocks.
+ *
+ * Taken from a token-driven structured system, adapted. The contract names
+ * (--fg, --bg, --muted, --line, --accent) are unchanged because verify-site.mjs
+ * reads exactly those and measures contrast in both schemes; renaming them would
+ * break a build gate that has been green.
+ *
+ * What is adopted is the structure, not the palette: a spacing scale rather than
+ * ad-hoc values, a radius scale, shadows carrying a 1px inset ring and a tinted
+ * ambient shadow, a font scale on a 14/20 base, reusable blocks.
+ *
+ * The accent surface is a light mint used sparingly for blocks. It is NOT a text
+ * colour and never carries contrast, because contrast is measured only on
+ * --fg against --bg and --muted against --bg.
+ * =========================================================================== */
+
+:root {
+  /* spacing scale, 2px base */
+  --space-1: 2px;
+  --space-2: 3px;
+  --space-3: 4px;
+  --space-4: 6px;
+  --space-5: 8px;
+  --space-6: 10px;
+  --space-7: 11px;
+  --space-8: 12px;
+  --space-9: 16px;
+  --space-10: 20px;
+  --space-11: 24px;
+  --space-12: 32px;
+
+  /* radius scale */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 7px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+
+  /* shadows: 1px ring + tinted ambient. The tint is dark green, not black. */
+  --shadow-1: rgb(231, 229, 228) 0px 0px 0px 1px inset;
+  --shadow-2: rgba(6, 60, 46, 0.06) 0px 0px 0px 1px, rgba(6, 60, 46, 0.04) 0px 2px 4px 0px;
+  --shadow-3: rgba(6, 60, 46, 0.06) 0px 0px 0px 1px, rgba(6, 60, 46, 0.04) 0px 2px 4px 0px, rgba(6, 60, 46, 0.35) 0px 20px 40px -16px;
+
+  /* accent surface. Never a text colour; never carries contrast. */
+  --surface-raised: #e4f6f2;
+  --surface-strong: #f6faf8;
+
+  /* font scale, base 14 / line-height 20 */
+  --size-xs: 10px;
+  --size-sm: 11px;
+  --size-md: 12px;
+  --size-lg: 13px;
+  --size-xl: 14px;
+  --size-2xl: 15px;
+  --size-3xl: 16px;
+  --size-4xl: 17px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-raised: #0f2419;
+    --surface-strong: #12211a;
+    --shadow-1: rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;
+    --shadow-2: rgba(0, 0, 0, 0.3) 0px 0px 0px 1px, rgba(0, 0, 0, 0.4) 0px 2px 4px 0px;
+    --shadow-3: rgba(0, 0, 0, 0.3) 0px 0px 0px 1px, rgba(0, 0, 0, 0.4) 0px 2px 4px 0px, rgba(0, 0, 0, 0.5) 0px 20px 40px -16px;
+  }
+}
+
+/* --- blocks ------------------------------------------------------------- */
+
+/* A raised card. Ring shadow rather than a border, so nothing shifts on hover. */
+.block {
+  background: var(--surface-strong, var(--bg));
+  border-radius: var(--radius-lg);
+  padding: var(--space-9);
+  margin: var(--space-10) 0;
+  box-shadow: var(--shadow-1);
+  max-width: var(--max);
+}
+
+.block-raised { background: var(--surface-raised); box-shadow: var(--shadow-2); }
+.block-elevated { box-shadow: var(--shadow-3); }
+
+/* A callout: accent surface, never colour-only meaning. */
+.block-callout {
+  background: var(--surface-raised);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-8) var(--space-9);
+  margin: var(--space-10) 0;
+  max-width: var(--max);
+}
+
+/* A key/value list, the densest readable way to show facts. */
+.block-kv { display: grid; gap: var(--space-4) var(--space-9); max-width: var(--max); margin: var(--space-10) 0; }
+.block-kv dt { font-weight: 600; font-size: var(--size-md); color: var(--muted); }
+.block-kv dd { margin: 0; }
+
+/* A stat. The number is the largest thing in the block. */
+.block-stat {
+  display: inline-flex; flex-direction: column; gap: var(--space-3);
+  background: var(--surface-strong, var(--bg));
+  border-radius: var(--radius-lg); padding: var(--space-9);
+  box-shadow: var(--shadow-1); min-width: 10rem; margin: var(--space-5);
+}
+.block-stat .stat-value { font-size: var(--size-4xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+.block-stat .stat-label { font-size: var(--size-md); color: var(--muted); }
+
+/* A row of stats, wrapping. */
+.block-stats { display: flex; flex-wrap: wrap; gap: var(--space-5); max-width: none; margin: var(--space-10) 0; }
+
+/* Padding and ring consistent with the other blocks. */
+.block-table { background: var(--surface-strong, var(--bg)); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-1); }
+
+/* Inline emphasis that is not colour alone. */
+.block-mark { background: var(--surface-raised); border-radius: var(--radius-xs); padding: 0 var(--space-2); }
+
+/* Focus-visible everywhere. Keyboard-first is a stated accessibility target. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Reduced motion, honoured. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

@@ -22,7 +22,7 @@ export const SITE_ORIGIN = 'https://azan.pages.dev'
  * a name that claims accuracy the reader has not yet seen is the thing this
  * site is arguing against on every other page.
  */
-export const SITE_NAME = 'Namaz Verified'
+export const SITE_NAME = 'NamazVerified'
 
 /**
  * One line, reused verbatim in meta descriptions, the accuracy page and the
